@@ -27,7 +27,7 @@ type Coursework = { project: (typeof projects)[number]; course: Pair }
 type AcademicActivity = { title: string; period: string; description: string }
 
 const courseworkBySlug: Record<string, Pair> = {
-  'food-waste-stop': pair('Software Engineering', 'Rekayasa Perangkat Lunak'),
+  savebite: pair('Software Engineering', 'Rekayasa Perangkat Lunak'),
   sos: pair('Operating Systems', 'Sistem Operasi'),
   alproshell: pair('Informatics coursework', 'Perkuliahan Informatika'),
   'uni-uno-card-game': pair('Computational Logic', 'Logika Komputasional'),
