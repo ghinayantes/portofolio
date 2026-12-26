@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import type { Pair } from '../data/nav'
 import { switchLangPath } from '../lib/i18n'
 import type { Lang } from '../lib/i18n'
+import { hasCompactView } from '../lib/view'
 
 type Theme = 'dark' | 'light'
 export type View = 'full' | 'compact'
@@ -29,6 +30,37 @@ export function SettingsProvider({ lang, children }: { lang: Lang; children: Rea
     setThemeState(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
     setViewState(document.documentElement.dataset.view === 'full' ? 'full' : 'compact')
   }, [])
+
+  // Reaching a page that only the full site has (Back button, 404 links) means the visitor is on the full site from there on.
+  useEffect(() => {
+    if (hasCompactView(pathname)) return
+    document.documentElement.dataset.view = 'full'
+    try { sessionStorage.setItem('view', 'full') } catch { /* ignore */ }
+    setViewState('full')
+  }, [pathname])
+
+  useEffect(() => {
+    // The tab in use notes its layout, so a link opened in a new tab starts in the same one (VIEW_INIT in lib/view.ts).
+    const remember = (): void => {
+      try { localStorage.setItem('view', document.documentElement.dataset.view === 'full' ? 'full' : 'compact') } catch { /* ignore */ }
+    }
+    // A page the browser kept alive for Back still shows the layout from when it was left.
+    const restore = (e: PageTransitionEvent): void => {
+      if (!e.persisted || !hasCompactView(window.location.pathname)) return
+      let saved: string | null = null
+      try { saved = sessionStorage.getItem('view') } catch { /* ignore */ }
+      if (saved !== 'full' && saved !== 'compact') return
+      document.documentElement.dataset.view = saved
+      setViewState(saved)
+    }
+    remember()
+    window.addEventListener('focus', remember)
+    window.addEventListener('pageshow', restore)
+    return () => {
+      window.removeEventListener('focus', remember)
+      window.removeEventListener('pageshow', restore)
+    }
+  }, [view])
 
   // keep the mobile browser chrome in sync with the actual theme (not the OS scheme)
   useEffect(() => {
@@ -78,8 +110,8 @@ export function SettingsProvider({ lang, children }: { lang: Lang; children: Rea
       const transition = doc.startViewTransition(async () => {
         apply()
         // Wait for the other page when navigating, then for its portrait, but never hold the screen for long.
-        const target = next === 'full' ? '.home-full .blob img' : '.compact-frame img'
-        for (let waited = 0; !document.querySelector(target) && waited < 1500; waited += 25) await pause(25)
+        const target = next === 'full' ? '.home-full .blob img, .project-full img' : '.compact-frame img, .compact-shot img'
+        for (let waited = 0; navigate && !document.querySelector(target) && waited < 1500; waited += 25) await pause(25)
         await Promise.race([document.querySelector<HTMLImageElement>(target)?.decode().catch(() => undefined), pause(350)])
       })
       // While it plays the photo leans toward the pointer (-1 to 1 on each axis); pressing, scrolling or Escape skips to the end.

@@ -1535,7 +1535,7 @@ article.card > .thumb { border-radius: 8px; }
 /* Compact view: home becomes one column to scroll beside a frame that follows it (HomeCompact.tsx).
    data-view is set before paint by the script in layout.tsx; the server sends the compact home, which stays hidden for a visitor who picked the full one until React swaps it. */
 html[data-view='full'] .compact { visibility: hidden; }
-html[data-view='compact'] body:has([data-home]) :is(.site-header, .site-footer) { display: none; }
+html[data-view='compact'] body:has(.compact) :is(.site-header, .site-footer, .page-rings) { display: none; }
 #main-content:has(.compact) { padding-block: 1.25rem 6rem; }
 .compact { line-height: 1.6; }
 .compact-text { max-width: 42rem; margin-inline: auto; }
@@ -1610,12 +1610,49 @@ html[data-view='compact'] body:has([data-home]) :is(.site-header, .site-footer) 
   .compact-frame img[data-layer='active'] { animation: none; }
 }
 
+/* Compact project page (ProjectDetail.tsx): the same column, about one project */
+.compact-top { position: sticky; top: 0.75rem; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.compact-top .compact-bar { position: static; }
+.compact-back { display: inline-flex; min-width: calc(44px + 0.5rem); min-height: calc(44px + 0.5rem); align-items: center; justify-content: center; gap: 0.5rem; border: 1px solid color-mix(in srgb, var(--text) 8%, transparent); border-radius: 9999px; background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); color: var(--text2); font-size: 0.875rem; transition: color 0.18s; }
+.compact-back:hover { color: var(--text); }
+.compact-back__label { display: none; }
+.compact-shot { margin-block: 2rem 1.5rem; overflow: hidden; border: 1px solid var(--border); border-radius: 1rem; background: var(--muted); }
+.compact-shot img { display: block; width: 100%; height: auto; }
+.compact-detail h1 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); overflow-wrap: break-word; }
+.compact-tags { margin-bottom: 1rem; color: var(--text2); font-size: 0.875rem; }
+.compact-detail .compact-links a { padding-block: 0.5rem; }
+.compact-next { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.compact-next a:last-child:not(:first-child), .compact-next a:only-child { text-align: right; }
+.compact-next a:only-child { grid-column: 2; }
+.compact-next a:hover .compact-title { color: var(--text); text-decoration-color: var(--text); }
+.compact li.compact-project { scroll-margin-top: 5rem; }
+@media (min-width: 640px) {
+  .compact-back { padding-inline: 1.125rem; }
+  .compact-back__label { display: inline; }
+}
+/* Phones: the back button and the bar share one row */
+@media (max-width: 639px) {
+  .compact-top .compact-bar button { padding-inline: 0.5rem; font-size: 0.8125rem; }
+  .compact-top .compact-bar .compact-open { padding-inline: 0.875rem; }
+  .compact-top .compact-open span { display: none; }
+}
+@media (min-width: 360px) { .compact-top .compact-open { white-space: nowrap; } }
+@media (max-width: 1023px) { .compact-detail { max-width: 42rem; margin-inline: auto; } }
+@media (min-width: 1024px) {
+  .compact-detail { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; row-gap: clamp(2rem, 9svh, 6rem); }
+  .compact-top { grid-column: 1 / -1; }
+  .compact-shot { position: sticky; top: 6rem; margin-block: 0; }
+  /* Coming back to a row puts it on the reading line, so the frame shows its picture */
+  .compact li.compact-project { scroll-margin-top: calc(45svh - 4rem); }
+}
+
 /* Switching views (setView in Settings.tsx). The full site opens out of the pressed button and is drawn back into it;
    photo, name and bio travel between the pages, and the rest of the arriving page comes in piece by piece. */
 html[data-view-switch] { --view-t: 1.9s; --view-ease: cubic-bezier(0.7, 0, 0.15, 1); }
-html[data-view-switch] :is(.compact-frame, .compact-photo, .home-full .blob) { view-transition-name: home-photo; }
-html[data-view-switch] :is(.compact h1, .home-full h1) { view-transition-name: home-name; width: fit-content; }
-html[data-view-switch] :is(.compact-lead, .home-lead) { view-transition-name: home-lead; }
+html[data-view-switch] :is(.compact-frame, .compact-photo, .home-full .blob, .compact-shot, .project-full img) { view-transition-name: home-photo; }
+html[data-view-switch] :is(.compact h1, .home-full h1, .project-full h1) { view-transition-name: home-name; width: fit-content; }
+html[data-view-switch] .project-full h1 { margin-inline: auto; }
+html[data-view-switch] :is(.compact-lead, .home-lead, .project-lead) { view-transition-name: home-lead; }
 html[data-view-switch] .site-header { view-transition-name: home-header; }
 html[data-view-switch]::view-transition-group(*) { animation-duration: var(--view-t); animation-timing-function: var(--view-ease); }
 html[data-view-switch]::view-transition-group(home-photo) { z-index: 1; }
@@ -1637,6 +1674,9 @@ html[data-view-switch]::view-transition-new(home-lead) { height: auto; animation
   html[data-view-switch]::view-transition-old(home-name) { animation: view-text 0.4s ease-out reverse both; }
   html[data-view-switch]::view-transition-new(home-name) { animation: view-text 0.6s 1.1s ease-out both; }
 }
+/* Project titles are set differently on the two pages, so they hand over as well */
+html[data-view-switch]:has(.compact-detail, .project-full)::view-transition-old(home-name) { animation: view-text 0.4s ease-out reverse both; }
+html[data-view-switch]:has(.compact-detail, .project-full)::view-transition-new(home-name) { animation: view-text 0.6s 1.1s ease-out both; }
 html[data-view-switch='full']::view-transition-new(home-header) { animation: view-header 0.7s 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 html[data-view-switch='compact']::view-transition-old(home-header) { animation: view-header 0.45s ease-in reverse both; }
 /* Pieces of the arriving page. They end before the transition does, so dropping the attribute changes nothing. */

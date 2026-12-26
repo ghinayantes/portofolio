@@ -8,6 +8,7 @@ import { getAvailableProjectLinks } from '../../../../lib/project-links'
 import { SITE } from '../../../../data/site'
 import { SITE_URL, breadcrumbLd, languageAlternates, socialMeta, jsonLd } from '../../../../lib/seo'
 import { LANGS, isLang } from '../../../../lib/i18n'
+import { ProjectDetail } from '../../../../views/ProjectDetail'
 
 type Props = { params: Promise<{ lang: string; slug: string }> }
 
@@ -80,8 +81,9 @@ export default async function Page({ params }: Props) {
     ],
   }
   return (
-    <div>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
+      <ProjectDetail slug={slug} imageSize={imageSize}>
       <p className="mb-4 text-sm text-fg2">
         <Link to="/" className="hover:text-brand">{id ? 'Beranda' : 'Home'}</Link>
         {' / '}
@@ -94,7 +96,7 @@ export default async function Page({ params }: Props) {
           {localized(project.title, lang)}
         </h1>
         <i className="gl" />
-        <p className="mx-auto mt-5 max-w-[58ch] text-lg text-fg2">{localized(project.desc, lang)}</p>
+        <p className="project-lead mx-auto mt-5 max-w-[58ch] text-lg text-fg2">{localized(project.desc, lang)}</p>
       </div>
       <div className="mx-auto mt-10 max-w-3xl">
         {project.image && (
@@ -140,6 +142,7 @@ export default async function Page({ params }: Props) {
           </Link>
         </div>
       </div>
-    </div>
+      </ProjectDetail>
+    </>
   )
 }

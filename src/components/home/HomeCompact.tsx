@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactElement, type ReactNode } from 'react'
 import Image from 'next/image'
+import { CompactBar } from '../CompactBar'
 import { LocLink as Link } from '../LocLink'
-import { awards, education, organizations, projectSlug, projects, work } from '../../data/content'
+import { awards, education, organizations, projectSlug, projects, projectsByNewest as byNewest, work } from '../../data/content'
 import { localized, pair, type Localized, type Pair } from '../../data/nav'
 import { SITE } from '../../data/site'
 import { useSettings } from '../../context/Settings'
@@ -36,7 +37,6 @@ const photoScene = (section: SectionId, title: string, index: number, fallback: 
   return { id: `${section}-${index}`, section, src, caption: CAPTIONS.get(src) ?? title, project: projects.some((p) => p.image === src) }
 }
 
-const byNewest = [...projects].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
 const INTRO: Scene = { id: 'intro', section: 'intro', src: '/photo.jpg', caption: SITE.name }
 const SCENES: Scene[] = [
   INTRO,
@@ -49,7 +49,7 @@ const SCENES: Scene[] = [
 
 /** Compact home: one column to scroll, next to a frame whose picture follows the row being read. */
 export function HomeCompact(): ReactElement {
-  const { t, lang, theme, toggleLang, toggleTheme, setView } = useSettings()
+  const { t, lang } = useSettings()
   const id = lang === 'id'
   const root = useRef<HTMLDivElement>(null)
   const [{ active, previous }, setShown] = useState({ active: INTRO, previous: INTRO })
@@ -101,7 +101,7 @@ export function HomeCompact(): ReactElement {
       const sceneId = `projects-${i}`
       const to = `/project/${projectSlug(p)}`
       return (
-        <li key={sceneId} data-scene={sceneId} data-active={active.id === sceneId} className="compact-project">
+        <li key={sceneId} id={`compact-project-${projectSlug(p)}`} data-scene={sceneId} data-active={active.id === sceneId} className="compact-project">
           {p.image && (
             <Link to={to} className="compact-thumb" tabIndex={-1} aria-hidden="true">
               <Image src={p.image} alt="" fill sizes="(max-width: 639px) 92vw, 220px" />
@@ -141,11 +141,7 @@ export function HomeCompact(): ReactElement {
       </aside>
 
       <div className="compact-text">
-        <div className="compact-bar">
-          <button type="button" onClick={toggleLang} aria-label={id ? 'Ganti ke bahasa Inggris' : 'Switch to Indonesian'}>{id ? 'EN' : 'ID'}</button>
-          <button type="button" onClick={(e) => toggleTheme(e.clientX, e.clientY)}>{theme === 'dark' ? (id ? 'Terang' : 'Light') : (id ? 'Gelap' : 'Dark')}</button>
-          <button type="button" className="compact-open" onClick={(e) => setView('full', e.currentTarget)}>{id ? 'Buka web lengkap' : 'Open full site'}<span aria-hidden="true">→</span></button>
-        </div>
+        <CompactBar />
 
         <header data-scene="intro">
           <Image src="/photo.jpg" alt={id ? 'Potret Ghina Emelia Yantes' : 'Portrait of Ghina Emelia Yantes'} width={900} height={1260} sizes="(max-width: 639px) 18rem, (max-width: 767px) 20rem, 32rem" className="compact-photo" />

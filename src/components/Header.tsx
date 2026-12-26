@@ -6,6 +6,7 @@ import { FaBars, FaTableColumns } from 'react-icons/fa6'
 import { LocLink as Link, NavLink } from './LocLink'
 import { NAV } from '../data/nav'
 import { useSettings } from '../context/Settings'
+import { hasCompactView } from '../lib/view'
 
 const link = 'inline-flex min-h-12 w-full items-center rounded-full px-4 text-[15px] font-medium text-fg/60 transition-colors hover:text-fg aria-[current=page]:text-fg lg:min-h-10 lg:w-auto lg:px-3 lg:text-sm'
 
@@ -43,10 +44,9 @@ export default function Header() {
   const ref = useRef<HTMLElement>(null)
   const pathname = usePathname()
   const router = useRouter()
-  /** Compact view lives on the home page, so switching to it from elsewhere goes home. */
+  /** Home and project pages switch in place; the other pages have no compact version, so switching from them goes home. */
   const openCompact = (e: ReactMouseEvent<HTMLButtonElement>) => {
-    const home = `/${lang}`
-    setView('compact', e.currentTarget, pathname === home ? undefined : () => router.push(home))
+    setView('compact', e.currentTarget, hasCompactView(pathname) ? undefined : () => router.push(`/${lang}`))
   }
   // Hover intent timers: open fast, close with a grace period so crossing menus doesn't flicker.
   const openTimer = useRef<number | undefined>(undefined)
