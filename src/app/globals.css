@@ -1656,3 +1656,9 @@ html[data-view-switch] :is(.compact, .home-full) :nth-child(n + 5) { --view-i: 5
 @keyframes view-text { from { opacity: 0; } to { opacity: 1; } }
 @keyframes view-rise { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: none; } }
 @keyframes view-header { from { opacity: 0; transform: translateY(-120%); } to { opacity: 1; transform: none; } }
+
+/* Theme change, every page: the wipe already animates it, and colours that also fade on their own drift apart,
+   leaving boxes and faint text behind. Browsers without view transitions keep the crossfade above. */
+@supports (view-transition-name: none) {
+  html.theme-animating :is(body, body *, body *::before, body *::after) { transition: none !important; }
+}
