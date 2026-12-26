@@ -33,6 +33,7 @@ const courseworkBySlug: Record<string, Pair> = {
   'uni-uno-card-game': pair('Computational Logic', 'Logika Komputasional'),
   rotorvision: pair('Linear Algebra and Geometry', 'Aljabar Linier dan Geometri'),
   notiown: pair('Algorithms and Programming 2', 'Algoritma dan Pemrograman 2'),
+  'eigentsar-ini-muka-siapa': pair('Linear Algebra and Geometry', 'Aljabar Linier dan Geometri'),
 }
 
 const terms: Term[] = [

@@ -21,6 +21,7 @@ const projectImageSizes: Record<string, readonly [number, number]> = {
   '/elevator.jpg': [1600, 1245],
   '/rotorvision-app.jpg': [1920, 1200],
   '/notiown.jpg': [1800, 1036],
+  '/eigentsar.jpg': [1600, 1000],
 }
 
 export const dynamicParams = false
