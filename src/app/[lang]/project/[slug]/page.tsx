@@ -12,7 +12,6 @@ import { LANGS, isLang } from '../../../../lib/i18n'
 type Props = { params: Promise<{ lang: string; slug: string }> }
 
 const projectImageSizes: Record<string, readonly [number, number]> = {
-  '/portfolio.jpg': [2940, 1678],
   '/algeo.jpg': [1600, 970],
   '/alproshell.jpg': [1590, 916],
   '/uni-card.jpg': [1398, 820],
