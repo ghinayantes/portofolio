@@ -1,0 +1,1002 @@
+<p align="center">
+  <img src="/readme/group/1.webp" alt="GroUp: patungan bahan baku, harga grosir untuk usaha kecil" width="100%" loading="lazy">
+</p>
+<p align="center">
+  <a href="#user-content-tim"><b>Tim</b></a> ·
+  <a href="#user-content-fitur"><b>Fitur</b></a> ·
+  <a href="#user-content-arsitektur-sistem-dan-alur-data"><b>Arsitektur</b></a> ·
+  <a href="#user-content-instalasi-dan-menjalankan-aplikasi"><b>Instalasi</b></a> ·
+  <a href="#user-content-akun-demonstrasi"><b>Akun demo</b></a> ·
+  <a href="#user-content-penggunaan-ai"><b>AI</b></a> ·
+  <a href="#user-content-atribusi"><b>Atribusi</b></a>
+</p>
+<p align="center">
+  <img src="/readme/group/2.svg" alt="Next.js 16" loading="lazy">
+  <img src="/readme/group/3.svg" alt="Supabase" loading="lazy">
+  <img src="/readme/group/4.svg" alt="WhatsApp Cloud API" loading="lazy">
+  <img src="/readme/group/5.svg" alt="AI SDK 7" loading="lazy">
+</p>
+<h4 id="user-content-tim" data-level="2">Tim</h4>
+<p><strong>Nama tim:</strong> KitaMasihPemula</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>Akun Github</th>
+<th>Peran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ghina Emelia Yantes</td>
+<td><a href="https://github.com/ghinayantes" target="_blank" rel="noopener noreferrer">@ghinayantes</a></td>
+<td>Full Stack</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Muhammad Rafiif Ansyadya</td>
+<td><a href="https://github.com/mobyy17" target="_blank" rel="noopener noreferrer">@mobyy17</a></td>
+<td>AI/LLM</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pelangi Putri Sanyoto</td>
+<td><a href="https://github.com/pelangips" target="_blank" rel="noopener noreferrer">@pelangips</a></td>
+<td>Finance</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Visakha Harumi Hendrawan</td>
+<td><a href="https://github.com/vis0287" target="_blank" rel="noopener noreferrer">@vis0287</a></td>
+<td>Product Manager</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-tentang-aplikasi" data-level="2">Tentang aplikasi</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kategori</strong></td>
+<td>Web</td>
+</tr>
+<tr>
+<td><strong>Nama aplikasi</strong></td>
+<td>GroUp</td>
+</tr>
+<tr>
+<td><strong>Demo</strong></td>
+<td><a href="https://gro-up-virid.vercel.app" target="_blank" rel="noopener noreferrer">https://gro-up-virid.vercel.app</a></td>
+</tr>
+<tr>
+<td><strong>Link Demo</strong></td>
+<td><a href="https://youtu.be/eF22tMxoxpE?si=qd1GHn3hhj5hUMLJ" target="_blank" rel="noopener noreferrer">https://youtu.be/eF22tMxoxpE?si=qd1GHn3hhj5hUMLJ</a></td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-masalah-yang-diangkat" data-level="3">Masalah yang diangkat</h5>
+<p><strong>Subtema yang diangkat:</strong> Local MSME &amp; Creative Economy</p>
+<p>Pelaku UMKM kuliner kerap menghadapi kendala dalam pengadaan bahan baku karena pembelian skala kecil memaksa mereka membayar harga eceran. Di sisi lain, harga grosir hanya berlaku untuk pembelian dalam jumlah besar yang melampaui kapasitas modal dan penyimpanan mereka. Permasalahan ini diperparah oleh minimnya informasi untuk menilai kewajaran harga pasar serta mengidentifikasi pemasok yang kredibel.</p>
+<h5 id="user-content-solusi" data-level="3">Solusi</h5>
+<p><strong>GroUp</strong> mengumpulkan pesanan dari berbagai usaha ke dalam satu <strong>batch</strong> (patungan) agar dapat memperoleh <strong>harga grosir bertingkat</strong> dari <em>supplier</em>. Semakin banyak pihak yang bergabung, semakin murah pula harga yang didapatkan. Pembeli hanya perlu melakukan pembayaran apabila <strong>kuota minimum batch</strong> telah terpenuhi. Pemesanan dapat dilakukan secara fleksibel melalui <strong>website</strong>, <strong>WhatsApp</strong>, maupun <strong>simulator WhatsApp</strong>, dengan seluruh data pesanan yang terintegrasi ke dalam <strong>batch</strong> yang sama. Selain itu, teknologi <strong>AI</strong> hadir untuk membantu membandingkan harga dengan <strong>harga pasar resmi (MVP: data PIHPS Kota Bandung)</strong>, merangkum <strong>rekam jejak supplier</strong>, serta menerjemahkan dan memahami <strong>pesan WhatsApp</strong> yang ditulis secara bebas oleh pengguna.</p>
+<h5 id="user-content-target-pengguna" data-level="3">Target pengguna</h5>
+<ul>
+<li><strong>Pembeli:</strong> pelaku UMKM kuliner (warung makan, katering, pedagang gorengan, kedai) di Kota Bandung.</li>
+<li><strong>Grosir/supplier:</strong> pedagang besar bahan pokok yang ingin menjual dalam volume pasti.</li>
+<li><strong>Admin:</strong> pengelola platform yang memverifikasi supplier dan mencatat pembayaran serta penyerahan.</li>
+</ul>
+<p align="center"><img src="/readme/group/6.webp" alt="Empat langkah: pilih batch, ikut pesan, harga turun, bayar kalau berhasil" width="100%" loading="lazy"></p>
+<h4 id="user-content-fitur" data-level="2">Fitur</h4>
+<p>Semua fitur di bawah sudah diimplementasikan dan bisa dicoba di demo.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Katalog patungan</strong></td>
+<td>Cari batch, filter kategori, lihat progres kuota dan tier harga.</td>
+</tr>
+<tr>
+<td><strong>Harga bertingkat</strong></td>
+<td>Harga turun otomatis per tier saat total pesanan naik; harga final dibekukan saat batch ditutup.</td>
+</tr>
+<tr>
+<td><strong>Pesan lewat website</strong></td>
+<td>Form pesanan di detail batch; ubah atau batalkan pesanan di <code>/pesanan</code> dengan kode pengelolaan.</td>
+</tr>
+<tr>
+<td><strong>Pesan via WhatsApp</strong></td>
+<td>Kirim <code>MULAI</code>, pilih batch, isi jumlah, konfirmasi. Juga ada <code>PESANAN</code> untuk mengecek pesanan pribadi, <code>UBAH</code> untuk meminta perubahan pesanan, dan <code>BATAL</code> untuk membatalkan proses.</td>
+</tr>
+<tr>
+<td><strong>Simulator WhatsApp</strong></td>
+<td>Coba alur WhatsApp dari website, lengkap dengan panel "Di balik layar".</td>
+</tr>
+<tr>
+<td><strong>Agen AI</strong></td>
+<td>Memahami pesan bebas. Aksi yang mengubah data tetap butuh tombol konfirmasi.</td>
+</tr>
+<tr>
+<td><strong>Cek harga wajar</strong></td>
+<td>Harga batch dibanding harga pasar PIHPS Kota Bandung, plus prediksi bulan depan.</td>
+</tr>
+<tr>
+<td><strong>Kartu kepercayaan supplier</strong></td>
+<td>Fakta rekam jejak supplier dari database dengan ringkasan singkat dari AI.</td>
+</tr>
+<tr>
+<td><strong>Radar permintaan</strong></td>
+<td>Grosir melihat bahan yang sedang banyak dicari pembeli.</td>
+</tr>
+<tr>
+<td><strong>Asisten buka batch</strong></td>
+<td>Saran harga tier dan kuota minimum, plus upload foto batch.</td>
+</tr>
+<tr>
+<td><strong>Tiga peran</strong></td>
+<td>Dashboard terpisah untuk admin, grosir, dan pembeli, dengan login berbasis peran.</td>
+</tr>
+<tr>
+<td><strong>Aktivitas AI</strong></td>
+<td>Admin memantau jalur, intent, tool, latensi, dan token setiap pesan yang diproses agen.</td>
+</tr>
+<tr>
+<td><strong>Transparansi AI</strong></td>
+<td>Halaman <code>/transparansi-ai</code> dan label "Dibantu AI" di setiap fitur yang memakai AI.</td>
+</tr>
+</tbody>
+</table></div>
+<p align="center"><img src="/readme/group/7.webp" alt="AI kepercayaan: cek harga wajar, kartu supplier, radar permintaan, asisten buka batch" width="100%" loading="lazy"></p>
+<p align="center"><img src="/readme/group/8.webp" alt="Simulator WhatsApp di browser dan beranda di ponsel" width="100%" loading="lazy"></p>
+<h5 id="user-content-siapa-melakukan-apa" data-level="3">Siapa melakukan apa</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Peran</th>
+<th>Halaman</th>
+<th>Bisa apa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pembeli</strong></td>
+<td><code>/akun</code></td>
+<td>Lihat pesanan dengan timeline kuota → bayar → serah, ubah atau batalkan selama batch terbuka.</td>
+</tr>
+<tr>
+<td><strong>Grosir</strong></td>
+<td><code>/grosir</code></td>
+<td>Buka batch (foto + asisten harga), tutup batch, pantau radar permintaan, atur profil.</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td><code>/admin</code></td>
+<td>KPI, kelola batch dan pesanan, verifikasi supplier, pantau aktivitas AI.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Batch ditutup setelah deadline. Kalau di bawah minimum, statusnya <em>tidak tercapai</em> dan tidak ada tagihan. Kalau minimum tercapai, harga final dibekukan dan pesanan menjadi <em>menunggu bayar</em>.</p>
+<h4 id="user-content-teknologi" data-level="2">Teknologi</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Lapisan</th>
+<th>Yang dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Framework</strong></td>
+<td><a href="https://nextjs.org" target="_blank" rel="noopener noreferrer">Next.js 16</a> (App Router, Server Actions, <code>proxy.ts</code>), <a href="https://react.dev" target="_blank" rel="noopener noreferrer">React 19</a>, TypeScript 5.9</td>
+</tr>
+<tr>
+<td><strong>Library</strong></td>
+<td><a href="https://ai-sdk.dev" target="_blank" rel="noopener noreferrer">AI SDK 7</a> (<code>ai</code>, <code>@ai-sdk/google</code>, <code>@ai-sdk/openai-compatible</code>), <a href="https://zod.dev" target="_blank" rel="noopener noreferrer">Zod 4</a>, <a href="https://supabase.com/docs/guides/auth/server-side" target="_blank" rel="noopener noreferrer"><code>@supabase/ssr</code></a> dan <code>@supabase/supabase-js</code>, <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener noreferrer"><code>@huggingface/transformers</code></a> (classifier ONNX)</td>
+</tr>
+<tr>
+<td><strong>Database &amp; storage</strong></td>
+<td><a href="https://supabase.com" target="_blank" rel="noopener noreferrer">Supabase</a>: PostgreSQL, Auth (email/kata sandi, peran di <code>app_metadata</code>), Storage (<code>batch-images</code>, <code>site-media</code>), Row Level Security</td>
+</tr>
+<tr>
+<td><strong>API &amp; layanan pihak ketiga</strong></td>
+<td><a href="https://developers.facebook.com/docs/whatsapp/cloud-api" target="_blank" rel="noopener noreferrer">WhatsApp Cloud API</a> (Meta), <a href="https://ai.google.dev" target="_blank" rel="noopener noreferrer">Google Gemini API</a> (model tahap 2 di production), <a href="https://vercel.com/ai-gateway" target="_blank" rel="noopener noreferrer">Vercel AI Gateway</a> (alternatif), data harga <a href="https://www.bi.go.id/hargapangan" target="_blank" rel="noopener noreferrer">PIHPS Nasional</a> (Bank Indonesia) dan SP2KP (Kemendag)</td>
+</tr>
+<tr>
+<td><strong>Hosting</strong></td>
+<td><a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a>: Fluid Compute, Vercel Schedules (cron pembersihan), Vercel WAF (rate limit simulator); konfigurasi di <code>vercel.ts</code> (<code>@vercel/config</code>)</td>
+</tr>
+<tr>
+<td><strong>AI/ML (Python)</strong></td>
+<td>pandas, scikit-learn, LightGBM, joblib (pipeline harga di <code>ai/harga/</code>); Transformers + Optimum + ONNX Runtime (pelatihan classifier di Colab)</td>
+</tr>
+<tr>
+<td><strong>Pengujian</strong></td>
+<td>Vitest, pytest, pgTAP (<code>supabase test db</code>), Playwright (rekam demo), ESLint</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-arsitektur-sistem-dan-alur-data" data-level="2">Arsitektur sistem dan alur data</h4>
+<p><a href="https://github.com/ghinayantes/GroUp#readme" target="_blank" rel="noopener noreferrer">Mermaid diagram on GitHub</a></p>
+
+<p><strong>Alur data pesanan</strong></p>
+<ol>
+<li>Grosir membuka batch (bahan, foto, tier harga, kuota minimum, deadline). Data tersimpan di tabel batch dan tier; foto di bucket <code>batch-images</code>.</li>
+<li>Pembeli memesan dari website, WhatsApp, atau simulator. Ketiga kanal menulis ke tabel pesanan yang sama melalui fungsi database, sehingga kuota dan tier harga dihitung sekali di satu tempat.</li>
+<li>Pesan WhatsApp dan simulator diproses engine agen: perintah baku dulu, lalu classifier intent, lalu LLM. LLM hanya bisa memanggil tools baca-saja; aksi yang mengubah data harus dikonfirmasi pengguna dengan tombol. Setiap langkah dicatat di <code>agent_traces</code>.</li>
+<li>Setelah deadline, batch ditutup. Bila kuota minimum tercapai, harga final dibekukan dan pesanan menjadi <em>menunggu bayar</em>; bila tidak, batch <em>tidak tercapai</em> tanpa tagihan.</li>
+<li>Admin mencatat pembayaran dan penyerahan. Cron harian menghapus data agen lama dan mengembalikan data demo ke awal.</li>
+<li>Harga pasar dibaca dari <code>prediksi.json</code> yang dihasilkan pipeline Python <code>ai/harga/</code> dari data PIHPS dan SP2KP.</li>
+</ol>
+<h4 id="user-content-instalasi-dan-menjalankan-aplikasi" data-level="2">Instalasi dan menjalankan aplikasi</h4>
+<p><strong>Prasyarat:</strong> Node.js 24 LTS, npm, akun <a href="https://supabase.com" target="_blank" rel="noopener noreferrer">Supabase</a>. Opsional: Supabase CLI + Docker (tes database), Python 3.13 (pipeline harga), <code>ffmpeg</code> (rekam video demo).</p>
+<div><pre>git clone https://github.com/ghinayantes/GroUp.git
+<span class="pl-c1">cd</span> GroUp
+npm install
+cp .env.example .env.local     <span class="pl-c"><span class="pl-c">#</span> lalu isi nilainya (lihat tabel di bawah)</span>
+npm run dev</pre></div>
+<p>Buka <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a>. Tanpa kredensial pun website sudah menampilkan batch contoh. Untuk menyimpan pesanan:</p>
+<ol>
+<li>Buat proyek Supabase, isi tiga variabel Supabase di <code>.env.local</code>.</li>
+<li>Terapkan migrasi: <code>supabase link --project-ref &lt;ref&gt;</code> lalu <code>supabase db push</code> (atau jalankan file <code>supabase/migrations/</code> berurutan di SQL Editor).</li>
+<li>Aktifkan Email/Password di Supabase Auth.</li>
+<li>Isi akun <code>DEMO_*</code>, lalu jalankan <code>npm run demo:seed</code> untuk membuat akun demo, supplier, batch, pesanan, dan foto.</li>
+</ol>
+<p>Build production: <code>npm run build &amp;&amp; npm start</code>. Deploy: hubungkan repo ke Vercel dan isi variabel yang sama di Project Settings → Environment Variables.</p>
+<h5 id="user-content-konfigurasi-tambahan-per-fitur" data-level="3">Konfigurasi tambahan per fitur</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>Yang perlu disiapkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login &amp; dashboard</td>
+<td>Supabase Auth; admin pertama dibuat lewat SQL (lihat <a href="#user-content-panduan-teknis">Supabase dan akun</a>)</td>
+</tr>
+<tr>
+<td>WhatsApp asli</td>
+<td>Aplikasi Meta + nomor WhatsApp Business, isi <code>WHATSAPP_*</code>, daftarkan webhook <code>https://&lt;domain&gt;/api/whatsapp/webhook</code></td>
+</tr>
+<tr>
+<td>Pemahaman teks bebas (tahap 2)</td>
+<td>Kunci Gemini (<code>GOOGLE_GENERATIVE_AI_API_KEY</code>) atau AI Gateway / endpoint kompatibel OpenAI</td>
+</tr>
+<tr>
+<td>Classifier tahap 1</td>
+<td>Latih di Colab (<code>ai/training/intent_classifier.ipynb</code>), taruh artefak di <code>models/intent-classifier/</code></td>
+</tr>
+<tr>
+<td>Harga pasar</td>
+<td>Python 3.13, jalankan <code>python train.py</code> di <code>ai/harga/</code></td>
+</tr>
+<tr>
+<td>Cron pembersihan</td>
+<td><code>CRON_SECRET</code> di Vercel; schedule terdaftar di <code>vercel.ts</code></td>
+</tr>
+<tr>
+<td>Rate limit simulator</td>
+<td>Aturan Vercel WAF (perintah di <a href="#user-content-panduan-teknis">Simulator WhatsApp</a>)</td>
+</tr>
+<tr>
+<td>Video &amp; klip demo</td>
+<td><code>ffmpeg</code> dan <code>npx playwright install chromium</code></td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-variabel-lingkungan-envexample" data-level="3">Variabel lingkungan (<code>.env.example</code>)</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variabel</th>
+<th>Wajib</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEXT_PUBLIC_SUPABASE_URL</code></td>
+<td>Ya</td>
+<td>URL proyek Supabase</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code></td>
+<td>Ya</td>
+<td>Publishable key Supabase (aman di browser)</td>
+</tr>
+<tr>
+<td><code>SUPABASE_SECRET_KEY</code></td>
+<td>Ya</td>
+<td>Secret key Supabase, hanya di server</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_SITE_URL</code></td>
+<td>Tidak</td>
+<td>URL publik situs untuk tautan di balasan agen</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_WHATSAPP_NUMBER</code></td>
+<td>Tidak</td>
+<td>Nomor WhatsApp (kode negara + angka) untuk tautan di website</td>
+</tr>
+<tr>
+<td><code>CRON_SECRET</code></td>
+<td>Production</td>
+<td>String acak ≥ 16 karakter untuk <code>/api/cron/cleanup</code></td>
+</tr>
+<tr>
+<td><code>WHATSAPP_API_VERSION</code></td>
+<td>WhatsApp</td>
+<td>Versi Graph API, format <code>vNN.N</code></td>
+</tr>
+<tr>
+<td><code>WHATSAPP_PHONE_NUMBER_ID</code></td>
+<td>WhatsApp</td>
+<td>ID nomor pengirim</td>
+</tr>
+<tr>
+<td><code>WHATSAPP_ACCESS_TOKEN</code></td>
+<td>WhatsApp</td>
+<td>Token akses Cloud API</td>
+</tr>
+<tr>
+<td><code>WHATSAPP_APP_SECRET</code></td>
+<td>WhatsApp</td>
+<td>Untuk verifikasi signature webhook</td>
+</tr>
+<tr>
+<td><code>WHATSAPP_VERIFY_TOKEN</code></td>
+<td>WhatsApp</td>
+<td>Token verifikasi saat mendaftarkan webhook</td>
+</tr>
+<tr>
+<td><code>AGENT_ENABLED</code></td>
+<td>Tidak</td>
+<td><code>false</code> mematikan pemahaman teks bebas</td>
+</tr>
+<tr>
+<td><code>AGENT_STAGE2_PROVIDER</code></td>
+<td>Tidak</td>
+<td><code>google</code> (production), <code>gateway</code>, atau <code>openai-compatible</code></td>
+</tr>
+<tr>
+<td><code>AGENT_STAGE2_MODEL</code></td>
+<td>Tidak</td>
+<td>ID model; kosong memakai default penyedia</td>
+</tr>
+<tr>
+<td><code>AGENT_STAGE2_OUTPUT_MODE</code></td>
+<td>Tidak</td>
+<td><code>json-text</code> (default) atau <code>native</code></td>
+</tr>
+<tr>
+<td><code>AGENT_STAGE2_THINKING_LEVEL</code></td>
+<td>Tidak</td>
+<td>Khusus <code>google</code>: <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code></td>
+</tr>
+<tr>
+<td><code>GOOGLE_GENERATIVE_AI_API_KEY</code></td>
+<td>Tahap 2</td>
+<td>Kunci Gemini API</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_API_KEY</code></td>
+<td>Tahap 2</td>
+<td>Kunci Vercel AI Gateway (lokal)</td>
+</tr>
+<tr>
+<td><code>AGENT_STAGE2_BASE_URL</code>, <code>AGENT_STAGE2_API_KEY</code></td>
+<td>Tahap 2</td>
+<td>Endpoint kompatibel OpenAI</td>
+</tr>
+<tr>
+<td><code>DEMO_PEMBELI_EMAIL</code>, <code>DEMO_PEMBELI_PASSWORD</code></td>
+<td>Demo</td>
+<td>Akun demo pembeli</td>
+</tr>
+<tr>
+<td><code>DEMO_GROSIR_EMAIL</code>, <code>DEMO_GROSIR_PASSWORD</code></td>
+<td>Demo</td>
+<td>Akun demo grosir</td>
+</tr>
+<tr>
+<td><code>DEMO_ADMIN_EMAIL</code>, <code>DEMO_ADMIN_PASSWORD</code></td>
+<td>Demo</td>
+<td>Akun demo admin</td>
+</tr>
+<tr>
+<td><code>DEMO_BASE_URL</code></td>
+<td>Tidak</td>
+<td>URL yang direkam <code>npm run demo:record</code></td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_DEMO_VIDEO_URL</code>, <code>NEXT_PUBLIC_DEMO_POSTER_URL</code></td>
+<td>Tidak</td>
+<td>Video dan poster hero beranda</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-akun-demonstrasi" data-level="2">Akun demonstrasi</h4>
+<p>Aplikasi memakai autentikasi dengan tiga peran. Juri tidak perlu mengetik email atau kata sandi:</p>
+<ol>
+<li>Buka <a href="https://gro-up-virid.vercel.app/masuk" target="_blank" rel="noopener noreferrer">https://gro-up-virid.vercel.app/masuk</a>.</li>
+<li>Pilih <strong>Coba sebagai Pembeli</strong>, <strong>Coba sebagai Grosir</strong>, atau <strong>Coba sebagai Admin</strong>.</li>
+</ol>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tombol</th>
+<th>Masuk ke</th>
+<th>Yang bisa dicoba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coba sebagai Pembeli</td>
+<td><code>/akun</code></td>
+<td>Pesanan dengan timeline, ubah/batalkan pesanan, total hemat</td>
+</tr>
+<tr>
+<td>Coba sebagai Grosir</td>
+<td><code>/grosir</code></td>
+<td>Buka batch dengan asisten harga, radar permintaan, kartu kepercayaan</td>
+</tr>
+<tr>
+<td>Coba sebagai Admin</td>
+<td><code>/admin</code></td>
+<td>KPI, kelola batch/pesanan, verifikasi supplier, Aktivitas AI</td>
+</tr>
+</tbody>
+</table></div>
+<p>Login dilakukan lewat server action, jadi kata sandi akun demo tidak pernah dikirim ke browser. Data demo kembali ke keadaan awal setiap malam (02.00 WIB). Simulator WhatsApp di <code>/simulator</code> bisa dipakai tanpa login.</p>
+<p>Untuk menjalankan demo di lokal, isi <code>DEMO_*</code> di <code>.env.local</code> lalu jalankan <code>npm run demo:seed</code>. Seed membuat 8 batch bahan pokok dengan harga yang mengikuti pasar Bandung. Patungan hanya memangkas sebagian margin distribusi, jadi hematnya 3–12%, bukan separuh harga:</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Batch</th>
+<th>Status</th>
+<th>Tier 1 / tier 2 (% harga PIHPS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cabai Merah Keriting</td>
+<td>Terbuka</td>
+<td>92% / 88%</td>
+</tr>
+<tr>
+<td>Bawang Merah</td>
+<td>Terbuka</td>
+<td>93% / 89%</td>
+</tr>
+<tr>
+<td>Telur Ayam Ras</td>
+<td>Terbuka</td>
+<td>97% / 95%</td>
+</tr>
+<tr>
+<td>Daging Ayam Ras</td>
+<td>Terbuka</td>
+<td>96% / 94%</td>
+</tr>
+<tr>
+<td>Beras Medium</td>
+<td>Berhasil, menunggu bayar</td>
+<td>97% / 95%</td>
+</tr>
+<tr>
+<td>Gula Pasir</td>
+<td>Berhasil, siap diambil</td>
+<td>97% / 95%</td>
+</tr>
+<tr>
+<td>Minyak Goreng Curah</td>
+<td>Berhasil, sudah diambil</td>
+<td>97% / 95%</td>
+</tr>
+<tr>
+<td>Bawang Putih</td>
+<td>Tidak tercapai</td>
+<td>93% / 89%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dasarnya margin perdagangan dan pengangkutan BPS: cabai ±25%, bawang ±23%, daging ayam ±12%, beras, minyak, gula, dan telur ±9–11%. Tier 1 memangkas sekitar sepertiga margin itu, tier 2 sekitar setengahnya.</p>
+<p>Foto tiap batch ada di <code>scripts/demo/images/</code> dan diunggah ke bucket <code>batch-images</code> saat seed. Rincian seed, rekaman video, dan klip simulator ada di <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/scripts/demo/README.md" target="_blank" rel="noopener noreferrer"><code>scripts/demo/README.md</code></a>.</p>
+<h4 id="user-content-isi-repo" data-level="2">Isi repo</h4>
+<p>Folder bertanda 📖 punya README sendiri. Untuk juri, urutan baca yang disarankan: <strong>PRD → agen AI → evaluasi → data dan model</strong>.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📖 <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/docs/PRD.md" target="_blank" rel="noopener noreferrer"><code>docs/PRD.md</code></a></td>
+<td>Dokumen kebutuhan produk: masalah, persona, tujuan, kebutuhan beserta statusnya, metrik, dan risiko</td>
+</tr>
+<tr>
+<td>📖 <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/lib/agent/README.md" target="_blank" rel="noopener noreferrer"><code>lib/agent/</code></a></td>
+<td>Otak chat WhatsApp dan simulator: alur tiga lapis, peta file, dan lapisan pengaman</td>
+</tr>
+<tr>
+<td>📖 <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/evals/README.md" target="_blank" rel="noopener noreferrer"><code>evals/</code></a></td>
+<td>Cara agen diuji, hasil terbaru, dan perbandingan tiga mode</td>
+</tr>
+<tr>
+<td>📖 <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/ai/README.md" target="_blank" rel="noopener noreferrer"><code>ai/</code></a></td>
+<td>Dataset intent, <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/ai/training/README.md" target="_blank" rel="noopener noreferrer">pelatihan classifier</a>, dan <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/ai/harga/README.md" target="_blank" rel="noopener noreferrer">pipeline harga pasar PIHPS</a></td>
+</tr>
+<tr>
+<td><code>models/intent-classifier/</code></td>
+<td>Model ONNX tahap 1 beserta <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/models/intent-classifier/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">model card</a></td>
+</tr>
+<tr>
+<td><code>lib/trust/</code></td>
+<td>Cek harga wajar, kartu supplier, radar permintaan (lihat <a href="#user-content-panduan-teknis">AI kepercayaan</a>)</td>
+</tr>
+<tr>
+<td>📖 <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/supabase/README.md" target="_blank" rel="noopener noreferrer"><code>supabase/</code></a></td>
+<td>Skema database, aturan bisnis di SQL, migrasi, dan tes pgTAP</td>
+</tr>
+<tr>
+<td>📖 <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/scripts/demo/README.md" target="_blank" rel="noopener noreferrer"><code>scripts/demo/</code></a></td>
+<td>Seed data demo, rekaman video, dan klip simulator</td>
+</tr>
+<tr>
+<td><code>app/</code></td>
+<td>Halaman website, dashboard (<code>admin/</code>, <code>grosir/</code>, <code>akun/</code>), dan API (<code>api/</code>)</td>
+</tr>
+<tr>
+<td><code>components/</code></td>
+<td>Komponen UI per area: <code>site/</code>, <code>dashboard/</code>, <code>trust/</code>, <code>showcase/</code>, <code>admin/</code>, <code>auth/</code></td>
+</tr>
+<tr>
+<td><code>public/demo/</code></td>
+<td>Klip simulator yang diputar di halaman depan</td>
+</tr>
+<tr>
+<td><code>test/</code></td>
+<td>Fixture dan stub bersama untuk Vitest</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-tes" data-level="2">Tes</h4>
+<div><pre>npm <span class="pl-c1">test</span>                 <span class="pl-c"><span class="pl-c">#</span> Vitest + pytest pipeline harga (SKIP_PYTEST=1 untuk melewati pytest)</span>
+npx tsc --noEmit <span class="pl-k">&amp;&amp;</span> npm run lint <span class="pl-k">&amp;&amp;</span> npm run build
+supabase start <span class="pl-k">&amp;&amp;</span> supabase db reset <span class="pl-k">&amp;&amp;</span> supabase <span class="pl-c1">test</span> db   <span class="pl-c"><span class="pl-c">#</span> tes pgTAP, butuh Docker + Supabase CLI</span></pre></div>
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title">Note</p><p>Pembayaran dan logistik belum terintegrasi. Admin mencatat status pembayaran, penyerahan, dan jadwal batch secara manual.</p>
+</div>
+<h4 id="user-content-panduan-teknis" data-level="2">Panduan teknis</h4>
+<p>Klik untuk membuka tiap bagian.</p>
+<details>
+<summary><b>Supabase dan akun</b></summary>
+<ol>
+<li>
+<p>Buat proyek Supabase dan buat file lokal <code>.env.local</code> di root proyek.</p>
+</li>
+<li>
+<p>Isi <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>, dan <code>SUPABASE_SECRET_KEY</code>. Jangan pernah menaruh secret key di variabel <code>NEXT_PUBLIC_</code> atau di browser.</p>
+</li>
+<li>
+<p>Terapkan semua file di <code>supabase/migrations/</code> secara berurutan lewat Supabase SQL Editor atau <code>supabase db push</code>. Daftar 8 migrasi dan isinya ada di <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/supabase/README.md#migrasi" target="_blank" rel="noopener noreferrer"><code>supabase/README.md</code></a>.</p>
+</li>
+<li>
+<p>Aktifkan Email/Password di Supabase Auth. Peran akun disimpan di <code>app_metadata.role</code> (<code>admin</code>, <code>grosir</code>, atau <code>pembeli</code>) dan hanya bisa diubah dengan service role. Tidak ada pendaftaran publik. Untuk admin pertama, jalankan di SQL Editor proyek sendiri (ganti alamatnya):</p>
+<div><pre><span class="pl-k">update</span> <span class="pl-c1">auth</span>.<span class="pl-c1">users</span>
+<span class="pl-k">set</span> raw_app_meta_data <span class="pl-k">=</span> coalesce(raw_app_meta_data, <span class="pl-s"><span class="pl-pds">'</span>{}<span class="pl-pds">'</span></span>::jsonb) <span class="pl-k">||</span> <span class="pl-s"><span class="pl-pds">'</span>{"role":"admin"}<span class="pl-pds">'</span></span>::jsonb
+<span class="pl-k">where</span> email <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>admin@contoh.id<span class="pl-pds">'</span></span>;</pre></div>
+<p>Jangan gunakan <code>user_metadata</code> sebagai sumber otorisasi. Keluar lalu masuk kembali agar token sesi memuat peran baru.</p>
+</li>
+<li>
+<p>Masuk di <code>/masuk</code>. <code>proxy.ts</code> membatasi <code>/admin</code> untuk admin, <code>/grosir</code> untuk grosir, dan <code>/akun</code> untuk pembeli. Tanpa sesi, user dialihkan ke <code>/masuk</code>; dengan peran lain, ke dashboard miliknya.</p>
+<ul>
+<li><strong>Admin</strong> (<code>/admin</code>): ringkasan KPI dan pembagian pesan per jalur agen; batch dan pesanan dengan filter status (tutup batch, catat pembayaran dan penyerahan); verifikasi supplier dan hubungkan akun grosir (isi kata sandi untuk membuat akun grosir baru); Aktivitas AI dari <code>agent_traces</code>.</li>
+<li><strong>Grosir</strong> (<code>/grosir</code>): ringkasan dan progres kuota, batch milik suppliernya (bisa ditutup), buka batch dengan upload foto dan asisten harga, radar permintaan, profil dengan pratinjau kartu kepercayaan.</li>
+<li><strong>Pembeli</strong> (<code>/akun</code>): ringkasan dan pesanan dengan timeline kuota → pembayaran → penyerahan; jumlah bisa diubah atau dibatalkan selama batch terbuka. Pesanan web yang dibuat saat login otomatis tercatat di akun.</li>
+</ul>
+</li>
+</ol>
+</details>
+<details>
+<summary><b>Halaman publik</b></summary>
+<p>Semua halaman publik berada di <code>app/(site)/</code> dan memakai header (pencarian + kategori) serta footer yang sama.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rute</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Hero dengan video demo, harga pasar vs patungan, tiga manfaat AI, simulator, tombol "Coba sebagai …", kategori, batch minggu ini, hitung mundur batch terdekat</td>
+</tr>
+<tr>
+<td><code>/patungan</code></td>
+<td>Katalog batch terbuka dengan pencarian, filter (kategori, hampir capai kuota, tutup ≤ 3 hari, supplier terverifikasi), dan urutan. Filter tersimpan di URL, misalnya <code>/patungan?kategori=sayuran&amp;sort=progres</code></td>
+</tr>
+<tr>
+<td><code>/patungan/&lt;id&gt;</code></td>
+<td>Detail batch: tier harga, aturan pembayaran/penyerahan, riwayat batch supplier, form pesanan</td>
+</tr>
+<tr>
+<td><code>/kategori</code>, <code>/kategori/&lt;slug&gt;</code></td>
+<td>Daftar kategori dan katalog per kategori</td>
+</tr>
+<tr>
+<td><code>/cara-kerja</code></td>
+<td>Alur patungan, simulasi harga bertingkat, perintah WhatsApp, FAQ</td>
+</tr>
+<tr>
+<td><code>/supplier</code></td>
+<td>Informasi dan pendaftaran mitra supplier lewat email</td>
+</tr>
+<tr>
+<td><code>/pesanan</code></td>
+<td>Ubah jumlah atau batalkan pesanan website memakai kode pengelolaan yang ditampilkan sekali saat pesanan dibuat</td>
+</tr>
+<tr>
+<td><code>/simulator</code></td>
+<td>Simulator WhatsApp</td>
+</tr>
+<tr>
+<td><code>/transparansi-ai</code></td>
+<td>Penjelasan cara AI dipakai</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><b>Halaman depan dan video demo</b></summary>
+<p>Hero menampilkan video demo dari <code>NEXT_PUBLIC_DEMO_VIDEO_URL</code> dan <code>NEXT_PUBLIC_DEMO_POSTER_URL</code>; tanpa env ini tampil gambar statis. Perbandingan harga pasar disembunyikan bila tidak ada data pasar.</p>
+<p>Rekam video (butuh <code>ffmpeg</code> di PATH dan browser Playwright, sekali: <code>npx playwright install chromium</code>):</p>
+<div><pre>npm run demo:seed
+npm run build <span class="pl-k">&amp;&amp;</span> npm start          <span class="pl-c"><span class="pl-c">#</span> terminal lain</span>
+npm run demo:record                 <span class="pl-c"><span class="pl-c">#</span> DEMO_BASE_URL bawaan http://localhost:3000</span></pre></div>
+<p>Skrip merekam simulator, detail batch, radar dan asisten harga sebagai grosir, serta Aktivitas AI sebagai admin, lalu mengonversi ke MP4 (H.264, <code>+faststart</code>) dan poster JPG, mengupload ke bucket <code>site-media</code>, dan mencetak nilai env yang perlu diisi. Langkah yang gagal menghentikan rekaman, jadi skrip ini juga uji asap end-to-end.</p>
+<p>Bagian "Lihat satu chat jadi keputusan" memutar tiga klip simulator asli dari <code>public/demo/</code> (WebM, poster JPG, caption VTT). Langkah agen di sampingnya menyala sesuai waktu di <code>lib/demo-clips.json</code>. Rekam ulang tanpa ffmpeg:</p>
+<div><pre>npm run demo:clips -- --base https://gro-up-virid.vercel.app --channel msedge   <span class="pl-c"><span class="pl-c">#</span> --only &lt;id&gt; untuk satu skenario</span></pre></div>
+<p>Skenario dan teksnya ada di <code>lib/demo-clips.ts</code>. Setiap klip hanya disimpan bila balasan agen sesuai harapan (tombol konfirmasi, jawaban dari PIHPS, atau perintah manipulatif dialihkan ke menu); kalau tidak, dicoba ulang sampai tiga kali.</p>
+</details>
+<details>
+<summary><b>AI kepercayaan</b></summary>
+<p>Semua angka dihitung dari data, dan fitur disembunyikan bila datanya tidak cukup. Fitur yang dibantu AI diberi label "Dibantu AI" yang menautkan ke <code>/transparansi-ai</code>.</p>
+<ul>
+<li><strong>Cek harga wajar</strong> (<code>lib/trust/fair-price.ts</code>): harga tier saat ini dibanding harga PIHPS Kota Bandung untuk bahan dan satuan yang sama, di kartu dan detail batch, beserta prediksi bulan depan dari <code>ai/harga/output/prediksi.json</code> (model dan galat validasinya ikut ditampilkan). Ringkasan pembeli menghitung total hemat dari pesanan yang punya data pasar.</li>
+<li><strong>Kartu kepercayaan supplier</strong> (<code>lib/trust/supplier.ts</code>): fakta dari database plus ringkasan 1–2 kalimat dari model tahap 2. Ringkasan dengan angka atau bulan yang tidak ada di fakta (<code>isGrounded</code>), error, atau lewat 5 detik diganti template. Hasilnya di-cache di <code>suppliers.trust_summary</code> selama 24 jam atau sampai faktanya berubah.</li>
+<li><strong>Radar permintaan</strong> (<code>lib/trust/demand-radar.ts</code>, <code>/grosir/radar</code>): minat aktif dikelompokkan per bahan, dengan kuantitas mingguan per satuan, permintaan sekali beli, tren 14 hari, dan harga pasar. Bahan dengan kurang dari 2 pengirim tidak ditampilkan.</li>
+<li><strong>Asisten buka batch</strong>: saran tier 95% dan 90% dari harga pasar (dibulatkan ke bawah ke Rp100), kuota minimum dari radar, dan peringatan bila ada tier ≥ harga pasar. Peringatan tidak memblokir penyimpanan.</li>
+</ul>
+</details>
+<details>
+<summary><b>Mode demo</b></summary>
+<p>Isi <code>DEMO_PEMBELI_EMAIL/PASSWORD</code>, <code>DEMO_GROSIR_EMAIL/PASSWORD</code>, dan <code>DEMO_ADMIN_EMAIL/PASSWORD</code> di <code>.env.local</code> (dan di Vercel), lalu jalankan:</p>
+<div><pre>npm run demo:seed                  <span class="pl-c"><span class="pl-c">#</span> idempoten; memakai SUPABASE_SECRET_KEY</span>
+npm run demo:seed -- --tanpa-llm   <span class="pl-c"><span class="pl-c">#</span> trace simulasi tanpa memanggil LLM tahap 2</span></pre></div>
+<p>Skrip ini membuat 3 akun demo, supplier "Grosir Demo" (terverifikasi, milik akun grosir demo), 8 batch bahan PIHPS di berbagai status (persen tier per komoditas ada di <code>TIER_PCT</code>, <code>scripts/demo/plan.ts</code>), pesanan pembeli demo, ±36 minat permintaan dari 15 pengirim fiktif, dan ±200 trace agen dari skenario simulator. Bila tahap 2 dikonfigurasi, skenario memakai LLM dengan cache di <code>evals/cache/demo-seed</code>, jadi pesan yang berulang hanya memanggil model sekali.</p>
+<p>Di <code>/masuk</code>, blok "Coba sebagai juri" login ke akun demo lewat server action, jadi kata sandi tidak pernah dikirim ke browser. <code>reset_demo_data()</code> berjalan setiap malam lewat <code>cleanup_agent_data()</code>: data buatan akun demo setelah seed dihapus dan data seed dikembalikan ke keadaan awal.</p>
+</details>
+<details>
+<summary><b>WhatsApp Cloud API</b></summary>
+<p>Isi server-side <code>WHATSAPP_API_VERSION</code> (format <code>vNN.N</code>), <code>WHATSAPP_ACCESS_TOKEN</code>, <code>WHATSAPP_PHONE_NUMBER_ID</code>, <code>WHATSAPP_VERIFY_TOKEN</code>, dan <code>WHATSAPP_APP_SECRET</code>. Opsional, isi <code>NEXT_PUBLIC_WHATSAPP_NUMBER</code> (kode negara dan angka saja) agar website menampilkan tautan WhatsApp.</p>
+<p>Daftarkan callback Meta ke <code>https://&lt;domain-publik&gt;/api/whatsapp/webhook</code>, masukkan verify token yang sama, lalu subscribe ke event <code>messages</code>. Webhook harus memakai HTTPS yang dapat dijangkau Meta; pengembangan lokal bisa memakai tunnel HTTPS.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Perintah</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MULAI</code></td>
+<td>Pilih batch, baca aturan, isi jumlah, konfirmasi</td>
+</tr>
+<tr>
+<td><code>PESANAN</code></td>
+<td>Tampilkan pesanan aktif dari nomor yang sama</td>
+</tr>
+<tr>
+<td><code>UBAH &lt;kode&gt; &lt;jumlah&gt;</code></td>
+<td>Ubah jumlah (setelah tombol konfirmasi) selama batch terbuka</td>
+</tr>
+<tr>
+<td><code>BATAL &lt;kode&gt;</code></td>
+<td>Batalkan pesanan (setelah tombol konfirmasi) selama batch terbuka</td>
+</tr>
+<tr>
+<td><code>BATAL</code></td>
+<td>Tutup pertanyaan yang sedang berjalan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Webhook memverifikasi signature, mengabaikan ID pesan duplikat, dan memproses pesan setelah respons dikirim (<code>after()</code>).</p>
+</details>
+<details>
+<summary><b>Simulator WhatsApp</b></summary>
+<p>Buka <code>/simulator</code> (tautan "Coba simulator" di header dan footer). Simulator memanggil <code>POST /api/simulator/message</code> dan memakai engine yang sama dengan webhook WhatsApp (<code>lib/agent/</code>), jadi alurnya identik: kirim <code>MULAI</code>, tekan "Pilih batch", pilih baris, isi jumlah, lalu tekan "Ya, ikut". Panel "Di balik layar" menampilkan jalur, alasan, guard aktif, tahap, intent, keyakinan, slot, tool, latensi, dan token tiap pesan.</p>
+<ul>
+<li>
+<p>Identitas pengunjung disimpan di cookie <code>sim_session</code> (httpOnly, 7 hari). Pesanan tercatat dengan kanal <code>simulator</code> dan nama usaha yang diisi pengunjung di atas chat (wajib, 2–80 karakter, disimpan di <code>localStorage</code> browser), setara nama profil WhatsApp.</p>
+</li>
+<li>
+<p>Paling banyak 50 pesanan simulator aktif per batch. Pengelola bisa menghapus semua pesanan simulator di batch terbuka lewat tombol "Hapus pesanan simulator" di dasbor admin (<code>DELETE /api/admin/simulator-orders</code>).</p>
+</li>
+<li>
+<p>Endpoint simulator publik. Sebelum demo, pasang rate limit Vercel WAF 30 permintaan per menit per IP (butuh <code>vercel link</code>):</p>
+<div><pre>vercel firewall rules add <span class="pl-s"><span class="pl-pds">"</span>Rate limit simulator<span class="pl-pds">"</span></span> \
+  --condition <span class="pl-s"><span class="pl-pds">'</span>{"type":"path","op":"eq","value":"/api/simulator/message"}<span class="pl-pds">'</span></span> \
+  --action rate_limit \
+  --rate-limit-window 60 \
+  --rate-limit-requests 30 \
+  --rate-limit-keys ip \
+  --rate-limit-action deny --yes
+vercel firewall diff
+vercel firewall publish --yes</pre></div>
+</li>
+</ul>
+</details>
+<details>
+<summary><b>Agen AI</b></summary>
+<p>Diagram alur, peta file, dan daftar pengaman lengkapnya ada di <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/lib/agent/README.md" target="_blank" rel="noopener noreferrer"><code>lib/agent/README.md</code></a>. Teks bebas dari WhatsApp dan simulator diproses tiga lapis:</p>
+<ol>
+<li><strong>Perintah baku</strong> (<code>MULAI</code>, <code>PESANAN</code>, <code>UBAH</code>, <code>BATAL</code>, tombol) tanpa AI.</li>
+<li><strong>Tahap 1:</strong> classifier intent lokal (IndoBERT-lite, ONNX int8, <code>models/intent-classifier/</code>). Intent di atas ambang per intent langsung diproses tanpa LLM; sisanya diteruskan ke tahap 2.</li>
+<li><strong>Tahap 2:</strong> model bahasa dengan tools baca-saja (<code>cari_batch</code>, <code>detail_batch</code>, <code>pesanan_saya</code>, <code>harga_pasar</code>). Teks dan riwayat diredaksi dulu (nomor telepon, email, deret angka panjang), angka di jawaban harus ada di hasil tool, dan setiap pengirim dibatasi 20 panggilan per jam (panggilan yang gagal ikut dihitung).</li>
+</ol>
+<p>Setiap aksi yang mengubah data tetap butuh tombol konfirmasi. Balasan AI diberi awalan 🤖, dan balasan AI pertama dalam 24 jam menautkan <code>/transparansi-ai</code>.</p>
+<p>Harga pasar dibaca dari <code>ai/harga/output/prediksi.json</code> (PIHPS Kota Bandung, bulanan). Untuk memperbarui: jalankan pipeline di <code>ai/harga/</code> (lihat <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/ai/harga/README.md" target="_blank" rel="noopener noreferrer">README di sana</a>), commit <code>prediksi.json</code>, lalu push.</p>
+<p><strong>Penyedia model tahap 2</strong></p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nama</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGENT_STAGE2_PROVIDER</code></td>
+<td><code>gateway</code> (default, Vercel AI Gateway; butuh kartu kredit terdaftar di akun Vercel), <code>google</code> (Gemini), atau <code>openai-compatible</code></td>
+</tr>
+<tr>
+<td><code>AGENT_STAGE2_MODEL</code></td>
+<td>ID model. Kosong → <code>nvidia/nemotron-3.5-lightning-free</code> untuk <code>gateway</code>, <code>gemini-3.5-flash-lite</code> untuk <code>google</code>. Wajib untuk <code>openai-compatible</code></td>
+</tr>
+<tr>
+<td><code>GOOGLE_GENERATIVE_AI_API_KEY</code></td>
+<td>Kunci Gemini dari <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">https://aistudio.google.com/apikey</a></td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_API_KEY</code></td>
+<td>Kunci AI Gateway untuk lokal (di Vercel cukup OIDC)</td>
+</tr>
+<tr>
+<td><code>AGENT_STAGE2_BASE_URL</code>, <code>AGENT_STAGE2_API_KEY</code></td>
+<td>Endpoint kompatibel OpenAI, misalnya OpenCode Zen <code>https://opencode.ai/zen/v1</code>, OpenRouter, atau NVIDIA NIM</td>
+</tr>
+<tr>
+<td><code>AGENT_STAGE2_OUTPUT_MODE</code></td>
+<td><code>json-text</code> (default) atau <code>native</code> (output terstruktur)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Konfigurasi yang tidak lengkap mematikan tahap 2 dengan peringatan di log; teks bebas dibalas menu. Production saat ini memakai <code>google</code>.</p>
+<p><strong>Dataset, pelatihan, dan eval</strong></p>
+<div><pre>npm run data:check          <span class="pl-c"><span class="pl-c">#</span> validasi format dataset intent</span>
+npm run data:generate       <span class="pl-c"><span class="pl-c">#</span> data sintetis lewat penyedia tahap 2 di atas</span>
+npm run data:build          <span class="pl-c"><span class="pl-c">#</span> split train/val/test</span>
+npm run model:calibrate     <span class="pl-c"><span class="pl-c">#</span> ambang per intent dari val → models/intent-classifier/thresholds.json</span>
+npm run <span class="pl-c1">eval</span> -- --mode router   <span class="pl-c"><span class="pl-c">#</span> juga: --mode fixed-only, --mode llm-only, --suite &lt;nama&gt;</span>
+npm run eval:report         <span class="pl-c"><span class="pl-c">#</span> tulis evals/REPORT.md</span></pre></div>
+<p>Pelatihan dijalankan di Colab (<a href="https://github.com/ghinayantes/GroUp/blob/HEAD/ai/training/README.md" target="_blank" rel="noopener noreferrer"><code>ai/training/</code></a>). Format dataset: <code>ai/data/intent_guidelines.md</code> dan <code>evals/datasets/README.md</code>. Cara eval: <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/evals/README.md" target="_blank" rel="noopener noreferrer"><code>evals/README.md</code></a>; hasil: <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/evals/REPORT.md" target="_blank" rel="noopener noreferrer"><code>evals/REPORT.md</code></a>; model card: <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/models/intent-classifier/MODEL_CARD.md" target="_blank" rel="noopener noreferrer"><code>models/intent-classifier/MODEL_CARD.md</code></a>.</p>
+</details>
+<details>
+<summary><b>Pembersihan data agen</b></summary>
+<p><code>vercel.ts</code> mendaftarkan Vercel Schedule <code>agent-cleanup</code> setiap hari pukul 02.00 WIB yang memanggil <code>GET /api/cron/cleanup</code>. Endpoint ini menolak permintaan tanpa header <code>Authorization: Bearer &lt;CRON_SECRET&gt;</code>, lalu menjalankan <code>cleanup_agent_data</code>: riwayat pesan dan ID pesan masuk dihapus setelah 30 hari, trace setelah 90 hari, sesi yang kedaluwarsa, lalu <code>reset_demo_data()</code> untuk mode demo. Schedule hanya berjalan di deployment production. Untuk menjalankannya manual:</p>
+<div><pre>curl -H <span class="pl-s"><span class="pl-pds">"</span>Authorization: Bearer <span class="pl-smi">$CRON_SECRET</span><span class="pl-pds">"</span></span> https://<span class="pl-k">&lt;</span>domain<span class="pl-k">&gt;</span>/api/cron/cleanup</pre></div>
+</details>
+<details>
+<summary><b>Variabel lingkungan tambahan</b></summary>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nama</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEXT_PUBLIC_SITE_URL</code></td>
+<td>URL publik situs, dipakai di tautan balasan agen. Di Vercel jatuh ke <code>VERCEL_PROJECT_PRODUCTION_URL</code> bila kosong</td>
+</tr>
+<tr>
+<td><code>CRON_SECRET</code></td>
+<td>String acak ≥ 16 karakter (huruf dan angka) untuk endpoint pembersihan</td>
+</tr>
+<tr>
+<td><code>DEMO_PEMBELI_EMAIL</code>, <code>DEMO_PEMBELI_PASSWORD</code>, <code>DEMO_GROSIR_EMAIL</code>, <code>DEMO_GROSIR_PASSWORD</code>, <code>DEMO_ADMIN_EMAIL</code>, <code>DEMO_ADMIN_PASSWORD</code></td>
+<td>Akun demo untuk "Coba sebagai juri" di <code>/masuk</code> dan <code>npm run demo:seed</code></td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_DEMO_VIDEO_URL</code>, <code>NEXT_PUBLIC_DEMO_POSTER_URL</code></td>
+<td>Video dan poster hero halaman depan, dicetak oleh <code>npm run demo:record</code></td>
+</tr>
+<tr>
+<td><code>AGENT_ENABLED</code></td>
+<td><code>false</code> mematikan pemahaman teks bebas; teks bebas hanya dibalas menu (sakelar darurat)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h4 id="user-content-penggunaan-ai" data-level="2">Penggunaan AI</h4>
+<h5 id="user-content-ai-di-dalam-aplikasi" data-level="3">AI di dalam aplikasi</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Model / metode</th>
+<th>Dipakai untuk</th>
+<th>Batasan dan pengaman</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classifier intent (tahap 1)</td>
+<td>Fine-tune <code>indobenchmark/indobert-lite-base-p1</code> (dipilih dari dua kandidat, bersama <code>intfloat/multilingual-e5-small</code>), diekspor ke ONNX int8 (±12 MB)</td>
+<td>Mengenali 9 intent pesan WhatsApp tanpa memanggil LLM</td>
+<td>Hanya dipakai kalau model cukup yakin (ambang per intent untuk presisi ≥ 97%); pesan yang meragukan diteruskan ke Gemini. Di data uji: presisi 97,6% pada pesan yang diterima, 73,8% pesan selesai tanpa LLM, latensi p95 23,7 ms. Lihat <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/models/intent-classifier/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">model card</a></td>
+</tr>
+<tr>
+<td>Agen tahap 2</td>
+<td>Gemini <code>gemini-3.5-flash-lite</code> lewat AI SDK (bisa diganti ke AI Gateway / endpoint kompatibel OpenAI)</td>
+<td>Menjawab pertanyaan bebas dengan tools baca-saja <code>cari_batch</code>, <code>detail_batch</code>, <code>pesanan_saya</code>, <code>harga_pasar</code></td>
+<td>Data pribadi diredaksi sebelum dikirim; angka di jawaban harus ada di hasil tool; 20 panggilan/jam per pengirim; aksi yang mengubah data wajib dikonfirmasi tombol; balasan diberi awalan 🤖</td>
+</tr>
+<tr>
+<td>Ringkasan kepercayaan supplier</td>
+<td>Model tahap 2 yang sama</td>
+<td>Ringkasan 1–2 kalimat dari fakta supplier di database</td>
+<td>Ringkasan yang memuat angka atau bulan di luar fakta, error, atau lebih dari 5 detik diganti template; cache 24 jam</td>
+</tr>
+<tr>
+<td>Harga pasar &amp; prediksi</td>
+<td>Naive baseline, model statistik, dan LightGBM dengan validasi walk-forward (<code>ai/harga/</code>)</td>
+<td>Membandingkan harga batch dengan harga pasar dan status volatilitas</td>
+<td>Model non-naive hanya dipilih bila menang ≥ 10% atas naive; MAPE validasi ditampilkan di UI</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua fitur berbantuan AI diberi label "Dibantu AI" yang menautkan ke <code>/transparansi-ai</code>. Admin bisa memeriksa setiap keputusan agen di halaman Aktivitas AI.</p>
+<p><strong>Data dan evaluasi.</strong> Data latih classifier sebagian besar sintetis: <code>ai/data/raw/train_wa.jsonl</code> dan <code>ai/data/raw/synthetic.jsonl</code> (dihasilkan <code>npm run data:generate</code> dengan model tahap 2). Data uji (<code>ai/data/test.jsonl</code>, 225 baris) ditulis manusia dan tidak pernah dipakai saat latihan atau kalibrasi. Di data itu classifier mencapai akurasi dan macro-F1 89,8%. Hasil lengkap ada di <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/evals/REPORT.md" target="_blank" rel="noopener noreferrer"><code>evals/REPORT.md</code></a>; suite e2e, extract, dan safety belum dibuat.</p>
+<h5 id="user-content-ai-dalam-proses-pengembangan" data-level="3">AI dalam proses pengembangan</h5>
+<p>Tim memakai asisten koding AI (Claude Code, Anthropic) untuk membantu menulis dan merefaktor kode, menulis tes, membuat dokumentasi, dan merender gambar README. Pedoman kerja untuk asisten AI ada di <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/AGENTS.md" target="_blank" rel="noopener noreferrer"><code>AGENTS.md</code></a>. Semua keluaran AI ditinjau tim, diuji dengan Vitest, pytest, dan pgTAP, lalu diverifikasi manual sebelum di-commit.</p>
+<h4 id="user-content-atribusi" data-level="2">Atribusi</h4>
+<h5 id="user-content-foto-batch-demo-scriptsdemoimages" data-level="3">Foto batch demo (<code>scripts/demo/images/</code>)</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Sumber</th>
+<th>Pembuat</th>
+<th>Lisensi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>telur_ayam_ras.jpg</code></td>
+<td><a href="https://commons.wikimedia.org/wiki/File:A_Tray_Of_Eggs.jpg" target="_blank" rel="noopener noreferrer">A Tray Of Eggs.jpg</a>, Wikimedia Commons</td>
+<td>safaritravelplus</td>
+<td><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a></td>
+</tr>
+<tr>
+<td><code>beras_medium.jpg</code></td>
+<td><a href="https://commons.wikimedia.org/wiki/File:Thai_jasmine_rice_uncooked.jpg" target="_blank" rel="noopener noreferrer">Thai jasmine rice uncooked.jpg</a>, Wikimedia Commons</td>
+<td>Takeaway</td>
+<td><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></td>
+</tr>
+<tr>
+<td><code>cabai_merah_keriting.jpg</code>, <code>bawang_merah.jpg</code>, <code>bawang_putih.jpg</code>, <code>daging_ayam_ras.jpg</code>, <code>gula_pasir.jpg</code>, <code>minyak_goreng_curah.jpg</code></td>
+<td>Foto dari Googgle</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Gambar README di <code>.github/assets/</code> dan screenshot aplikasi dibuat sendiri oleh tim.</p>
+<h5 id="user-content-data" data-level="3">Data</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Sumber</th>
+<th>Dipakai di</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harga pangan Kota Bandung</td>
+<td><a href="https://www.bi.go.id/hargapangan" target="_blank" rel="noopener noreferrer">PIHPS Nasional</a>, Bank Indonesia</td>
+<td><code>ai/harga/dataset/</code>, model harga pasar, cek harga wajar, tool <code>harga_pasar</code></td>
+</tr>
+<tr>
+<td>Harga pangan Jawa Barat (SP2KP)</td>
+<td>Kementerian Perdagangan, lewat <a href="https://databoks.katadata.co.id" target="_blank" rel="noopener noreferrer">Databoks</a></td>
+<td><code>ai/harga/dataset/</code>, pembanding saat analisis</td>
+</tr>
+<tr>
+<td>Harga ikan Jawa Barat</td>
+<td>Tepas Jabar, lewat <a href="https://databoks.katadata.co.id" target="_blank" rel="noopener noreferrer">Databoks</a></td>
+<td><code>ai/harga/dataset/</code>, pembanding saat analisis</td>
+</tr>
+<tr>
+<td>Berita harga pangan</td>
+<td>Rilis dan berita Disdagin Kota Bandung, Bisnis.com, dan berita harga pasar tradisional yang mengutip PIHPS</td>
+<td><code>ai/harga/dataset/</code>, pembanding saat analisis</td>
+</tr>
+<tr>
+<td>Margin perdagangan dan pengangkutan</td>
+<td><a href="https://www.bps.go.id" target="_blank" rel="noopener noreferrer">Badan Pusat Statistik</a></td>
+<td>Persentase tier harga demo (<code>scripts/demo/plan.ts</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Model harga pasar hanya memakai PIHPS Kota Bandung. Sumber lain berbeda cakupan atau satuan, jadi hanya dipakai untuk memvalidasi tren. Jumlah baris, periode, dan alasan per sumber ada di <a href="https://github.com/ghinayantes/GroUp/blob/HEAD/ai/harga/README.md#sumber-data" target="_blank" rel="noopener noreferrer"><code>ai/harga/README.md</code></a>.</p>
+<h5 id="user-content-model-font-dan-desain" data-level="3">Model, font, dan desain</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Aset</th>
+<th>Sumber</th>
+<th>Lisensi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>indobenchmark/indobert-lite-base-p1</code></td>
+<td><a href="https://huggingface.co/indobenchmark/indobert-lite-base-p1" target="_blank" rel="noopener noreferrer">Hugging Face</a>, IndoNLU</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><code>intfloat/multilingual-e5-small</code></td>
+<td><a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener noreferrer">Hugging Face</a></td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Gemini API</td>
+<td><a href="https://ai.google.dev" target="_blank" rel="noopener noreferrer">Google AI</a></td>
+<td><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API Additional Terms</a></td>
+</tr>
+<tr>
+<td>Font Fredoka</td>
+<td><a href="https://fonts.google.com/specimen/Fredoka" target="_blank" rel="noopener noreferrer">Google Fonts</a> lewat <code>next/font</code></td>
+<td>SIL Open Font License 1.1</td>
+</tr>
+<tr>
+<td>Referensi gaya visual</td>
+<td>"Grocery Website Design" oleh Obayedul Islam, Dribbble</td>
+<td>Hanya inspirasi tata letak dan palet; tidak ada aset yang disalin</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-kode-dan-library-pihak-ketiga" data-level="3">Kode dan library pihak ketiga</h5>
+<p>Semua library dipasang lewat npm dan pip sesuai versi di <code>package.json</code>, <code>ai/harga/requirements.txt</code>, dan <code>ai/training/requirements.txt</code>, masing-masing dengan lisensinya sendiri (Next.js, React, AI SDK, Supabase JS: MIT/Apache-2.0; pandas, scikit-learn: BSD-3-Clause; LightGBM: MIT). Tidak ada template atau kode pihak ketiga yang disalin langsung ke repo.</p>
+<p align="center">
+  <img src="/readme/group/9.webp" alt="GroUp: beli bareng, harga lebih ringan" width="100%" loading="lazy">
+</p>

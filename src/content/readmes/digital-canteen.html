@@ -1,0 +1,191 @@
+<h3 id="user-content--kantin-digital-gku-2" data-level="1">🏫 Kantin Digital GKU 2</h3>
+<p>Simulasi sistem pemesanan makanan berbasis terminal (CLI) menggunakan Python.<br>
+Project ini meniru sistem kantin digital dengan fitur pemilihan vendor, pemesanan menu, pembayaran (Cash / QRIS), serta status antrean secara real-time.</p>
+<hr>
+<h4 id="user-content--deskripsi-project" data-level="2">📌 Deskripsi Project</h4>
+<p><strong>Kantin Digital GKU 2</strong> adalah program berbasis Python yang mensimulasikan proses:</p>
+<ul>
+<li>Login ke website kantin</li>
+<li>Melihat daftar vendor</li>
+<li>Memilih menu</li>
+<li>Menambahkan ke keranjang</li>
+<li>Menambahkan catatan pesanan</li>
+<li>Menghitung total pembayaran</li>
+<li>Pembayaran (Cash / QRIS)</li>
+<li>Simulasi status antrean &amp; memasak</li>
+<li>Notifikasi pesanan siap</li>
+</ul>
+<p>Project ini dibuat sebagai latihan pemrograman Python dengan konsep:</p>
+<ul>
+<li>List of Dictionary</li>
+<li>Function modular</li>
+<li>Looping &amp; Validation</li>
+<li>Randomisasi</li>
+<li>Simulasi waktu (time.sleep)</li>
+<li>Optional QR Code generation</li>
+</ul>
+<hr>
+<h4 id="user-content--fitur-utama" data-level="2">🎯 Fitur Utama</h4>
+<h5 id="user-content--1-sistem-login-website" data-level="3">✅ 1. Sistem Login Website</h5>
+<p>User harus memasukkan:</p>
+<div><pre><code>KantinGKU2.com
+</code></pre></div>
+<hr>
+<h5 id="user-content--2-10-vendor-kantin" data-level="3">✅ 2. 10 Vendor Kantin</h5>
+<p>Daftar vendor yang tersedia:</p>
+<ol>
+<li>Pojok Pas Minang</li>
+<li>Lentera Moza</li>
+<li>Toony</li>
+<li>Sate Madu</li>
+<li>Rengganis</li>
+<li>Kedai Hijau</li>
+<li>Nata Rasa D'Manzanie</li>
+<li>Kantin Bagas</li>
+<li>Krenzzz Fried Chicken</li>
+<li>Licon</li>
+</ol>
+<hr>
+<h5 id="user-content--3-random-ketersediaan-menu" data-level="3">✅ 3. Random Ketersediaan Menu</h5>
+<p>Setiap program dijalankan:</p>
+<ul>
+<li>Status menu akan diacak (tersedia / habis)</li>
+<li>Menu habis akan diberi tanda <code>(HABIS)</code></li>
+</ul>
+<hr>
+<h5 id="user-content--4-sistem-keranjang" data-level="3">✅ 4. Sistem Keranjang</h5>
+<ul>
+<li>Bisa memilih lebih dari satu menu</li>
+<li>Ketik <code>selesai</code> untuk checkout</li>
+<li>Ketik <code>kembali</code> untuk kembali ke daftar vendor</li>
+<li>Bisa menambahkan catatan tambahan</li>
+</ul>
+<hr>
+<h5 id="user-content--5-pembayaran" data-level="3">✅ 5. Pembayaran</h5>
+<p>Tersedia 2 metode:</p>
+<h6 id="user-content--cash" data-level="4">💵 Cash</h6>
+<p>Simulasi pembayaran tunai di kasir.</p>
+<h6 id="user-content--qris" data-level="4">📱 QRIS</h6>
+<ul>
+<li>Generate kode pembayaran random</li>
+<li>Jika library <code>qrcode</code> terinstall → tampil QR ASCII</li>
+<li>Jika tidak → tampil kode teks saja</li>
+</ul>
+<hr>
+<h5 id="user-content--6-simulasi-status-pesanan" data-level="3">✅ 6. Simulasi Status Pesanan</h5>
+<p>Setelah pembayaran berhasil:</p>
+<ul>
+<li>Estimasi waktu 15–60 detik</li>
+<li>Bisa masuk antrean dulu atau langsung dimasak</li>
+<li>Countdown real-time</li>
+<li>Notifikasi:</li>
+</ul>
+<div><pre><code>TING TUNG! 🔔
+PESANAN ANDA SUDAH SIAP!
+</code></pre></div>
+<hr>
+<h4 id="user-content-️-teknologi-yang-digunakan" data-level="2">🛠️ Teknologi yang Digunakan</h4>
+<ul>
+<li>Python 3.x</li>
+<li>Library bawaan:
+<ul>
+<li>time</li>
+<li>random</li>
+<li>string</li>
+</ul>
+</li>
+<li>Optional:
+<ul>
+<li>qrcode</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="user-content--instalasi--cara-menjalankan" data-level="2">📦 Instalasi &amp; Cara Menjalankan</h4>
+<h5 id="user-content-1️⃣-clone-repository" data-level="3">1️⃣ Clone Repository</h5>
+<div><pre>git clone https://github.com/username/kantin-digital-gku2.git
+<span class="pl-c1">cd</span> kantin-digital-gku2</pre></div>
+<hr>
+<h5 id="user-content-2️⃣-install-python-jika-belum-ada" data-level="3">2️⃣ Install Python (Jika Belum Ada)</h5>
+<p>Download dari:
+<a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">https://www.python.org/downloads/</a></p>
+<p>Cek versi:</p>
+<div><pre>python --version</pre></div>
+<hr>
+<h5 id="user-content-3️⃣-opsional-install-library-qr-code" data-level="3">3️⃣ (Opsional) Install Library QR Code</h5>
+<p>Agar QR tampil dalam bentuk ASCII:</p>
+<div><pre>pip install qrcode</pre></div>
+<p>Jika tidak diinstall, program tetap berjalan (fallback ke kode teks).</p>
+<hr>
+<h5 id="user-content-4️⃣-jalankan-program" data-level="3">4️⃣ Jalankan Program</h5>
+<div><pre>python nama_file.py</pre></div>
+<p>Contoh:</p>
+<div><pre>python kantin.py</pre></div>
+<hr>
+<h4 id="user-content--struktur-program" data-level="2">🧠 Struktur Program</h4>
+<p>Program dibagi menjadi beberapa bagian:</p>
+<h5 id="user-content--bagian-1--data-vendor" data-level="3">🔹 Bagian 1 – Data Vendor</h5>
+<ul>
+<li>DAFTAR_VENDOR</li>
+<li>randomize_ketersediaan()</li>
+</ul>
+<h5 id="user-content--bagian-2--vendor" data-level="3">🔹 Bagian 2 – Vendor</h5>
+<ul>
+<li>tampilkan_daftar_vendor()</li>
+<li>minta_input_vendor()</li>
+</ul>
+<h5 id="user-content--bagian-3--menu--keranjang" data-level="3">🔹 Bagian 3 – Menu &amp; Keranjang</h5>
+<ul>
+<li>tampilkan_menu_spesifik()</li>
+<li>minta_input_pesanan()</li>
+</ul>
+<h5 id="user-content--bagian-4--pembayaran" data-level="3">🔹 Bagian 4 – Pembayaran</h5>
+<ul>
+<li>hitung_total_biaya()</li>
+<li>proses_pembayaran_akhir()</li>
+<li>tampilkan_status_pesanan()</li>
+</ul>
+<h5 id="user-content--bagian-5--main-program" data-level="3">🔹 Bagian 5 – Main Program</h5>
+<ul>
+<li>main()</li>
+</ul>
+<hr>
+<h4 id="user-content--alur-program" data-level="2">🔄 Alur Program</h4>
+<div><pre><code>Login Website
+      ↓
+Tampilkan Vendor
+      ↓
+Pilih Vendor
+      ↓
+Tampilkan Menu
+      ↓
+Pilih Menu
+      ↓
+Hitung Total
+      ↓
+Konfirmasi
+      ↓
+Pembayaran
+      ↓
+Status Pesanan
+      ↓
+Selesai
+</code></pre></div>
+<hr>
+<h4 id="user-content--konsep-python-yang-dipakai" data-level="2">🎓 Konsep Python yang Dipakai</h4>
+<p>Project ini melatih:</p>
+<ul>
+<li>Function modular programming</li>
+<li>Nested list &amp; dictionary</li>
+<li>Looping (while &amp; for)</li>
+<li>Exception handling (try-except)</li>
+<li>Conditional logic</li>
+<li>Random generator</li>
+<li>Time delay simulation</li>
+<li>ASCII QR Code</li>
+<li>Recursion (pemanggilan ulang main())</li>
+</ul>
+<hr>
+<h4 id="user-content--license" data-level="2">📄 License</h4>
+<p>Project ini dibuat untuk keperluan pembelajaran.<br>
+Bebas digunakan dan dikembangkan kembali.</p>

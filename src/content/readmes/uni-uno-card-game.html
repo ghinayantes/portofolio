@@ -1,0 +1,314 @@
+<h3 id="user-content-uni--praktikum--tugas-besar" data-level="1">UNI — Praktikum / Tugas Besar</h3>
+<blockquote>
+<p>Implementasi permainan kartu UNO dalam bahasa pemrograman <strong>Prolog</strong> dengan berbagai fitur tambahan seperti tantangan Wild Draw Four, seruan UNI, penyembunyian kartu, kejadian acak God's Hand, kartu spesial Mimic, serta mode turnamen 2v2.</p>
+</blockquote>
+<h4 id="user-content-table-of-contents" data-level="2">Table of Contents</h4>
+<ul>
+<li><a href="#user-content-general-information">General Information</a></li>
+<li><a href="#user-content-team-members">Team Members</a></li>
+<li><a href="#user-content-how-to-run">How to Run</a></li>
+<li><a href="#user-content-program-structure">Program Structure</a></li>
+<li><a href="#user-content-features">Features</a></li>
+<li><a href="#user-content-commands">Commands</a></li>
+</ul>
+<h4 id="user-content-general-information" data-level="2">General Information</h4>
+<p>UNI adalah permainan kartu berbasis teks yang diimplementasikan menggunakan <strong>GNU Prolog</strong>. Permainan ini terinspirasi dari UNO, dimainkan oleh 2–4 pemain secara bergantian di satu perangkat. Setiap pemain mendapat 7 kartu acak dari deck 108 kartu. Tujuan utamanya adalah menjadi pemain pertama yang menghabiskan semua kartu di tangan.</p>
+<p>Permainan ini memiliki beberapa fitur bonus di luar aturan UNO standar:</p>
+<ul>
+<li><strong>Tantang</strong> — Pemain bisa menantang legalitas Wild Draw Four.</li>
+<li><strong>Seruan UNI</strong> — Wajib menyerukan UNI saat kartu tersisa 2, atau bisa ditangkap!</li>
+<li><strong>Sembunyikan Kartu</strong> — Sembunyikan kartu tertentu dari pandangan pemain lain.</li>
+<li><strong>God's Hand</strong> — Kejadian acak (~15%) yang memindahkan kartu antar pemain secara tak terduga. Hanya bisa dicoba sekali per giliran.</li>
+<li><strong>Mimic Card</strong> — Kartu hitam spesial yang menyalin efek kartu aksi terakhir yang dimainkan.</li>
+<li><strong>Mode Turnamen</strong> — Mode permainan 2v2 untuk tepat 4 pemain, lengkap dengan sistem tim acak, pertukaran kartu antar rekan tim, dan penentuan pemenang berbasis total poin tim.</li>
+</ul>
+<h4 id="user-content-team-members" data-level="2">Team Members</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="center"><strong>Nama</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">Ghina Emelia Yantes</td>
+</tr>
+<tr>
+<td align="center">Sahla Nailah Salsabilla</td>
+</tr>
+<tr>
+<td align="center">Cathrine Angel Siburian</td>
+</tr>
+<tr>
+<td align="center">Nayla Putri Ghaisani</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-how-to-run" data-level="2">How to Run</h4>
+<ol>
+<li>Install <a href="http://www.gprolog.org/" target="_blank" rel="noopener noreferrer">GNU Prolog</a>.</li>
+<li>Clone repository ini.</li>
+</ol>
+<div><pre><code>$ git clone https://github.com/ghinayantes/IF1221_G08_InfokanMabarEpEp.git
+</code></pre></div>
+<ol start="3">
+<li>Masuk ke direktori <code>src</code>.</li>
+</ol>
+<div><pre><code>$ cd IF1221_G08_InfokanMabarEpEp/src
+</code></pre></div>
+<ol start="4">
+<li>Jalankan GNU Prolog dengan file utama.</li>
+</ol>
+<div><pre><code>$ gprolog --consult-file main.pl
+</code></pre></div>
+<ol start="5">
+<li>Program akan terbuka otomatis. Untuk memulai permainan, ketik:</li>
+</ol>
+<div><pre>?- start.</pre></div>
+<ol start="6">
+<li>Pilih mode permainan:
+<ul>
+<li><code>1</code> — Mode Klasik (2–4 pemain, individu)</li>
+<li><code>2</code> — Mode Turnamen (tepat 4 pemain, sistem tim 2v2)</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>Catatan:</strong> File save/load (<code>.txt</code>) harus disimpan di direktori yang sama tempat <code>gprolog</code> dijalankan. Pastikan direktori tersebut memiliki izin tulis.</p>
+</blockquote>
+<h4 id="user-content-program-structure" data-level="2">Program Structure</h4>
+<div><pre><code>.
+│   README.md
+│
+└───docs
+│   ├───Milestone1_G08.pdf
+│   ├───Milestone2_G08.pdf
+│   └───Laporan_G08.pdf
+└───src
+    │
+    ├───main.pl
+    ├───startgame.pl
+    ├───kartu.pl
+    ├───distribusiKartu.pl
+    ├───pemain.pl
+    ├───lihatKartu.pl
+    ├───lihatCommand.pl
+    ├───mainkanKartu.pl
+    ├───ambilKartu.pl
+    ├───uni.pl
+    ├───tangkap.pl
+    ├───tantang.pl
+    ├───sembunyikanKartu.pl
+    ├───godsHand.pl
+    ├───mimicCard.pl
+    ├───cekInfo.pl
+    ├───endGame.pl
+    ├───saveGame.pl
+    ├───loadGame.pl
+    ├───turnamen.pl          
+    └───swapKartu.pl         
+</code></pre></div>
+<h4 id="user-content-features" data-level="2">Features</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Fitur</th>
+<th align="left">Deskripsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Multi-Pemain</strong></td>
+<td align="left">Mendukung 2–4 pemain (klasik) atau tepat 4 pemain (turnamen) dengan nama unik berawalan huruf kapital</td>
+</tr>
+<tr>
+<td align="left"><strong>Deck Standar</strong></td>
+<td align="left">108 kartu + 4 kartu Mimic diacak tiap sesi</td>
+</tr>
+<tr>
+<td align="left"><strong>Kartu Spesial</strong></td>
+<td align="left">Efek Skip, Reverse, Draw Two, Wild, dan Wild Draw Four berjalan otomatis</td>
+</tr>
+<tr>
+<td align="left"><strong>Mimic Card</strong></td>
+<td align="left">Kartu hitam yang menyalin efek kartu aksi terakhir; berlaku seperti Wild jika belum ada aksi sebelumnya</td>
+</tr>
+<tr>
+<td align="left"><strong>Seruan UNI</strong></td>
+<td align="left">Wajib gunakan <code>uni(No).</code> saat kartu tersisa 2; lupa = kena <code>tangkap</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Tangkap</strong></td>
+<td align="left">Pemain lain bisa menghukum pemain yang lupa menyerukan UNI (+2 kartu penalti)</td>
+</tr>
+<tr>
+<td align="left"><strong>Tantang Wild Draw Four</strong></td>
+<td align="left">Tantang pemain jika curiga mereka masih bisa mainkan kartu lain</td>
+</tr>
+<tr>
+<td align="left"><strong>Sembunyikan Kartu</strong></td>
+<td align="left">Sembunyikan kartu tertentu dari penglihatan pemain lain; pemain tersembunyi tidak bisa ditangkap</td>
+</tr>
+<tr>
+<td align="left"><strong>God's Hand</strong></td>
+<td align="left">Kejadian acak ~15% yang memindahkan kartu secara acak antar pemain; hanya bisa dicoba 1× per giliran</td>
+</tr>
+<tr>
+<td align="left"><strong>Save &amp; Load</strong></td>
+<td align="left">Simpan dan lanjutkan sesi permainan kapan saja, termasuk data tim di mode turnamen</td>
+</tr>
+<tr>
+<td align="left"><strong>Sistem Poin</strong></td>
+<td align="left">Mode klasik: pemenang = pemain habis kartu pertama; mode turnamen: tim dengan total poin sisa kartu terkecil</td>
+</tr>
+<tr>
+<td align="left"><strong>Mode Turnamen</strong></td>
+<td align="left">4 pemain dibagi acak menjadi 2 tim (2v2); dilengkapi <code>swapKartu</code>, tampilan kartu rekan tim, dan endGame berbasis poin tim</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-commands" data-level="2">Commands</h4>
+<h5 id="user-content-menu-utama" data-level="3">Menu Utama</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Perintah</th>
+<th align="left">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>start.</code></td>
+<td align="left">Memulai sesi permainan baru (pilih mode klasik atau turnamen)</td>
+</tr>
+<tr>
+<td align="left"><code>anggota.</code></td>
+<td align="left">Melihat daftar anggota kelompok</td>
+</tr>
+<tr>
+<td align="left"><code>panduan.</code></td>
+<td align="left">Membaca panduan lengkap dan aturan bermain</td>
+</tr>
+<tr>
+<td align="left"><code>help.</code></td>
+<td align="left">Melihat daftar perintah singkat saat bermain</td>
+</tr>
+<tr>
+<td align="left"><code>exit.</code></td>
+<td align="left">Keluar dari program</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-saat-bermain--aksi-utama-mengakhiri-giliran" data-level="3">Saat Bermain — Aksi Utama (mengakhiri giliran)</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Perintah</th>
+<th align="left">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>mainkanKartu(No).</code></td>
+<td align="left">Memainkan kartu ke meja sesuai nomor urut</td>
+</tr>
+<tr>
+<td align="left"><code>uni(No).</code></td>
+<td align="left">Memainkan kartu saat tersisa 2 (menjadi 1); wajib dipakai</td>
+</tr>
+<tr>
+<td align="left"><code>ambilKartu.</code></td>
+<td align="left">Mengambil 1 kartu dari deck</td>
+</tr>
+<tr>
+<td align="left"><code>tantang.</code></td>
+<td align="left">Menantang efek Wild Draw Four pemain sebelumnya</td>
+</tr>
+<tr>
+<td align="left"><code>sembunyikanKartu(No).</code></td>
+<td align="left">Menyembunyikan kartu ke-No dari pemain lain</td>
+</tr>
+<tr>
+<td align="left"><code>godsHand.</code></td>
+<td align="left">Memicu kejadian God's Hand secara acak (1× per giliran)</td>
+</tr>
+<tr>
+<td align="left"><code>swapKartu(NoKu, NoTeman).</code></td>
+<td align="left"><em>(Turnamen)</em> Tukar kartu ke-NoKu milikmu dengan kartu ke-NoTeman milik rekan setim</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-saat-bermain--aksi-pendukung-tidak-mengakhiri-giliran" data-level="3">Saat Bermain — Aksi Pendukung (tidak mengakhiri giliran)</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Perintah</th>
+<th align="left">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>lihatKartu.</code></td>
+<td align="left">Melihat kartu di tangan; di mode turnamen juga menampilkan kartu rekan setim</td>
+</tr>
+<tr>
+<td align="left"><code>lihatCommand.</code></td>
+<td align="left">Melihat daftar perintah yang tersedia saat ini</td>
+</tr>
+<tr>
+<td align="left"><code>cekInfo.</code></td>
+<td align="left">Melihat kartu teratas, urutan pemain, jumlah kartu; di mode turnamen menampilkan info tim</td>
+</tr>
+<tr>
+<td align="left"><code>tangkap(Nama).</code></td>
+<td align="left">Menangkap pemain yang lupa menyerukan UNI</td>
+</tr>
+<tr>
+<td align="left"><code>tampilkanKartu.</code></td>
+<td align="left">Menampilkan kembali semua kartu tersembunyi milikmu</td>
+</tr>
+<tr>
+<td align="left"><code>saveGame.</code></td>
+<td align="left">Menyimpan status permainan saat ini ke file <code>.txt</code></td>
+</tr>
+<tr>
+<td align="left"><code>loadGame.</code></td>
+<td align="left">Memuat kembali permainan yang tersimpan</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-aturan-swapkartu-mode-turnamen" data-level="3">Aturan swapKartu (Mode Turnamen)</h5>
+<ul>
+<li>Hanya bisa dipakai saat mode turnamen aktif.</li>
+<li>Hanya <strong>sekali per giliran</strong>.</li>
+<li>Tidak bisa dilakukan jika kartu pemain aktif <strong>atau</strong> rekan setim hanya tersisa 1.</li>
+<li>Indeks kartu harus valid (tidak melebihi jumlah kartu masing-masing).</li>
+<li><code>swapKartu</code> adalah <strong>aksi utama</strong> — giliran berpindah setelah berhasil.</li>
+</ul>
+<h4 id="user-content-nilai-kartu-sistem-poin-akhir" data-level="2">Nilai Kartu (Sistem Poin Akhir)</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kartu</th>
+<th align="center">Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Angka 0</td>
+<td align="center">1</td>
+</tr>
+<tr>
+<td align="left">Angka 1–9</td>
+<td align="center">sesuai angka</td>
+</tr>
+<tr>
+<td align="left">Skip / Reverse / Draw Two</td>
+<td align="center">10</td>
+</tr>
+<tr>
+<td align="left">Wild / Wild Draw Four / Mimic</td>
+<td align="center">20</td>
+</tr>
+</tbody>
+</table></div>

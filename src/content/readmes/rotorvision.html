@@ -1,0 +1,282 @@
+<h3 id="user-content-rotorvision" data-level="1">RotorVision</h3>
+<p>Demo deteksi tepi citra berwarna dari webcam untuk makalah Aljabar Linier dan Geometri
+(topik: aljabar geometri dan rotor, penerapan pada deteksi tepi citra berwarna).</p>
+<p>Program berjalan sebagai halaman web lokal. Webcam ditampilkan sebagai mirror dengan garis
+putih di sekeliling objek dan garis hijau pada bentuk segi empat (misalnya kertas). Segi empat
+terbesar juga diluruskan dengan homografi, seperti aplikasi pemindai dokumen.
+Sidebar menjelaskan metode yang dipakai, rujukannya, dan objek yang terdeteksi.</p>
+<p>Empat metode dibandingkan:</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Peran</th>
+<th>Yang dilihat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sobel grayscale</td>
+<td>baseline</td>
+<td>perubahan kecerahan saja</td>
+</tr>
+<tr>
+<td>Sobel per-kanal</td>
+<td>pembanding</td>
+<td>perubahan di kanal R, G, B secara terpisah</td>
+</tr>
+<tr>
+<td>Rotor</td>
+<td>metode utama</td>
+<td>perubahan warna, dengan warna sebagai satu vektor 3D</td>
+</tr>
+<tr>
+<td>Rotor + kecerahan</td>
+<td>gabungan</td>
+<td>nilai terbesar dari rotor dan Sobel grayscale: perubahan warna dan kecerahan</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-instalasi" data-level="2">Instalasi</h4>
+<div><pre><code>python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+</code></pre></div>
+<h4 id="user-content-menjalankan" data-level="2">Menjalankan</h4>
+<div><pre><code>python main.py
+</code></pre></div>
+<p>Browser terbuka otomatis di <a href="http://127.0.0.1:8000" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8000</a>. Tekan <code>Ctrl+C</code> di terminal untuk berhenti.
+Di Mac, beri izin kamera untuk Terminal/IDE di System Settings &gt; Privacy &amp; Security &gt; Camera.</p>
+<p>Halaman berisi:</p>
+<ul>
+<li><strong>Kamera</strong>: garis batas objek dan nomor objek.</li>
+<li><strong>Peta tepi</strong>: piksel yang kekuatan tepinya di atas batas, dari metode yang dipilih.</li>
+<li><strong>Hasil rotor</strong>: keluaran konvolusi rotor; warna seragam jadi abu-abu, batas antarwarna
+tetap berwarna (seperti Fig. 4 Mishra dkk. 2008).</li>
+<li><strong>Segi empat diluruskan</strong>: segi empat hijau terbesar dipetakan ke persegi panjang tegak.</li>
+<li><strong>Sidebar</strong>:
+<ul>
+<li>pilihan metode beserta prinsip kerja, informasi yang digunakan, keterbatasan, dan rujukan;</li>
+<li>slider batas kekuatan tepi (threshold);</li>
+<li>ringkasan hasil deteksi, daftar objek, waktu proses, dan gambar per detik;</li>
+<li>tombol simpan gambar ke <code>docs/snapshots/</code>.</li>
+</ul>
+</li>
+</ul>
+<h4 id="user-content-metode-rotor" data-level="2">Metode rotor</h4>
+<p>Dasar metodenya adalah Bayro-Corrochano &amp; Flores (2002). Implementasi mengikuti rumus di
+Mishra dkk. (EUSIPCO 2008, Sec. 7.1) dan Mishra dkk. (Electronics 2015, Sec. 4):</p>
+<ol>
+<li>Tiap piksel adalah vektor warna c = (r, g, b).</li>
+<li>Rotor R = cos(π/4) + n sin(π/4), dengan n = (1,1,1)/√3 (sumbu abu-abu).
+R c R̃ memutar komponen kroma sejauh +90°, R̃ c R sejauh −90°.</li>
+<li>Mask 3×3: baris atas diputar dengan R, baris bawah dengan R̃, baris tengah nol,
+skala 1/6. Mask vertikal didapat dengan menukar baris dan kolom.</li>
+<li>Warna seragam saling menghapus dan jatuh di sumbu abu-abu. Batas warna menyisakan kroma.</li>
+</ol>
+<p>Perkalian sandwich bersifat linear, jadi dihitung sekali sebagai matriks ortogonal 3×3
+M_R = nnᵀ + [n]× (rumus Rodrigues untuk putaran 90°). Konvolusi rotor menjadi dua jumlah baris
+(<code>cv2.filter2D</code>) lalu satu perkalian matriks per piksel (<code>cv2.transform</code>).</p>
+<p>Paper tidak memberi rumus kekuatan tepi. Program ini memakai panjang komponen kroma hasil
+konvolusi (dikali 2), digabung arah horizontal dan vertikal. Dari bentuk matriksnya, kekuatan
+tepi arah horizontal sama dengan E_h = ‖P(μ_atas − μ_bawah)‖, dengan P = I − nnᵀ proyeksi ke
+bidang kroma dan μ rata-rata warna baris atas dan bawah. Akibatnya, sesuai paper, batas yang
+hanya berbeda kecerahan (misalnya hitam-putih) tidak terdeteksi: selisih warnanya sejajar n,
+sehingga proyeksinya nol.</p>
+<h4 id="user-content-metode-gabungan" data-level="2">Metode gabungan</h4>
+<p>Sobel grayscale buta terhadap selisih warna di ruang nol luma ℓᵀ = (0.299, 0.587, 0.114),
+yaitu sebuah bidang (contoh: merah-hijau isoluminan). Rotor buta terhadap selisih di span(n),
+yaitu sebuah garis (perubahan kecerahan saja). Keduanya hanya beririsan di vektor nol: jika
+Δ = k(1, 1, 1) dengan k ≠ 0, maka ℓᵀΔ = k ≠ 0. Karena itu "Rotor + kecerahan" mengambil
+<code>max(rotor, Sobel grayscale)</code> per piksel dan melihat semua batas.</p>
+<h4 id="user-content-deteksi-segi-empat-dan-koreksi-perspektif" data-level="2">Deteksi segi empat dan koreksi perspektif</h4>
+<ol>
+<li>Peta tepi diberi threshold dan didilasi, lalu kontur dicari dengan hierarki dua tingkat
+(<code>RETR_CCOMP</code>). Lubang di dalam kontur ikut diambil kalau kontur luarnya bukan segi empat,
+sehingga benda di dalam benda lain tetap ditemukan.</li>
+<li>Kontur disederhanakan dengan Douglas-Peucker. Poligon cembung bersudut empat = segi empat.</li>
+<li>Sudut segi empat terbesar diperhalus dengan <code>cv2.cornerSubPix</code> (kontur dari peta tepi yang
+didilasi berada beberapa piksel di luar benda).</li>
+<li>Homografi H (3×3) dari empat sudut ke persegi panjang dihitung dengan DLT: tiap pasangan
+titik memberi dua persamaan linear homogen, sistem <code>A h = 0</code> (8×9) diselesaikan dengan SVD
+(vektor singular dari nilai singular terkecil), dengan normalisasi Hartley. Hasilnya sama
+dengan <code>cv2.getPerspectiveTransform</code>. Lihat <code>rotoredge/homography.py</code>.</li>
+</ol>
+<p>Penghalusan sudut memakai gradien kecerahan. Pada sudut isoluminan (kotak abu-abu di antara
+merah dan hijau) tidak ada gradien kecerahan, jadi sudut yang bergeser lebih jauh dari jendela
+pencarian dikembalikan ke posisi semula. Galat sudutnya tetap beberapa piksel.</p>
+<p><img src="/readme/rotorvision/1.webp" alt="Kontur dan hasil pelurusan" width="1148" height="728" loading="lazy"></p>
+<h4 id="user-content-uji" data-level="2">Uji</h4>
+<p>18 uji: rumus (eq. 3, 5 paper 2008), perilaku detektor, homografi, dan deteksi segi empat:</p>
+<div><pre><code>python -m pytest
+</code></pre></div>
+<h4 id="user-content-eksperimen" data-level="2">Eksperimen</h4>
+<p>Bandingkan semua metode pada gambar statis:</p>
+<div><pre><code>python experiments/make_test_images.py   # buat gambar uji (sekali)
+python experiments/compare.py            # semua gambar di assets/
+python experiments/compare.py foto.jpg   # gambar tertentu
+python experiments/quad_eval.py          # akurasi sudut segi empat + pelurusan
+python experiments/timing.py             # waktu per frame 1280×720 (median 100 run)
+</code></pre></div>
+<p>Gambar uji:</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gambar</th>
+<th>Isi</th>
+<th>Menguji</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isoluminant.png</code></td>
+<td>merah, hijau, abu-abu dengan kecerahan sama</td>
+<td>batas yang hilang di grayscale</td>
+</tr>
+<tr>
+<td><code>isoluminant_noisy.png</code></td>
+<td>sama, ditambah noise</td>
+<td>ketahanan terhadap noise</td>
+</tr>
+<tr>
+<td><code>paper.png</code></td>
+<td>kertas putih di atas meja cokelat</td>
+<td>kasus normal</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>compare.py</code> mencatat per metode:</p>
+<ul>
+<li><strong>piksel_tepi</strong>: jumlah piksel dengan kekuatan tepi ≥ threshold</li>
+<li><strong>ms</strong>: median waktu deteksi</li>
+<li><strong>recall</strong>: bagian batas asli yang ditemukan</li>
+<li><strong>presisi</strong>: bagian tepi yang benar-benar berada di batas asli</li>
+</ul>
+<p>Recall dan presisi memakai kunci jawaban di <code>assets/gt/</code> (toleransi 2 piksel), jadi
+hanya muncul untuk gambar uji sintetis. Threshold diambil dari <code>DEFAULT_THRESH</code> di
+<code>rotoredge/config.py</code>.</p>
+<p>Hasil tersimpan di <code>docs/results.csv</code> dan <code>docs/compare_&lt;nama&gt;.png</code>.</p>
+<p><code>quad_eval.py</code> mengukur, untuk kertas di <code>paper.png</code> dan kotak abu-abu di gambar isoluminan,
+apakah segi empat ditemukan, rata-rata galat keempat sudut (piksel), dan persen isi benda pada
+hasil pelurusan. Hasil: <code>docs/results_quad.csv</code> dan <code>docs/rectified.png</code>.</p>
+<p>Hasil saat ini (threshold 60):</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gambar</th>
+<th>Sobel grayscale</th>
+<th>Sobel per-kanal</th>
+<th>Rotor</th>
+<th>Rotor + kecerahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isoluminant.png</code></td>
+<td>recall 0.00</td>
+<td>recall 1.00</td>
+<td>recall 1.00</td>
+<td>recall 1.00</td>
+</tr>
+<tr>
+<td><code>isoluminant_noisy.png</code></td>
+<td>recall 0.00</td>
+<td>recall 1.00, presisi 0.99</td>
+<td>recall 1.00, presisi 1.00</td>
+<td>recall 1.00, presisi 1.00</td>
+</tr>
+<tr>
+<td><code>paper.png</code></td>
+<td>recall 1.00</td>
+<td>recall 1.00</td>
+<td>recall 0.00 (kekuatan maks 55)</td>
+<td>recall 1.00</td>
+</tr>
+<tr>
+<td>galat sudut kertas</td>
+<td>0.6 px</td>
+<td>0.6 px</td>
+<td>tidak ditemukan</td>
+<td>0.6 px</td>
+</tr>
+<tr>
+<td>galat sudut kotak abu-abu</td>
+<td>tidak ditemukan</td>
+<td>5.0 px</td>
+<td>3.6 px</td>
+<td>3.6 px</td>
+</tr>
+<tr>
+<td>galat sudut kotak abu-abu (noise)</td>
+<td>tidak ditemukan</td>
+<td>4.3 px</td>
+<td>3.3 px</td>
+<td>3.3 px</td>
+</tr>
+<tr>
+<td>waktu deteksi per gambar 640×360</td>
+<td>~0.3 ms</td>
+<td>~1 ms</td>
+<td>~10 ms</td>
+<td>~10 ms</td>
+</tr>
+<tr>
+<td>waktu seluruh pipeline per frame 1280×720</td>
+<td>~11 ms</td>
+<td>~12 ms</td>
+<td>~20 ms</td>
+<td>~21 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rotor gagal di <code>paper.png</code> karena batas kertas putih dan meja cokelat lebih banyak berbeda
+kecerahan daripada warna. Metode gabungan menutup celah itu. Tanpa <code>cornerSubPix</code>, galat
+sudut kertas 5.0 px; penghalusan sudut dan pelurusan menambah sekitar 0.4 ms per frame.</p>
+<h4 id="user-content-struktur" data-level="2">Struktur</h4>
+<div><pre><code>main.py                titik masuk (server web)
+rotoredge/
+  config.py            konstanta (resolusi, ambang luas kontur)
+  camera.py            webcam
+  shapes.py            threshold, kontur, uji segi empat
+  homography.py        homografi DLT + SVD, penghalusan sudut, pelurusan segi empat
+  ga.py                rotor aljabar geometri (quaternion)
+  pipeline.py          frame -&gt; tepi -&gt; kontur -&gt; gambar beranotasi + daftar objek
+  detectors/           satu file per metode deteksi tepi
+    sobel_gray.py      baseline: Sobel pada grayscale
+    sobel_channel.py   pembanding: Sobel per kanal B, G, R
+    rotor.py           metode utama: konvolusi rotor (Mishra dkk.)
+    rotor_gray.py      gabungan: maksimum rotor dan Sobel grayscale
+  web/                 server Flask + halaman HTML/CSS/JS (tema gelap, gaya kaca)
+tests/                 uji rotor terhadap rumus paper, homografi, dan segi empat
+experiments/
+  make_test_images.py  pembuat gambar uji sintetis
+  compare.py           pembanding metode (tabel + gambar)
+  quad_eval.py         akurasi sudut segi empat dan hasil pelurusan
+  timing.py            waktu proses per frame 1280×720 tiap metode
+assets/                gambar uji; gt/ berisi kunci jawaban batas
+docs/                  hasil eksperimen untuk makalah (results*.csv, compare_*.png, rectified.png)
+</code></pre></div>
+<h4 id="user-content-menambah-metode-baru" data-level="2">Menambah metode baru</h4>
+<p>Buat <code>rotoredge/detectors/&lt;nama&gt;.py</code> berisi:</p>
+<ul>
+<li><code>detect(frame_bgr) -&gt; peta tepi uint8</code></li>
+<li><code>INFO</code>: penjelasan untuk sidebar dengan kunci <code>ringkas</code> (prinsip kerja), <code>melihat</code>
+(informasi yang digunakan), <code>kelemahan</code> (keterbatasan), dan <code>sumber</code> (daftar rujukan)</li>
+</ul>
+<p>Lalu daftarkan di <code>rotoredge/detectors/__init__.py</code>. Halaman web dan <code>compare.py</code> otomatis
+mengenalinya.</p>
+<h4 id="user-content-rujukan" data-level="2">Rujukan</h4>
+<ul>
+<li>Bayro-Corrochano, E., &amp; Flores, S. (2002). Color Edge Detection Using Rotors. Dalam
+L. Dorst, C. Doran, &amp; J. Lasenby (Ed.), <em>Applications of Geometric Algebra in Computer
+Science and Engineering</em> (hlm. 333–339). Birkhäuser.</li>
+<li>Mishra, B., Wilson, P., &amp; Al-Hashimi, B. M. (2008). Advancement in Color Image Processing
+Using Geometric Algebra. <em>Prosiding EUSIPCO 2008</em>.</li>
+<li>Mishra, B., Wilson, P., &amp; Wilcock, R. (2015). A Geometric Algebra Co-Processor for Color
+Edge Detection. <em>Electronics, 4</em>(1), 94–117.</li>
+<li>Koschan, A., &amp; Abidi, M. (2005). Detection and Classification of Edges in Color Images.
+<em>IEEE Signal Processing Magazine, 22</em>(1).</li>
+<li>Sobel, I., &amp; Feldman, G. (1968). A 3×3 Isotropic Gradient Operator for Image Processing.</li>
+<li>Hartley, R., &amp; Zisserman, A. (2004). <em>Multiple View Geometry in Computer Vision</em> (2nd ed.).
+Cambridge University Press. (homografi, DLT ternormalisasi)</li>
+</ul>

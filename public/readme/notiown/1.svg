@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Logo Notiown</title>
+  <text x="15" y="26" xml:space="preserve" fill="#fff" font-family="monospace" font-size="10" font-weight="700">
+    <tspan x="15" dy="0">  ▄▄▄▄▄▄▄▄▄▄▄  </tspan>
+    <tspan x="15" dy="10"> █▀▀▀▀▀▀▀▀▀▀▀█▄</tspan>
+    <tspan x="15" dy="10"> █ ▀██▄   ▀█▀ █</tspan>
+    <tspan x="15" dy="10"> █  ██▀█▄  █  █</tspan>
+    <tspan x="15" dy="10"> █  ██  ▀█▄█  █</tspan>
+    <tspan x="15" dy="10"> █ ▄██▄   ▀█  █</tspan>
+    <tspan x="15" dy="10"> █▄▄▄▄▄▄▄▄▄▄▄▄█</tspan>
+    <tspan x="15" dy="10">  ▀▀▀▀▀▀▀▀▀▀▀▀ </tspan>
+  </text>
+</svg>

@@ -1,0 +1,185 @@
+<div align="center">
+<img src="/readme/eigentsar-ini-muka-siapa/1.svg" alt="Logo EigenTsar" width="140" loading="lazy">
+<h3 id="user-content-eigentsar-ini-muka-siapa" data-level="1">EigenTsar: Ini Muka Siapa?</h3>
+<p>Pengenalan wajah berbasis Eigenfaces dengan PCA dan SVD yang diimplementasikan sendiri.</p>
+<p><img src="/readme/eigentsar-ini-muka-siapa/2.svg" alt="Python" loading="lazy">
+<img src="/readme/eigentsar-ini-muka-siapa/3.svg" alt="FastAPI" loading="lazy">
+<img src="/readme/eigentsar-ini-muka-siapa/4.svg" alt="NumPy" loading="lazy">
+<img src="/readme/eigentsar-ini-muka-siapa/5.svg" alt="React" loading="lazy">
+<img src="/readme/eigentsar-ini-muka-siapa/6.svg" alt="TypeScript" loading="lazy">
+<img src="/readme/eigentsar-ini-muka-siapa/7.svg" alt="Vite" loading="lazy">
+<img src="/readme/eigentsar-ini-muka-siapa/8.svg" alt="Docker" loading="lazy">
+<img src="/readme/eigentsar-ini-muka-siapa/9.svg" alt="Nginx" loading="lazy">
+<img src="/readme/eigentsar-ini-muka-siapa/10.svg" alt="Azure" loading="lazy"></p>
+<p><a href="https://inimukasiapa.duckdns.org" target="_blank" rel="noopener noreferrer">Aplikasi</a> • <a href="https://github.com/ghinayantes/algeo26-tb2-IniMukaSiapa/blob/HEAD/docs/IniMukaSiapa.pdf" target="_blank" rel="noopener noreferrer">Laporan</a> • <a href="https://www.youtube.com/watch?v=jRuLfuaeCgc" target="_blank" rel="noopener noreferrer">Video demonstrasi</a></p>
+</div>
+<h4 id="user-content-tentang" data-level="2">Tentang</h4>
+<p>EigenTsar adalah aplikasi web untuk mengenali wajah dari foto. Aplikasi membentuk ruang <em>eigenfaces</em> dari dataset sistem dengan <em>Principal Component Analysis</em> (PCA) melalui <em>Singular Value Decomposition</em> (SVD). Wajah kueri kemudian dicocokkan dengan wajah terdaftar yang memiliki jarak Euclidean terkecil di ruang tersebut.</p>
+<p>Aplikasi berbasis web ini adalah pemenuhan Tugas Besar 2 IF2123 Aljabar Linier dan Geometri 2026/2027, kelompok 5: <strong>IniMukaSiapa</strong>.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cynthia Winda Wijaya</td>
+</tr>
+<tr>
+<td>Khasya Nurul Amini</td>
+</tr>
+<tr>
+<td>Ghina Emelia Yantes</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-cara-kerja" data-level="2">Cara Kerja</h4>
+<ol>
+<li><strong>Prapemrosesan.</strong> Awalnya, citra diubah ke <em>grayscale</em> lalu diubah ukurannya menjadi 64 × 80 piksel, dinormalisasi ke rentang 0–1, kemudian di-<em>flatten</em> menjadi vektor.</li>
+<li><strong>Pelatihan.</strong> Program kemudian menghitung data <em>mean face</em>, melakukan <em>mean-centering</em>, lalu mengambil <em>k</em> <em>eigenfaces</em> pertama melalui perhitungan SVD.</li>
+<li><strong>Proyeksi.</strong> Seluruh citra <em>training</em> diproyeksikan ke ruang <em>eigenfaces</em>. Model disimpan di <code>data/cache/model.npz</code>.</li>
+<li><strong>Pengenalan.</strong> Citra kueri diproyeksikan dengan cara yang sama, lalu dibandingkan dengan setiap proyeksi <em>training</em>. Subjek dengan jarak terkecil menjadi hasil pengenalan.</li>
+<li><strong>Pembaruan.</strong> Foto baru disimpan di <code>data/added/</code>, lalu model dilatih ulang di latar belakang tanpa memulai ulang server.</li>
+</ol>
+<p>Jika beberapa citra memiliki jarak yang sama persis, program akan memilih citra yang lebih dulu muncul pada matriks data (fungsi <code>nearest</code> di <code>src/backend/app/linalg/pca.py</code>).</p>
+<h4 id="user-content-fitur" data-level="2">Fitur</h4>
+<ul>
+<li><strong>Pengenalan wajah</strong> dari unggahan PNG/JPEG atau kamera, lengkap dengan identitas subjek, citra pembanding, jarak Euclidean, nilai <em>k</em>, dan waktu pemrosesan.</li>
+<li><strong>Galeri subjek</strong> yang menampilkan seluruh subjek beserta fotonya.</li>
+<li><strong>Tambah data</strong> untuk subjek lama maupun baru dengan status pembaruan model secara langsung.</li>
+<li><strong>Pesan kesalahan yang jelas</strong>, misalnya untuk berkas bukan gambar atau berukuran lebih dari 5 MB.</li>
+</ul>
+<p>Fitur bonus:</p>
+<ul>
+<li><strong>Docker dan deployment</strong> di <a href="https://inimukasiapa.duckdns.org" target="_blank" rel="noopener noreferrer">https://inimukasiapa.duckdns.org</a>.</li>
+<li><strong>Galeri Eigenfaces</strong> di halaman <code>/eigenfaces</code>, termasuk hasil rekonstruksi citra kueri.</li>
+<li><strong>Antarmuka responsif</strong> dan halaman <code>/teori</code> yang menjelaskan cara kerja Eigenfaces.</li>
+</ul>
+<h4 id="user-content-memulai" data-level="2">Memulai</h4>
+<p>Prasyarat: <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener noreferrer">Docker</a> dengan Docker Compose.</p>
+<div><pre>git clone https://github.com/ghinayantes/algeo26-tb2-IniMukaSiapa.git
+<span class="pl-c1">cd</span> algeo26-tb2-IniMukaSiapa
+docker compose up --build -d</pre></div>
+<p>Buka <code>http://localhost:8080</code>. Saat pertama dijalankan, backend membangun model selama sekitar 10 detik.</p>
+<p>Tidak ada kunci API atau berkas <code>.env</code> yang perlu disiapkan. Dataset sudah tersedia di <code>src/backend/data/</code>.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tujuan</th>
+<th>Perintah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Melihat log</td>
+<td><code>docker compose logs -f</code></td>
+</tr>
+<tr>
+<td>Menghentikan</td>
+<td><code>docker compose down</code></td>
+</tr>
+<tr>
+<td>Memakai port lain</td>
+<td><code>PORT=3000 docker compose up --build -d</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-pengembangan" data-level="2">Pengembangan</h4>
+<p>Kebutuhan: Python 3.12+ dan Node.js 22+.</p>
+<p><strong>Backend</strong> (terminal pertama):</p>
+<div><pre><span class="pl-c1">cd</span> src/backend
+python3 -m venv .venv
+<span class="pl-c1">source</span> .venv/bin/activate        <span class="pl-c"><span class="pl-c">#</span> Windows: .venv\Scripts\activate</span>
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000</pre></div>
+<p><strong>Frontend</strong> (terminal kedua):</p>
+<div><pre><span class="pl-c1">cd</span> src/frontend
+npm ci
+npm run dev</pre></div>
+<p>Buka <code>http://localhost:5173</code>. Dokumentasi API tersedia di <code>http://localhost:8000/docs</code>. Gunakan <code>npm run dev:mock</code> untuk menjalankan frontend dengan data tiruan tanpa backend.</p>
+<h5 id="user-content-pengujian" data-level="3">Pengujian</h5>
+<p>Dari folder root, dengan <em>virtual environment</em> backend aktif:</p>
+<div><pre>pip install -r src/backend/requirements-dev.txt
+pytest</pre></div>
+<h5 id="user-content-deployment" data-level="3">Deployment</h5>
+<p>Aplikasi berjalan di Azure VM (Ubuntu 24.04) dengan <a href="https://caddyserver.com/" target="_blank" rel="noopener noreferrer">Caddy</a> untuk HTTPS dan <a href="https://www.duckdns.org/" target="_blank" rel="noopener noreferrer">DuckDNS</a> untuk domain. Pastikan port 22, 80, dan 443 terbuka, lalu jalankan di dalam VM:</p>
+<div><pre>git clone -b develop https://github.com/ghinayantes/algeo26-tb2-IniMukaSiapa.git app
+<span class="pl-c1">cd</span> app
+docker compose -f docker-compose.yml -f docker-compose.https.yml up --build -d</pre></div>
+<p>Untuk memperbarui aplikasi, jalankan <code>git pull</code> lalu perintah <code>docker compose</code> yang sama. Selalu sertakan kedua berkas compose agar Caddy ikut berjalan.</p>
+<h4 id="user-content-konfigurasi" data-level="2">Konfigurasi</h4>
+<p>Parameter model diatur di <code>src/backend/app/config.py</code>. Jalankan ulang backend setelah mengubahnya; cache model akan dibangun ulang otomatis.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Bawaan</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEFAULT_K</code></td>
+<td><code>80</code></td>
+<td>Jumlah <em>eigenfaces</em> yang dipakai, dengan <code>1 ≤ k ≤ r</code></td>
+</tr>
+<tr>
+<td><code>IMG_W</code>, <code>IMG_H</code></td>
+<td><code>64</code>, <code>80</code></td>
+<td>Ukuran citra setelah diubah, dalam piksel</td>
+</tr>
+<tr>
+<td><code>RESAMPLE</code></td>
+<td><code>BICUBIC</code></td>
+<td>Metode interpolasi saat mengubah ukuran citra</td>
+</tr>
+<tr>
+<td><code>PORT</code></td>
+<td><code>8080</code></td>
+<td>Port host untuk Docker Compose (variabel lingkungan)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Folder <code>src/backend/data/</code> dipasang ke container sehingga data tetap tersimpan walaupun container di-build ulang.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/train/</code></td>
+<td>Dataset <em>training</em></td>
+</tr>
+<tr>
+<td><code>data/validation/</code></td>
+<td>Data uji</td>
+</tr>
+<tr>
+<td><code>data/added/</code></td>
+<td>Foto tambahan dari pengguna</td>
+</tr>
+<tr>
+<td><code>data/cache/</code></td>
+<td>Cache model</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-kontribusi" data-level="2">Kontribusi</h4>
+<ol>
+<li>Buat branch dari <code>develop</code>, misalnya <code>feat/nama-fitur</code>.</li>
+<li>Gunakan <em>semantic commit message</em>, misalnya <code>feat: add eigenfaces gallery</code>.</li>
+<li>Buka <em>pull request</em> ke <code>develop</code> (Branch <code>main</code> hanya untuk rilis).</li>
+</ol>
+<h4 id="user-content-tautan" data-level="2">Tautan</h4>
+<ul>
+<li>Aplikasi: <a href="https://inimukasiapa.duckdns.org" target="_blank" rel="noopener noreferrer">https://inimukasiapa.duckdns.org</a></li>
+<li>Repositori: <a href="https://github.com/ghinayantes/algeo26-tb2-IniMukaSiapa" target="_blank" rel="noopener noreferrer">https://github.com/ghinayantes/algeo26-tb2-IniMukaSiapa</a></li>
+<li>Video Demonstrasi: <a href="https://www.youtube.com/watch?v=jRuLfuaeCgc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=jRuLfuaeCgc</a></li>
+<li>Dataset Training: <a href="https://www.anefian.com/research/face_reco.htm" target="_blank" rel="noopener noreferrer">Georgia Tech Face Database</a></li>
+</ul>
+<h4 id="user-content-lisensi" data-level="2">Lisensi</h4>
+<p>Proyek ini dilisensikan di bawah MIT License. Lihat <a href="https://github.com/ghinayantes/algeo26-tb2-IniMukaSiapa/blob/HEAD/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>.</p>

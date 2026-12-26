@@ -1,0 +1,679 @@
+<h3 id="user-content-savebite" data-level="1">SaveBite</h3>
+<p>SaveBite adalah aplikasi web untuk mengurangi limbah makanan. <strong>Penjual</strong> (toko roti, kantin, warung) memasang makanan berlebih yang masih layak konsumsi dengan harga lebih murah dan batas waktu kedaluwarsa. <strong>Pembeli</strong> menelusuri katalog, memasukkan makanan ke keranjang, membayar melalui QRIS (simulasi), lalu mengambil pesanan di toko dengan kode pengambilan. Pembeli juga mendapat poin dari login harian yang dapat ditukar dengan kupon.</p>
+<p>Dikerjakan oleh Kelompok G06, Kelas K02, IF2150 Rekayasa Perangkat Lunak.</p>
+<hr>
+<h4 id="user-content-1-teknologi" data-level="2">1. Teknologi</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Lapisan</th>
+<th align="left">Teknologi</th>
+<th align="left">Versi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Bahasa backend</td>
+<td align="left">Python</td>
+<td align="left">3.12 (minimal 3.10)</td>
+</tr>
+<tr>
+<td align="left">Framework backend</td>
+<td align="left">FastAPI + Uvicorn</td>
+<td align="left">FastAPI ≥ 0.110, Uvicorn ≥ 0.28</td>
+</tr>
+<tr>
+<td align="left">Validasi data</td>
+<td align="left">Pydantic</td>
+<td align="left">≥ 2.6</td>
+</tr>
+<tr>
+<td align="left">Hash password</td>
+<td align="left">bcrypt</td>
+<td align="left">4.1.2</td>
+</tr>
+<tr>
+<td align="left">QR code</td>
+<td align="left">qrcode[pil]</td>
+<td align="left">≥ 7.4</td>
+</tr>
+<tr>
+<td align="left">Test backend</td>
+<td align="left">pytest + httpx</td>
+<td align="left">pytest ≥ 8.0</td>
+</tr>
+<tr>
+<td align="left">Runtime frontend</td>
+<td align="left">Node.js</td>
+<td align="left">22</td>
+</tr>
+<tr>
+<td align="left">Framework frontend</td>
+<td align="left">Next.js (App Router) + React</td>
+<td align="left">Next.js 16.4.4, React 19.3.0</td>
+</tr>
+<tr>
+<td align="left">Bahasa frontend</td>
+<td align="left">TypeScript</td>
+<td align="left">5</td>
+</tr>
+<tr>
+<td align="left">Styling</td>
+<td align="left">Tailwind CSS</td>
+<td align="left">4</td>
+</tr>
+<tr>
+<td align="left">Test frontend (E2E)</td>
+<td align="left">Playwright</td>
+<td align="left">≥ 1.64</td>
+</tr>
+<tr>
+<td align="left">Basis data</td>
+<td align="left">SQLite</td>
+<td align="left">bawaan Python (<code>sqlite3</code>), tidak perlu instalasi terpisah</td>
+</tr>
+</tbody>
+</table></div>
+<p>Daftar lengkap dependensi ada di <a href="https://github.com/ghinayantes/SaveBite/blob/HEAD/src/backend/requirements.txt" target="_blank" rel="noopener noreferrer">backend/requirements.txt</a> dan <a href="https://github.com/ghinayantes/SaveBite/blob/HEAD/src/frontend/package.json" target="_blank" rel="noopener noreferrer">frontend/package.json</a> (versi terkunci di <code>frontend/package-lock.json</code>). Versi Python dan Node di atas sama dengan yang dipakai CI (<a href="https://github.com/ghinayantes/SaveBite/blob/HEAD/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">.github/workflows/ci.yml</a>).</p>
+<p>Arsitektur: client-server. Frontend Next.js (port 3000) meneruskan seluruh request <code>/api/*</code> ke backend FastAPI (port 8000) melalui <em>rewrite</em> di <a href="https://github.com/ghinayantes/SaveBite/blob/HEAD/src/frontend/next.config.ts" target="_blank" rel="noopener noreferrer">frontend/next.config.ts</a>, sehingga cookie sesi tetap <em>same-origin</em>. Backend memakai pola MVC berlapis: <code>routers/</code>, <code>api/</code>, <code>controllers/</code> (C), <code>schemas/</code> + <code>models.py</code> (M), dan halaman/komponen Next.js (V).</p>
+<hr>
+<h4 id="user-content-2-prasyarat-dan-instalasi" data-level="2">2. Prasyarat dan Instalasi</h4>
+<p>Software yang harus terpasang:</p>
+<ul>
+<li><strong>Python 3.12</strong></li>
+<li><strong>Node.js 22</strong> beserta npm</li>
+<li>Git</li>
+</ul>
+<p>Langkah instalasi (dari root repo):</p>
+<div><pre>git clone https://github.com/unadd-rn/IF2150-RPL-K02-G06.git
+<span class="pl-c1">cd</span> IF2150-RPL-K02-G06/src</pre></div>
+<p><strong>Backend</strong></p>
+<div><pre><span class="pl-c"><span class="pl-c">#</span> Buat dan aktifkan virtual environment</span>
+python -m venv .venv
+<span class="pl-c"><span class="pl-c">#</span> Windows (PowerShell):  .venv\Scripts\Activate.ps1</span>
+<span class="pl-c"><span class="pl-c">#</span> Windows (Git Bash):    source .venv/Scripts/activate</span>
+<span class="pl-c"><span class="pl-c">#</span> macOS / Linux:         source .venv/bin/activate</span>
+
+pip install -r backend/requirements.txt</pre></div>
+<p><strong>Frontend</strong></p>
+<div><pre><span class="pl-c1">cd</span> frontend
+npm ci
+<span class="pl-c1">cd</span> ..</pre></div>
+<hr>
+<h4 id="user-content-3-konfigurasi" data-level="2">3. Konfigurasi</h4>
+<h5 id="user-content-31-environment-variable" data-level="3">3.1 Environment variable</h5>
+<p>Aplikasi <strong>dapat dijalankan tanpa mengatur environment variable apa pun</strong>; semua variabel punya nilai bawaan untuk lingkungan lokal. Daftar variabel ada di <a href="https://github.com/ghinayantes/SaveBite/blob/HEAD/src/.env.example" target="_blank" rel="noopener noreferrer">.env.example</a>:</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Variabel</th>
+<th align="left">Dipakai oleh</th>
+<th align="left">Bawaan</th>
+<th align="left">Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>SAVEBITE_PUBLIC_WEB_URL</code></td>
+<td align="left">Backend</td>
+<td align="left"><code>http://localhost:3000</code></td>
+<td align="left">Alamat frontend yang ditanam di QR pembayaran. Ganti dengan IP LAN komputer (mis. <code>http://192.168.1.10:3000</code>) jika QR ingin dipindai dari HP.</td>
+</tr>
+<tr>
+<td align="left"><code>NEXT_PUBLIC_API_URL</code></td>
+<td align="left">Frontend</td>
+<td align="left"><code>http://localhost:8000</code></td>
+<td align="left">Alamat backend, dipakai untuk memuat foto listing.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cara mengatur jika perlu:</p>
+<ul>
+<li><strong>Backend</strong> tidak membaca file <code>.env</code> secara otomatis. Set variabel di terminal sebelum menjalankan backend, misalnya <code>export SAVEBITE_PUBLIC_WEB_URL=http://192.168.1.10:3000</code> (bash) atau <code>$env:SAVEBITE_PUBLIC_WEB_URL="http://192.168.1.10:3000"</code> (PowerShell).</li>
+<li><strong>Frontend</strong>: salin baris <code>NEXT_PUBLIC_API_URL</code> ke file <code>frontend/.env.local</code>. Next.js membacanya otomatis.</li>
+</ul>
+<p>File <code>.env</code> dan <code>.env.local</code> sudah masuk <code>.gitignore</code>; jangan di-commit.</p>
+<h5 id="user-content-32-basis-data-dan-seed" data-level="3">3.2 Basis data dan seed</h5>
+<p>Basis data berupa satu file SQLite, <code>src/savebite.db</code>, yang <strong>dibuat otomatis</strong>. Tidak ada server basis data yang perlu dipasang.</p>
+<ul>
+<li>Tabel dibuat (dan dimigrasi ringan, mis. penambahan kolom baru) oleh <code>init_db()</code> di <a href="https://github.com/ghinayantes/SaveBite/blob/HEAD/src/backend/models.py" target="_blank" rel="noopener noreferrer">backend/models.py</a> setiap kali backend dijalankan.</li>
+<li>Akun uji dan data katalog contoh diisi oleh skrip seed:
+| <em>10-11-2026</em> | <em>Cendra Asih Chairunnisa</em> | <em>setup reward</em> | <em>3</em> | <em>Done</em> | <em>-</em> |</li>
+</ul>
+<div><pre><span class="pl-c1">cd</span> backend
+python seed.py          <span class="pl-c"><span class="pl-c">#</span> isi data jika masih kosong (aman dijalankan berulang kali)</span>
+python seed.py --reset  <span class="pl-c"><span class="pl-c">#</span> kosongkan seluruh listing lalu semai ulang katalog</span>
+<span class="pl-c1">cd</span> ..</pre></div>
+<blockquote>
+<p><strong>Pengguna Windows:</strong> skrip seed mencetak simbol Unicode (✓, ℹ). Jika muncul <code>UnicodeEncodeError: 'charmap' codec ...</code>, jalankan dengan mode UTF-8:
+PowerShell: <code>$env:PYTHONUTF8=1; python seed.py</code> · Git Bash: <code>PYTHONUTF8=1 python seed.py</code></p>
+</blockquote>
+<p>Seed bersifat idempoten: akun yang sudah ada tidak diduplikasi, dan katalog hanya diisi jika masih kosong. Selain 12 listing contoh, seed juga membuat 3 listing untuk skenario alternatif (stok habis, sudah kedaluwarsa, dan nonaktif) yang <strong>tidak</strong> akan tampil di katalog pembeli.</p>
+<p>Untuk mulai dari basis data kosong, hapus <code>src/savebite.db</code> lalu jalankan <code>python seed.py</code> lagi.</p>
+<hr>
+<h4 id="user-content-4-menjalankan-aplikasi" data-level="2">4. Menjalankan Aplikasi</h4>
+<p>Jalankan backend dan frontend di <strong>dua terminal terpisah</strong>.</p>
+<p><strong>Terminal 1: backend</strong> (dari folder <code>src/</code>, dengan venv aktif)</p>
+<div><pre>uvicorn backend.main:app --reload --port 8000</pre></div>
+<p>Backend berjalan di <a href="http://localhost:8000" target="_blank" rel="noopener noreferrer">http://localhost:8000</a>. Dokumentasi API interaktif (Swagger) tersedia di <a href="http://localhost:8000/docs" target="_blank" rel="noopener noreferrer">http://localhost:8000/docs</a>.</p>
+<p><strong>Terminal 2: frontend</strong> (dari folder <code>src/frontend/</code>)</p>
+<div><pre>npm run dev</pre></div>
+<p>Buka <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a>, lalu login memakai salah satu akun di <a href="#user-content-5-akun-uji">Bagian 5</a>.</p>
+<p>Urutan singkat dari nol:</p>
+<div><pre><span class="pl-c1">cd</span> src
+python -m venv .venv <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">source</span> .venv/bin/activate   <span class="pl-c"><span class="pl-c">#</span> sesuaikan dengan OS</span>
+pip install -r backend/requirements.txt
+(cd backend <span class="pl-k">&amp;&amp;</span> python seed.py)
+uvicorn backend.main:app --reload --port 8000        <span class="pl-c"><span class="pl-c">#</span> terminal 1</span>
+<span class="pl-c1">cd</span> frontend <span class="pl-k">&amp;&amp;</span> npm ci <span class="pl-k">&amp;&amp;</span> npm run dev                 <span class="pl-c"><span class="pl-c">#</span> terminal 2</span></pre></div>
+<h5 id="user-content-41-menjalankan-test" data-level="3">4.1 Menjalankan test</h5>
+<p><strong>Backend</strong> (pytest, 76 test unit dan integrasi; memakai basis data sementara sehingga tidak mengubah <code>savebite.db</code>):</p>
+<div><pre><span class="pl-c1">cd</span> backend
+python -m pytest</pre></div>
+<p><strong>Frontend</strong> (Playwright E2E, lint, dan build):</p>
+<div><pre><span class="pl-c1">cd</span> frontend
+npx playwright install chromium   <span class="pl-c"><span class="pl-c">#</span> sekali saja, mengunduh browser untuk test</span>
+npm <span class="pl-c1">test</span>                          <span class="pl-c"><span class="pl-c">#</span> menyalakan dev server otomatis di 127.0.0.1:3000</span>
+npm run lint
+npm run build</pre></div>
+<p>Test E2E login sebagai akun uji, jadi pastikan <strong>backend sudah berjalan</strong> dan <strong>seed sudah dijalankan</strong> sebelum <code>npm test</code>.</p>
+<p>Kedua rangkaian test ini juga dijalankan otomatis oleh GitHub Actions pada setiap push/PR ke branch <code>Development</code>.</p>
+<hr>
+<h4 id="user-content-5-akun-uji" data-level="2">5. Akun Uji</h4>
+<p>Semua akun dibuat oleh <code>python seed.py</code> dan memakai password yang sama: <strong><code>password123</code></strong>. Seluruh data bersifat fiktif.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Peran</th>
+<th align="left">Email</th>
+<th align="left">Nama / Toko</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Pembeli</td>
+<td align="left"><code>pembeli@test.com</code></td>
+<td align="left">Pembeli E2E</td>
+<td align="left">Katalog, keranjang, pembayaran QRIS, reward dan kupon</td>
+</tr>
+<tr>
+<td align="left">Penjual</td>
+<td align="left"><code>penjual@test.com</code></td>
+<td align="left">Toko Roti Berkah</td>
+<td align="left">Kelola listing, pesanan masuk, konfirmasi pengambilan, profil toko</td>
+</tr>
+<tr>
+<td align="left">Penjual</td>
+<td align="left"><code>kantin@test.com</code></td>
+<td align="left">Kantin Kampus Sehat</td>
+<td align="left">Penjual kedua (listing berbeda)</td>
+</tr>
+<tr>
+<td align="left">Penjual</td>
+<td align="left"><code>warung@test.com</code></td>
+<td align="left">Warung Makan Bu Sari</td>
+<td align="left">Penjual ketiga (listing berbeda)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Setelah login, pembeli diarahkan ke halaman katalog dan penjual ke dasbor penjual (<code>/penjual</code>). Halaman tiap peran dilindungi: pembeli tidak bisa membuka halaman penjual, dan sebaliknya.</p>
+<p><strong>Mencoba reward:</strong> setiap login pertama dalam satu hari menambah 10 poin; kupon dapat diklaim setelah poin mencapai 100.</p>
+<p><strong>Mencoba pembayaran:</strong> QRIS bersifat simulasi. Setelah checkout, pindai QR yang muncul (atau tekan tombol lanjut di halaman pembayaran) untuk menandai transaksi sebagai lunas.</p>
+<hr>
+<h4 id="user-content-6-modul-dan-pembagian-anggota" data-level="2">6. Modul dan Pembagian Anggota</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Nama</th>
+<th align="left">Modul / Fitur</th>
+<th align="left">Use Case</th>
+<th align="left">Lokasi utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Renata Puspanegara Ninagan</td>
+<td align="left">Fondasi sistem dan Login: model basis data, autentikasi bcrypt + sesi cookie, <em>role guard</em> pembeli/penjual, navbar</td>
+<td align="left">UC07</td>
+<td align="left"><code>backend/models.py</code>, <code>backend/routers/auth.py</code>, <code>frontend/app/login/</code>, <code>frontend/middleware.ts</code>, <code>frontend/components/bottom-navbar.tsx</code></td>
+</tr>
+<tr>
+<td align="left">Nadia Aulia Syafarani</td>
+<td align="left">Pengelolaan Listing Penjual: tambah, ubah, hapus (<em>soft delete</em>), simpan draf, unggah foto; pesanan masuk dan konfirmasi pengambilan; profil toko</td>
+<td align="left">UC01, UC06, UC09</td>
+<td align="left"><code>backend/api/listing_routes.py</code>, <code>backend/api/penjualan_routes.py</code>, <code>backend/api/toko_routes.py</code>, <code>backend/validation.py</code>, <code>frontend/app/penjual/</code></td>
+</tr>
+<tr>
+<td align="left">Ghina Emelia Yantes</td>
+<td align="left">Katalog Pembeli: daftar listing, detail listing, pencarian, filter harga</td>
+<td align="left">UC02, UC03, UC04</td>
+<td align="left"><code>backend/controllers/katalog_controller.py</code>, <code>frontend/app/katalog/</code>, <code>frontend/components/katalog/</code></td>
+</tr>
+<tr>
+<td align="left">Sherin Felicia Danessa</td>
+<td align="left">Pembayaran: keranjang, <em>checkout</em> multi-item, QRIS <em>dummy</em>, pengurangan stok secara atomik</td>
+<td align="left">UC05</td>
+<td align="left"><code>backend/controllers/pembayaran_controller.py</code>, <code>backend/api/pembayaran_routes.py</code>, <code>backend/adapters/</code>, <code>frontend/app/cart/</code>, <code>frontend/app/pembayaran/</code></td>
+</tr>
+<tr>
+<td align="left">Cendra Asih Chairunnisa</td>
+<td align="left">Reward login dan klaim kupon; seed data; integrasi dan QA</td>
+<td align="left">UC08</td>
+<td align="left"><code>backend/controllers/reward_controller.py</code>, <code>backend/seed.py</code>, <code>frontend/app/reward/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ringkasan endpoint API (detail lengkap di <a href="http://localhost:8000/docs" target="_blank" rel="noopener noreferrer">http://localhost:8000/docs</a>):</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Prefix</th>
+<th align="left">Fitur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>/api/auth</code></td>
+<td align="left">Login, logout</td>
+</tr>
+<tr>
+<td align="left"><code>/api/katalog</code></td>
+<td align="left">Daftar dan detail listing untuk pembeli</td>
+</tr>
+<tr>
+<td align="left"><code>/api/listing</code></td>
+<td align="left">CRUD listing penjual, unggah foto</td>
+</tr>
+<tr>
+<td align="left"><code>/api/penjualan</code></td>
+<td align="left">Pesanan terbayar dan konfirmasi pengambilan</td>
+</tr>
+<tr>
+<td align="left"><code>/api/toko</code></td>
+<td align="left">Profil toko penjual</td>
+</tr>
+<tr>
+<td align="left"><code>/api/pembayaran</code></td>
+<td align="left">Checkout, status transaksi, pembayaran QRIS</td>
+</tr>
+<tr>
+<td align="left"><code>/api/reward</code></td>
+<td align="left">Progres poin, klaim kupon</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h4 id="user-content-7-tabel-basis-data" data-level="2">7. Tabel Basis Data</h4>
+<p>Skema lengkap (SQL) didefinisikan di <code>CREATE_TABLES_SQL</code> pada <a href="https://github.com/ghinayantes/SaveBite/blob/HEAD/src/backend/models.py" target="_blank" rel="noopener noreferrer">backend/models.py</a>. Semua tabel memakai <code>PRAGMA foreign_keys = ON</code>.</p>
+<p><strong><code>pengguna</code></strong> — akun dasar untuk semua peran</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>id_pengguna</code></td>
+<td align="left">INTEGER</td>
+<td align="left">PK, autoincrement</td>
+</tr>
+<tr>
+<td align="left"><code>nama</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib</td>
+</tr>
+<tr>
+<td align="left"><code>email</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib, unik</td>
+</tr>
+<tr>
+<td align="left"><code>password</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib, hash bcrypt</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>penjual</code></strong> — data tambahan untuk peran Penjual</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>id_pengguna</code></td>
+<td align="left">INTEGER</td>
+<td align="left">PK, FK → <code>pengguna</code></td>
+</tr>
+<tr>
+<td align="left"><code>nama_toko</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib</td>
+</tr>
+<tr>
+<td align="left"><code>alamat_toko</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>pembeli</code></strong> — data tambahan untuk peran Pembeli</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>id_pengguna</code></td>
+<td align="left">INTEGER</td>
+<td align="left">PK, FK → <code>pengguna</code></td>
+</tr>
+<tr>
+<td align="left"><code>nama_akun</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>listing_makanan</code></strong> — makanan yang dijual penjual</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>id_listing</code></td>
+<td align="left">INTEGER</td>
+<td align="left">PK, autoincrement</td>
+</tr>
+<tr>
+<td align="left"><code>id_penjual</code></td>
+<td align="left">INTEGER</td>
+<td align="left">FK → <code>penjual</code></td>
+</tr>
+<tr>
+<td align="left"><code>nama_makanan</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib</td>
+</tr>
+<tr>
+<td align="left"><code>deskripsi</code></td>
+<td align="left">TEXT</td>
+<td align="left">opsional</td>
+</tr>
+<tr>
+<td align="left"><code>porsi</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib</td>
+</tr>
+<tr>
+<td align="left"><code>kondisi</code></td>
+<td align="left">TEXT</td>
+<td align="left">wajib</td>
+</tr>
+<tr>
+<td align="left"><code>foto</code></td>
+<td align="left">TEXT</td>
+<td align="left">path relatif, mis. <code>uploads/listing/&lt;uuid&gt;.jpg</code></td>
+</tr>
+<tr>
+<td align="left"><code>harga</code></td>
+<td align="left">INTEGER</td>
+<td align="left">≥ 0</td>
+</tr>
+<tr>
+<td align="left"><code>stok</code></td>
+<td align="left">INTEGER</td>
+<td align="left">≥ 0</td>
+</tr>
+<tr>
+<td align="left"><code>batas_kedaluwarsa</code></td>
+<td align="left">DATETIME</td>
+<td align="left">wajib</td>
+</tr>
+<tr>
+<td align="left"><code>aktif</code></td>
+<td align="left">BOOLEAN</td>
+<td align="left">bawaan 1; 0 = dihapus (<em>soft delete</em>) / nonaktif</td>
+</tr>
+<tr>
+<td align="left"><code>draft</code></td>
+<td align="left">BOOLEAN</td>
+<td align="left">bawaan 0; 1 = belum ditampilkan di katalog</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>transaksi</code></strong> — satu pesanan pembeli</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>id_transaksi</code></td>
+<td align="left">INTEGER</td>
+<td align="left">PK, autoincrement</td>
+</tr>
+<tr>
+<td align="left"><code>id_pembeli</code></td>
+<td align="left">INTEGER</td>
+<td align="left">FK → <code>pembeli</code></td>
+</tr>
+<tr>
+<td align="left"><code>tanggal</code></td>
+<td align="left">DATETIME</td>
+<td align="left">bawaan waktu sekarang</td>
+</tr>
+<tr>
+<td align="left"><code>batas_waktu_bayar</code></td>
+<td align="left">DATETIME</td>
+<td align="left">wajib</td>
+</tr>
+<tr>
+<td align="left"><code>total_harga</code></td>
+<td align="left">INTEGER</td>
+<td align="left">≥ 0</td>
+</tr>
+<tr>
+<td align="left"><code>status</code></td>
+<td align="left">TEXT</td>
+<td align="left"><code>MENUNGGU_BAYAR</code> / <code>LUNAS</code> / <code>BATAL</code></td>
+</tr>
+<tr>
+<td align="left"><code>kode_pengambilan</code></td>
+<td align="left">TEXT</td>
+<td align="left">diisi setelah lunas</td>
+</tr>
+<tr>
+<td align="left"><code>waktu_diambil</code></td>
+<td align="left">DATETIME</td>
+<td align="left">diisi saat penjual mengonfirmasi pengambilan</td>
+</tr>
+<tr>
+<td align="left"><code>token_bayar</code></td>
+<td align="left">TEXT</td>
+<td align="left">unik, token di QR pembayaran</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>item_transaksi</code></strong> — baris item dalam satu transaksi</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>id_item</code></td>
+<td align="left">INTEGER</td>
+<td align="left">PK, autoincrement</td>
+</tr>
+<tr>
+<td align="left"><code>id_transaksi</code></td>
+<td align="left">INTEGER</td>
+<td align="left">FK → <code>transaksi</code></td>
+</tr>
+<tr>
+<td align="left"><code>id_listing</code></td>
+<td align="left">INTEGER</td>
+<td align="left">FK → <code>listing_makanan</code></td>
+</tr>
+<tr>
+<td align="left"><code>jumlah</code></td>
+<td align="left">INTEGER</td>
+<td align="left">&gt; 0</td>
+</tr>
+<tr>
+<td align="left"><code>harga_satuan</code></td>
+<td align="left">INTEGER</td>
+<td align="left">≥ 0, harga saat checkout</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>reward_login</code></strong> — poin login harian pembeli</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>id_reward</code></td>
+<td align="left">INTEGER</td>
+<td align="left">PK, autoincrement</td>
+</tr>
+<tr>
+<td align="left"><code>id_pembeli</code></td>
+<td align="left">INTEGER</td>
+<td align="left">FK → <code>pembeli</code>, unik</td>
+</tr>
+<tr>
+<td align="left"><code>poin_terkumpul</code></td>
+<td align="left">INTEGER</td>
+<td align="left">≥ 0</td>
+</tr>
+<tr>
+<td align="left"><code>tanggal_login_terakhir</code></td>
+<td align="left">DATE</td>
+<td align="left">opsional</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>kupon</code></strong> — kupon hasil klaim reward</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>kode_kupon</code></td>
+<td align="left">TEXT</td>
+<td align="left">PK</td>
+</tr>
+<tr>
+<td align="left"><code>id_pembeli</code></td>
+<td align="left">INTEGER</td>
+<td align="left">FK → <code>pembeli</code></td>
+</tr>
+<tr>
+<td align="left"><code>nilai_potongan</code></td>
+<td align="left">INTEGER</td>
+<td align="left">≥ 0, nominal rupiah</td>
+</tr>
+<tr>
+<td align="left"><code>berlaku_sampai</code></td>
+<td align="left">DATE</td>
+<td align="left">wajib</td>
+</tr>
+<tr>
+<td align="left"><code>terpakai</code></td>
+<td align="left">BOOLEAN</td>
+<td align="left">bawaan 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>auth_session</code></strong> — sesi login (token cookie)</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th align="left">Kolom</th>
+<th align="left">Tipe</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>token</code></td>
+<td align="left">TEXT</td>
+<td align="left">PK</td>
+</tr>
+<tr>
+<td align="left"><code>id_pengguna</code></td>
+<td align="left">INTEGER</td>
+<td align="left">FK → <code>pengguna</code></td>
+</tr>
+<tr>
+<td align="left"><code>dibuat_pada</code></td>
+<td align="left">DATETIME</td>
+<td align="left">bawaan waktu sekarang</td>
+</tr>
+<tr>
+<td align="left"><code>kedaluwarsa_pada</code></td>
+<td align="left">DATETIME</td>
+<td align="left">wajib</td>
+</tr>
+</tbody>
+</table></div>
+<p>Relasi utama: <code>pengguna</code> 1–1 <code>penjual</code>/<code>pembeli</code>; <code>penjual</code> 1–* <code>listing_makanan</code>; <code>pembeli</code> 1–* <code>transaksi</code>; <code>transaksi</code> 1–* <code>item_transaksi</code> <em>–1 <code>listing_makanan</code>; <code>pembeli</code> 1–1 <code>reward_login</code>; <code>pembeli</code> 1–</em> <code>kupon</code>; <code>pengguna</code> 1–* <code>auth_session</code>. Seluruh FK memakai <code>ON DELETE CASCADE</code>.</p>
+<hr>
+<h4 id="user-content-8-struktur-folder" data-level="2">8. Struktur Folder</h4>
+<div><pre><code>src/
+├── README.md
+├── .env.example
+├── backend/
+│   ├── main.py              # entry point FastAPI, registrasi router
+│   ├── models.py            # skema SQLite + kelas domain
+│   ├── seed.py              # data uji
+│   ├── validation.py        # validasi input listing (C20)
+│   ├── routers/ api/ controllers/   # route &amp; controller
+│   ├── schemas/             # model Pydantic request/response
+│   ├── adapters/            # PaymentGatewayAdapter, metode pembayaran
+│   ├── uploads/listing/     # foto listing
+│   └── tests/               # test pytest
+└── frontend/
+    ├── app/                 # halaman Next.js (login, katalog, cart, pembayaran, reward, penjual)
+    ├── components/          # komponen UI
+    ├── lib/                 # klien API, state keranjang
+    ├── middleware.ts        # role guard halaman
+    └── tests/e2e/           # test Playwright
+</code></pre></div>

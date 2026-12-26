@@ -1,0 +1,200 @@
+<h3 id="user-content-tugas-besar-1if2123-aljabar-linier-dan-geometri" data-level="1">Tugas Besar 1<br>IF2123 Aljabar Linier dan Geometri</h3>
+<p><em>Sistem Persamaan Linier, Determinan, dan Penerapannya</em><br>
+<em>Semester I Tahun 2026/2027</em></p>
+<p>Program ini dikembangkan sebagai pemenuhan Tugas Besar 1 mata kuliah IF2123 Aljabar Linier dan Geometri pada Semester I Tahun 2026/2027. Proyek ini menerapkan materi perkuliahan dalam sebuah kalkulator yang dapat menyelesaikan sistem persamaan linier, menghitung determinan dan invers matriks, serta membentuk model interpolasi dan regresi spline dari data titik. Program menyediakan antarmuka grafis (JavaFX) dan antarmuka terminal (CLI), dengan hasil perhitungan yang dapat ditampilkan beserta langkahnya dan dapat disimpan sebagai berkas teks <code>.txt</code>.</p>
+<h4 id="user-content-anggota-kelompok" data-level="2">Anggota Kelompok</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ghina Emelia Yantes</td>
+</tr>
+<tr>
+<td>Sahla Nailah Salsabilla</td>
+</tr>
+<tr>
+<td>Nayla Putri Ghaisani</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-fitur" data-level="2">Fitur</h4>
+<ul>
+<li><strong>Sistem Persamaan Linier (SPL):</strong> eliminasi Gauss, Gauss-Jordan, metode matriks balikan, dan kaidah Cramer.</li>
+<li><strong>Determinan:</strong> reduksi baris (OBE) atau ekspansi kofaktor.</li>
+<li><strong>Matriks balikan:</strong> augmentasi <code>[A | I]</code> dengan Gauss-Jordan atau metode adjoin.</li>
+<li><strong>Interpolasi polinomial:</strong> membentuk polinomial yang melalui semua titik data.</li>
+<li><strong>Interpolasi spline kubik natural:</strong> membentuk kurva kubik per segmen dengan syarat natural pada kedua ujung.</li>
+<li><strong>Regresi spline kubik:</strong> membentuk kurva pendekatan kuadrat terkecil dengan pilihan knot.</li>
+<li><strong>Grafik dan prediksi:</strong> tersedia pada antarmuka grafis untuk ketiga fitur kurva.</li>
+<li><strong>Baca dan simpan berkas <code>.txt</code>:</strong> muat data masukan dari berkas dan simpan hasil perhitungan.</li>
+</ul>
+<h4 id="user-content-kebutuhan" data-level="2">Kebutuhan</h4>
+<ul>
+<li>Java Development Kit (JDK) 21 atau lebih baru.</li>
+<li>Apache Maven 3.6.3 atau lebih baru.</li>
+<li>Lingkungan desktop dengan dukungan JavaFX untuk menjalankan antarmuka grafis.</li>
+</ul>
+<p>Periksa instalasi Java dan Maven:</p>
+<div><pre>java --version
+mvn --version</pre></div>
+<h4 id="user-content-menjalankan-program" data-level="2">Menjalankan program</h4>
+<p>Jalankan perintah dari direktori utama proyek.</p>
+<h5 id="user-content-antarmuka-grafis-javafx" data-level="3">Antarmuka grafis (JavaFX)</h5>
+<div><pre>mvn javafx:run</pre></div>
+<p>Jendela kalkulator akan terbuka. Gunakan navigasi di sisi kiri untuk memilih fitur.</p>
+<h5 id="user-content-antarmuka-terminal-cli" data-level="3">Antarmuka terminal (CLI)</h5>
+<div><pre>mvn exec:java</pre></div>
+<p>Ikuti menu bernomor yang ditampilkan di terminal. Untuk keluar, pilih <strong>7. Keluar</strong>.</p>
+<h5 id="user-content-kompilasi-dan-pengemasan" data-level="3">Kompilasi dan pengemasan</h5>
+<div><pre>mvn clean compile
+mvn clean package</pre></div>
+<p>Perintah pertama menghapus hasil build sebelumnya lalu mengompilasi kode. Perintah kedua mengompilasi dan mengemas proyek; hasil build berada di direktori <code>target/</code>.</p>
+<h4 id="user-content-menjalankan-program-melalui-jar" data-level="2">Menjalankan Program melalui JAR</h4>
+<p>JAR runnable tersedia di dalam direktori <code>bin/</code>. Jalankan dari terminal tanpa Maven menggunakan Java 21 atau lebih baru. Periksa versi Java dengan:</p>
+<div><pre>java --version</pre></div>
+<p>Pastikan terminal berada di direktori utama proyek, yaitu direktori yang berisi <code>pom.xml</code> dan folder <code>bin/</code>.</p>
+<h5 id="user-content-gui-antarmuka-grafis" data-level="3">GUI (antarmuka grafis)</h5>
+<p>Jalankan GUI dengan perintah:</p>
+<div><pre>java -jar bin/matrix-calculator-gui-1.0-SNAPSHOT.jar</pre></div>
+<p>Pada Windows PowerShell, perintah dari direktori utama proyek:</p>
+<div><pre>java <span class="pl-k">-</span>jar .\bin\matrix<span class="pl-k">-</span>calculator<span class="pl-k">-</span>gui<span class="pl-k">-</span><span class="pl-c1">1.0</span><span class="pl-k">-</span>SNAPSHOT.jar</pre></div>
+<p>Jendela kalkulator akan terbuka. Pilih fitur dari navigasi di sisi kiri. Komputer harus memiliki desktop dengan dukungan grafis. JAR GUI berisi pustaka native JavaFX untuk platform tempat JAR dibuat; untuk OS atau arsitektur lain, bangun JAR pada platform tujuan.</p>
+<h5 id="user-content-cli-antarmuka-terminal" data-level="3">CLI (antarmuka terminal)</h5>
+<p>Jalankan CLI dengan perintah:</p>
+<div><pre>java -jar bin/matrix-calculator-1.0-SNAPSHOT.jar</pre></div>
+<p>Pada Windows PowerShell:</p>
+<div><pre>java <span class="pl-k">-</span>jar .\bin\matrix<span class="pl-k">-</span>calculator<span class="pl-k">-</span><span class="pl-c1">1.0</span><span class="pl-k">-</span>SNAPSHOT.jar</pre></div>
+<p>Ikuti menu bernomor pada terminal. Pilih <code>7</code> untuk keluar.</p>
+<h5 id="user-content-membuat-atau-memperbarui-jar" data-level="3">Membuat atau memperbarui JAR</h5>
+<p>Jika JAR belum tersedia atau ingin membuatnya kembali dari kode sumber, pasang Maven lalu jalankan dari direktori utama proyek:</p>
+<div><pre>mvn clean package</pre></div>
+<p>Perintah tersebut membuat kedua JAR di <code>bin/</code>: <code>matrix-calculator-1.0-SNAPSHOT.jar</code> untuk CLI dan <code>matrix-calculator-gui-1.0-SNAPSHOT.jar</code> untuk GUI.</p>
+<h5 id="user-content-menjalankan-bytecode-langsung" data-level="3">Menjalankan bytecode langsung</h5>
+<p>Jika ingin menjalankan file <code>.class</code> hasil kompilasi, bukan JAR, buat atau perbarui bytecode terlebih dahulu:</p>
+<div><pre>mvn clean compile</pre></div>
+<p>Maven menyalin hasil kompilasi ke struktur paket <code>bin/algeo/</code>. Dari direktori utama proyek, jalankan CLI dengan:</p>
+<div><pre>java -cp bin algeo.App</pre></div>
+<p>Perintah ini menjalankan bytecode CLI. Untuk GUI, gunakan JAR GUI di bagian sebelumnya karena JavaFX memerlukan pustaka runtime dan native yang sesuai platform.</p>
+<h5 id="user-content-pemecahan-masalah" data-level="3">Pemecahan masalah</h5>
+<ul>
+<li>Jika muncul pesan <code>no main manifest attribute</code>, gunakan JAR yang tercantum di atas dan buat ulang dengan <code>mvn clean package</code>.</li>
+<li>Jika muncul <code>JavaFX runtime components are missing</code>, pastikan Anda menjalankan JAR GUI terbaru, bukan JAR CLI. Jika JAR dipindahkan ke OS/arsitektur lain, buat ulang paket pada platform tujuan.</li>
+<li>Jika menggunakan perintah classpath <code>java -cp bin algeo.App</code>, pastikan sudah menjalankan <code>mvn clean compile</code> agar bytecode tersedia pada <code>bin/algeo/</code>.</li>
+</ul>
+<h4 id="user-content-alur-penggunaan" data-level="2">Alur penggunaan</h4>
+<ol>
+<li>Jalankan program dengan antarmuka grafis atau CLI.</li>
+<li>Pilih fitur yang ingin digunakan. Untuk SPL, determinan, invers, dan regresi, pilih metode atau parameter yang tersedia.</li>
+<li>Masukkan data secara langsung atau muat dari berkas <code>.txt</code>.</li>
+<li>Jalankan perhitungan. Untuk interpolasi dan regresi, masukkan nilai <code>x</code> untuk melihat nilai taksiran; antarmuka grafis juga menampilkan kurva.</li>
+<li>Periksa hasil dan langkah perhitungan, lalu simpan hasil ke berkas <code>.txt</code> bila diperlukan.</li>
+</ol>
+<h4 id="user-content-format-berkas-masukan" data-level="2">Format berkas masukan</h4>
+<p>Berkas masukan berupa teks biasa. Setiap baris berisi angka yang dipisahkan oleh satu atau lebih spasi atau tab. Gunakan titik (<code>.</code>) sebagai pemisah desimal dan jangan menyisipkan baris kosong di antara data.</p>
+<h5 id="user-content-matriks" data-level="3">Matriks</h5>
+<p>Satu baris berisi satu baris matriks. Semua baris harus memiliki jumlah angka yang sama. Untuk SPL, kolom terakhir adalah konstanta pada ruas kanan (matriks augmented). Untuk determinan dan invers, masukkan matriks persegi.</p>
+<p>Contoh matriks augmented SPL:</p>
+<div><pre lang="text"><code>2 1 5
+1 -1 1
+</code></pre></div>
+<h5 id="user-content-data-titik" data-level="3">Data titik</h5>
+<p>Satu baris berisi pasangan <code>x y</code>.</p>
+<div><pre lang="text"><code>0 1
+1 2.5
+2 5
+</code></pre></div>
+<p>Data contoh tersedia di direktori <a href="https://github.com/ghinayantes/algeo26-tb1-Padang/blob/HEAD/test/" target="_blank" rel="noopener noreferrer"><code>test/</code></a>. Antarmuka grafis menyediakan tombol untuk memilih berkas <code>.txt</code>; pada CLI, pilih sumber data dari berkas lalu masukkan jalur berkasnya.</p>
+<h4 id="user-content-struktur-proyek-secara-garis-besar" data-level="2">Struktur proyek secara garis besar</h4>
+<div><pre lang="text"><code>.
+├── src/
+│   └── main/
+│       ├── java/algeo/                     # Kode sumber Java
+│       └── resources/                      # Gaya, font, dan aset gambar
+├── test/                                   # Contoh berkas data masukan
+├── docs/                                   # Dokumen proyek
+├── pom.xml                                 # Konfigurasi Maven dan JavaFX
+└── README.md
+</code></pre></div>
+<p>Kode utama berada di <code>src/main/java/algeo</code>. <code>App.java</code> menjalankan antarmuka terminal dan <code>GuiApp.java</code> menjalankan antarmuka JavaFX. Paket <code>matrix</code>, <code>spl</code>, <code>determinant</code>, <code>inverse</code>, <code>interpolation</code>, dan <code>spline</code> menangani operasi numerik; paket <code>gui</code> mengatur komponen visual dan <code>io</code> menangani masukan serta keluaran.</p>
+<h4 id="user-content-struktur-proyek-lengkap" data-level="2">Struktur proyek lengkap</h4>
+<div><pre lang="text"><code>.
+├── README.md
+├── docs/
+│   └── .gitkeep
+├── pom.xml
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── algeo/
+│       │       ├── App.java
+│       │       ├── GuiApp.java
+│       │       ├── common/
+│       │       │   └── PointSetUtils.java
+│       │       ├── determinant/
+│       │       │   ├── DeterminantCofactor.java
+│       │       │   └── DeterminantOBE.java
+│       │       ├── gui/
+│       │       │   ├── CurvePage.java
+│       │       │   ├── FileDialogs.java
+│       │       │   ├── MatrixPage.java
+│       │       │   ├── PlotView.java
+│       │       │   ├── PointsEditor.java
+│       │       │   └── Theme.java
+│       │       ├── interpolation/
+│       │       │   └── PolynomialInterpolation.java
+│       │       ├── inverse/
+│       │       │   ├── InverseAdjoint.java
+│       │       │   └── InverseAugmented.java
+│       │       ├── io/
+│       │       │   └── IOUtils.java
+│       │       ├── matrix/
+│       │       │   ├── Matrix.java
+│       │       │   └── MatrixException.java
+│       │       ├── spl/
+│       │       │   ├── Cramer.java
+│       │       │   ├── Gauss.java
+│       │       │   ├── GaussJordan.java
+│       │       │   ├── InverseSPL.java
+│       │       │   └── SPLSolver.java
+│       │       └── spline/
+│       │           ├── CubicSplineRegression.java
+│       │           └── NaturalCubicSpline.java
+│       └── resources/
+│           ├── algeo/
+│           │   └── gui/
+│           │       ├── fonts/
+│           │       │   ├── Poppins-Bold.ttf
+│           │       │   ├── Poppins-Regular.ttf
+│           │       │   └── Poppins-SemiBold.ttf
+│           │       └── theme.css
+│           ├── itb + stei.png
+│           ├── itb.png
+│           └── stei.png
+└── test/
+    ├── det_kasus1.txt
+    ├── det_kasus2.txt
+    ├── det_kasus3.txt
+    ├── interpolasi_cubicspline.txt
+    ├── interpolasi_polinomial1.txt
+    ├── interpolasi_polinomial2.txt
+    ├── interpolasi_polinomial3.txt
+    ├── inverse_kasus1.txt
+    ├── inverse_kasus2.txt
+    ├── regresi_kasus1.txt
+    ├── spl_aplikasi.txt
+    ├── spl_augmented1.txt
+    ├── spl_augmented2.txt
+    ├── spl_kasus1.txt
+    ├── spl_kasus2.txt
+    ├── spl_kasus3.txt
+    ├── spl_kasus4.txt
+    ├── spl_umum1.txt
+    └── spl_umum2.txt
+</code></pre></div>
+<blockquote>
+<p>Direktori <code>.github/modernize/java-upgrade/</code> juga menyimpan konfigurasi dan log otomatis dari proses peningkatan versi Java.</p>
+</blockquote>

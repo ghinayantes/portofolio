@@ -1,0 +1,40 @@
+<h3 id="user-content--elevator-simulation-simulasi-lift" data-level="1">🛗 Elevator Simulation (Simulasi Lift)</h3>
+<p>Sebuah program simulasi logika lift sederhana berbasis terminal yang ditulis menggunakan <strong>Python</strong>. Program ini mensimulasikan pergerakan lift berdasarkan permintaan penumpang, kapasitas berat, dan optimasi arah (naik/turun).</p>
+<h4 id="user-content--fitur-utama" data-level="2">🚀 Fitur Utama</h4>
+<ul>
+<li><strong>Manajemen Kapasitas:</strong> Menghitung berat total penumpang untuk mencegah kelebihan beban (overload) sesuai limit yang ditentukan.</li>
+<li><strong>Logika Pergerakan Dinamis:</strong> Lift akan bergerak naik atau turun secara cerdas berdasarkan lokasi penjemputan dan tujuan penumpang.</li>
+<li><strong>Antrean Penumpang:</strong> Mendukung input penumpang awal (di dalam lift) dan penumpang yang menunggu di berbagai lantai.</li>
+<li><strong>Otomatisasi Idle:</strong> Setelah semua tugas selesai, lift secara otomatis kembali ke Lantai 1 (Ground Floor).</li>
+<li><strong>Visualisasi Terminal:</strong> Output langkah-demi-langkah yang informatif disertai dengan emoji dan jeda waktu (<em>real-time feel</em>).</li>
+</ul>
+<h4 id="user-content-️-cara-penggunaan" data-level="2">🛠️ Cara Penggunaan</h4>
+<ol>
+<li><strong>Persyaratan:</strong> Pastikan kamu sudah menginstal <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python 3.x</a>.</li>
+<li><strong>Clone Repositori:</strong>
+<div><pre>git clone [https://github.com/username-kamu/simulasi-lift.git](https://github.com/username-kamu/simulasi-lift.git)
+<span class="pl-c1">cd</span> simulasi-lift</pre></div>
+</li>
+<li><strong>Jalankan Program:</strong>
+<div><pre>python nama_file_kamu.py</pre></div>
+</li>
+</ol>
+<h4 id="user-content--alur-simulasi" data-level="2">🎮 Alur Simulasi</h4>
+<ol>
+<li><strong>Setup Awal:</strong> Tentukan jumlah lantai, posisi awal lift, dan kapasitas berat maksimal (kg).</li>
+<li><strong>Input Penumpang:</strong>
+<ul>
+<li>Masukkan jumlah penumpang yang sudah ada di dalam lift beserta tujuannya.</li>
+<li>Input data orang yang mengantre di setiap lantai (jika ada).</li>
+</ul>
+</li>
+<li><strong>Eksekusi:</strong> Program akan menjalankan loop simulasi hingga semua penumpang sampai di tujuan.</li>
+<li><strong>Logika Arah:</strong> Lift menggunakan algoritma sederhana untuk menyelesaikan semua tujuan ke satu arah sebelum berbalik arah.</li>
+</ol>
+<h4 id="user-content--contoh-tampilan-output" data-level="2">📋 Contoh Tampilan Output</h4>
+<div><pre lang="text"><code>───────────── LANGKAH #3 ─────────────
+⬆️  Lift naik ke lantai 3
+🚪 Pintu terbuka di lantai 3
+  1 orang turun, 2 orang naik di lantai 3
+  Berat lift sekarang: 130 kg
+</code></pre></div>

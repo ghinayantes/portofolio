@@ -1,0 +1,247 @@
+<h3 id="user-content-sos" data-level="1">sOS</h3>
+<blockquote>
+<p><strong>s</strong>ave <strong>O</strong>ur <strong>S</strong>emester.</p>
+<p>Sistem operasi 32-bit x86 untuk Tugas Besar IF2130 Sistem Operasi 2026/2027, dikembangkan dari template mata kuliah. Monokuma jadi maskot karena pengerjaannya terasa seperti <em>killing game</em>: tiap chapter membawa <em>despair</em> baru (triple fault, page fault, bootloop), dan kode baru boleh di-merge setelah lolos <em>class trial</em> alias review.</p>
+</blockquote>
+<p align="center">
+  <img src="/readme/sos/1.svg" alt="x86 32-bit" loading="lazy">
+  <img src="/readme/sos/2.svg" alt="C" loading="lazy">
+  <img src="/readme/sos/3.svg" alt="Assembly" loading="lazy">
+  <img src="/readme/sos/4.svg" alt="EXT2" loading="lazy">
+  <img src="/readme/sos/5.svg" alt="QEMU" loading="lazy">
+</p>
+<p align="center">
+  <img src="/readme/sos/6.webp" alt="Maskot sOS: Monokuma dance" width="482" loading="lazy">
+</p>
+<h4 id="user-content-authors" data-level="2">Authors</h4>
+<p><strong>Nama Kelompok:</strong> sOS</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Nama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revandra Zacky Maharta</td>
+</tr>
+<tr>
+<td>Rendy Salastra Putra</td>
+</tr>
+<tr>
+<td>Ghina Emelia Yantes</td>
+</tr>
+<tr>
+<td>Cathrine Angel Siburian</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-daftar-isi" data-level="2">Daftar Isi</h4>
+<ul>
+<li><a href="#user-content-authors">Authors</a></li>
+<li><a href="#user-content-fitur-yang-dibuat">Fitur yang Dibuat</a></li>
+<li><a href="#user-content-cara-run">Cara Run</a></li>
+<li><a href="#user-content-maskot-kelompok">Maskot Kelompok</a></li>
+</ul>
+<h4 id="user-content-fitur-yang-dibuat" data-level="2">Fitur yang Dibuat</h4>
+<p><em>"Upupupu~ mari kita lihat apa saja yang berhasil selamat dari semester ini."</em></p>
+<div><pre><code>[ OK ] ch0  Boot GRUB, GDT, framebuffer teks VGA, splash screen
+[ OK ] ch1  IDT, interrupt/exception handler, PIC, driver keyboard
+[ OK ] ch2  Driver disk ATA PIO, file system EXT2 (read, write, delete, read dir)
+[ OK ] ch3  Paging higher half, user mode, system call, shell
+[ OK ] ch3  Demand paging + swap 4 MiB (page replacement Clock)
+[ OK ] ch4  Process (PCB, page directory per process), CMOS RTC
+[ OK ] ch4  Scheduler Round Robin 250 Hz + context switch
+[BONUS]     Tab autocomplete, riwayat command (↑/↓), scroll output (Shift+↑/↓, PgUp/PgDn)
+[BONUS]     PATH persistent, echo &amp; clear sebagai program terpisah
+[BONUS]     Bad Apple!! 30 FPS, game snake
+</code></pre></div>
+<p><strong>Shell built-in:</strong> <code>cd</code>, <code>ls</code>, <code>mkdir</code>, <code>cat</code>, <code>cp</code>, <code>rm</code>, <code>mv</code>, <code>find</code>, <code>grep</code>, <code>pwd</code>, <code>help</code>, <code>exec</code>, <code>ps</code>, <code>kill</code>, <code>export</code>, pipe <code>|</code>.</p>
+<p><strong>Program external:</strong> <code>hello</code>, <code>clock</code>, <code>echo</code>, <code>clear</code>, <code>badapple</code>, <code>snake</code>. Program berjalan di foreground (hentikan dengan Ctrl+C); tambahkan <code>&amp;</code> untuk background.</p>
+<div><pre><code>root@sOS:/$ clock &amp;      # jam di pojok kanan bawah, shell tetap bisa dipakai
+root@sOS:/$ ps           # lihat daftar process
+root@sOS:/$ kill 2       # hentikan process PID 2
+root@sOS:/$ badapple     # Ctrl+C untuk berhenti
+</code></pre></div>
+<details>
+<summary><b>Daftar system call</b> (<code>int 0x30</code>, nomor di <code>eax</code>, argumen di <code>ebx</code>, <code>ecx</code>, <code>edx</code>)</summary>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 - 3</td>
+<td><code>SYS_READ</code>, <code>SYS_READ_DIR</code>, <code>SYS_WRITE</code>, <code>SYS_DELETE</code></td>
+<td>Operasi file system EXT2</td>
+</tr>
+<tr>
+<td>4 - 8</td>
+<td><code>SYS_GETCHAR</code>, <code>SYS_PUTCHAR</code>, <code>SYS_PUTS</code>, <code>SYS_ACTIVATE_KEYBOARD</code>, <code>SYS_CLEAR_SCREEN</code></td>
+<td>Keyboard dan layar</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>SYS_PROCESS_CREATE</code></td>
+<td>Membuat process baru dari file executable</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>SYS_PROCESS_EXIT</code></td>
+<td>Menghentikan process pemanggil</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>SYS_PROCESS_DESTROY</code></td>
+<td>Menghentikan process berdasarkan PID</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>SYS_PROCESS_INFO</code></td>
+<td>Mengambil daftar process aktif</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>SYS_GET_TIME</code></td>
+<td>Membaca waktu dari CMOS RTC</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>SYS_PUTCHAR_AT</code></td>
+<td>Menulis karakter di posisi layar tertentu</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>SYS_PROCESS_WAIT</code></td>
+<td>Blok sampai process selesai (dipakai untuk foreground)</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>SYS_GET_UPTIME</code></td>
+<td>Milidetik sejak scheduler berjalan</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>SYS_READ_AT</code></td>
+<td>Membaca sebagian file mulai dari offset</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>SYS_FRAMEBUFFER_BLIT</code></td>
+<td>Menyalin banyak sel ke layar sekaligus</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>SYS_SCROLL</code></td>
+<td>Menggeser tampilan scrollback</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><b>Batasan</b></summary>
+<ul>
+<li>Maksimal 16 process aktif, 16 argumen per program.</li>
+<li>Ukuran file program maksimal 60 KiB.</li>
+<li>Keyboard hanya diterima process foreground.</li>
+<li><code>clock</code> menampilkan waktu dalam WIB (UTC+7).</li>
+</ul>
+</details>
+<h4 id="user-content-cara-run" data-level="2">Cara Run</h4>
+<p><em>"Jangan putus asa! Ikuti langkah ini dan OS-nya pasti jalan... mungkin. Upupupu~"</em></p>
+<p><strong>1. Install toolchain</strong></p>
+<div><pre><span class="pl-c"><span class="pl-c">#</span> macOS</span>
+brew install llvm lld nasm qemu cdrtools
+<span class="pl-k">export</span> PATH=<span class="pl-s"><span class="pl-pds">"</span>/opt/homebrew/opt/llvm/bin:<span class="pl-smi">$PATH</span><span class="pl-pds">"</span></span>   <span class="pl-c"><span class="pl-c">#</span> jika `which clang` bukan milik Homebrew</span>
+
+<span class="pl-c"><span class="pl-c">#</span> Linux / WSL</span>
+sudo apt install gcc gcc-multilib nasm binutils qemu-system-x86 qemu-utils genisoimage</pre></div>
+<p><strong>2. Build dan jalankan</strong></p>
+<div><pre>make reset-disk   <span class="pl-c"><span class="pl-c">#</span> buat disk baru berisi shell, program user, dan video Bad Apple</span>
+make run          <span class="pl-c"><span class="pl-c">#</span> jalankan di QEMU</span></pre></div>
+<p>Folder <code>bin/</code> tidak ada di repository, jadi <code>make reset-disk</code> wajib dijalankan sekali di awal.</p>
+<p><strong>3. Setelah mengubah kode</strong></p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Yang diubah</th>
+<th>Perintah</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td><code>make run</code></td>
+</tr>
+<tr>
+<td>Shell (<code>src/user-shell.c</code>)</td>
+<td><code>make insert-shell &amp;&amp; make run</code></td>
+</tr>
+<tr>
+<td>Program user (<code>src/user/</code>)</td>
+<td><code>make insert-programs &amp;&amp; make run</code></td>
+</tr>
+<tr>
+<td>Ingin disk bersih</td>
+<td><code>make reset-disk &amp;&amp; make run</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Troubleshooting:</strong> jika muncul huruf merah <code>P4</code> atau <code>exec: cannot read program file</code>, program belum ada di disk; jalankan <code>make insert-user</code>. Untuk debugging, sambungkan gdb ke <code>localhost:1234</code> (<code>make run</code> sudah memakai <code>-s</code>).</p>
+<details>
+<summary><b>Semua target Makefile</b></summary>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make</code> / <code>make build</code></td>
+<td>Compile kernel dan buat <code>bin/OS2025.iso</code></td>
+</tr>
+<tr>
+<td><code>make run</code></td>
+<td>Build lalu jalankan QEMU</td>
+</tr>
+<tr>
+<td><code>make disk</code></td>
+<td>Buat <code>bin/storage.bin</code> (4 MiB EXT2 + 4 MiB swap)</td>
+</tr>
+<tr>
+<td><code>make insert-shell</code></td>
+<td>Compile dan masukkan shell ke disk</td>
+</tr>
+<tr>
+<td><code>make insert-programs</code></td>
+<td>Compile dan masukkan semua program user ke disk</td>
+</tr>
+<tr>
+<td><code>make insert-user</code></td>
+<td><code>insert-shell</code> + <code>insert-programs</code></td>
+</tr>
+<tr>
+<td><code>make insert-badapple</code></td>
+<td>Masukkan video Bad Apple ke disk</td>
+</tr>
+<tr>
+<td><code>make reset-disk</code></td>
+<td>Buat ulang disk berisi shell, program user, dan Bad Apple</td>
+</tr>
+<tr>
+<td><code>make clean</code></td>
+<td>Hapus hasil build (disk tidak ikut dihapus)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h4 id="user-content-maskot-kelompok" data-level="2">Maskot Kelompok</h4>
+<p><img src="/readme/sos/6.webp" alt="Maskot sOS: Monokuma dance" width="482" loading="lazy"></p>
+<p>Monokuma (Danganronpa), yang setia menemani kami melewati triple fault dan page fault. Sumber GIF: <a href="https://tenor.com/view/monokuma-dance-danganronpa-gif-12895046" target="_blank" rel="noopener noreferrer">Tenor</a></p>
+<p><em>"Upupupu~ semester ini selamat! (semoga)"</em></p>

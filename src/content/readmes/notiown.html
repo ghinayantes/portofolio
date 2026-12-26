@@ -1,0 +1,452 @@
+<div align="center">
+<img src="/readme/notiown/1.svg" alt="Logo N Notiown" width="112" loading="lazy">
+<h3 id="user-content-nangornotes-notiown" data-level="1">NangorNotes: Notiown</h3>
+<p>Jurnal catatan terminal untuk menyusun halaman bertingkat, menulis blok teks dan checklist, serta menghubungkan ide dengan tag dan link.</p>
+<p><img src="/readme/notiown/2.svg" alt="C" loading="lazy">
+<img src="/readme/notiown/3.svg" alt="Make" loading="lazy"></p>
+<p><strong>Tugas Besar IF2110 Algoritma dan Pemrograman 2 2026/2027</strong></p>
+</div>
+<h4 id="user-content-tentang" data-level="2">Tentang</h4>
+<p>NangorNotes (Notiown) adalah aplikasi jurnal berbasis terminal yang terinspirasi dari aplikasi Notion untuk membuat dan mengelola catatan secara terstruktur. Pengguna dapat menyusun halaman dalam hierarki, mengisi halaman dengan blok teks dan checklist, memberi tag, serta menghubungkan halaman melalui link berarah. Aplikasi menyediakan pencarian judul dan tag, penelusuran jalur halaman maupun link, statistik halaman, analisis kata, dan riwayat undo/redo untuk perubahan blok. Jurnal dapat disimpan dan dimuat dalam format CSV, termasuk melalui fitur penyimpanan terenkripsi. Proyek ini dikembangkan dalam C untuk memenuhi Tugas Besar IF2110 Algoritma dan Pemrograman 2 tahun ajaran 2026/2027, dengan ADT yang dibangun untuk mengelola hierarki, relasi, dan urutan data jurnal.</p>
+<h5 id="user-content-anggota-kelompok" data-level="3">Anggota kelompok</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Anggota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rafel Dzinun Muhammad</td>
+</tr>
+<tr>
+<td>Bryan Pamungkas Prahara</td>
+</tr>
+<tr>
+<td>Ghina Emelia Yantes</td>
+</tr>
+<tr>
+<td>Mochamad Fachri Alfaridzi</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-kontribusi" data-level="3">Kontribusi</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Anggota</th>
+<th>Kontribusi utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bryan Pamungkas Prahara</td>
+<td>ADT Linked List dan Graph; fitur blok teks dan checklist (F05); riwayat undo/redo (B04); fitur link dan backlink (F06), termasuk integrasi dan pengujiannya.</td>
+</tr>
+<tr>
+<td>Mochamad Fachri Alfaridzi</td>
+<td>ADT Tree; fitur halaman (F02), pemindahan dan penghapusan halaman (F04), pencarian dan pengurutan halaman (F08), serta ADT Queue dan pencarian jalur link dengan BFS (B05).</td>
+</tr>
+<tr>
+<td>Ghina Emelia Yantes</td>
+<td>ADT sederhana (String, ID, counter ID, Page, Block, Tag, statistik halaman) dan ADT Multilist; program utama serta modul input dan tampilan terminal; manajemen tag (F07); perintah umum (F10); analisis kata kunci (B02); pencarian prefix dengan Trie (B03); kreativitas berupa banner ASCII, warna terminal, dan ringkasan jurnal (BXX).</td>
+</tr>
+<tr>
+<td>Rafel Dzinun Muhammad</td>
+<td>ADT mesin karakter/kata dan pembacaan CSV; inisialisasi serta validasi jurnal (F01), hierarki dan statistik (F03), simpan/muat CSV (F09), dan penyimpanan terenkripsi (B06).</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-fitur-dan-cara-menggunakan" data-level="2">Fitur dan cara menggunakan</h4>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>Perintah</th>
+<th>Cara menggunakan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memulai jurnal</td>
+<td>Saat aplikasi dibuka</td>
+<td>Masukkan path folder konfigurasi yang berisi enam CSV. Untuk jurnal contoh gunakan <code>sample-data/jurnal</code>; untuk mulai kosong gunakan <code>sample-data/kosong</code>.</td>
+</tr>
+<tr>
+<td>Bantuan</td>
+<td><code>HELP;</code></td>
+<td>Menampilkan daftar perintah yang dikenali.</td>
+</tr>
+<tr>
+<td>Halaman dan hierarki</td>
+<td><code>PAGEADD;</code>, <code>PAGETITLE;</code>, <code>TREE;</code>, <code>PATH;</code>, <code>PAGESTATS;</code>, <code>PAGEVIEW;</code>, <code>PAGEMOVE;</code>, <code>PAGEDELETE;</code>, <code>PAGES;</code></td>
+<td>Ikuti prompt untuk memasukkan ID halaman (<code>P1</code>, <code>P2</code>, dan seterusnya), ID parent atau judul. <code>TREE</code> menampilkan susunan, <code>PATH</code> jalur parent, <code>PAGESTATS</code> statistik subtree, dan <code>PAGEVIEW</code> isi halaman. Pemindahan membawa subhalaman; penghapusan juga menghapus subhalaman dan bloknya.</td>
+</tr>
+<tr>
+<td>Blok teks</td>
+<td><code>BLOCKADD;</code>, <code>BLOCKEDIT;</code>, <code>BLOCKMOVE;</code>, <code>BLOCKDELETE;</code></td>
+<td>Pilih halaman/blok dan posisi sesuai prompt. Saat menambah blok, pilih <code>TEXT</code> atau <code>CHECK</code>. Masukkan teks pada prompt; teks boleh mengandung spasi dan diakhiri <code>;</code>.</td>
+</tr>
+<tr>
+<td>Checklist</td>
+<td><code>CHECK;</code>, <code>UNDO;</code>, <code>REDO;</code></td>
+<td><code>CHECK</code> mengubah status blok checklist menjadi <code>TODO</code> atau <code>DONE</code>. <code>UNDO</code> membatalkan perubahan blok terakhir dan <code>REDO</code> menerapkannya kembali. Riwayat undo/redo berlaku untuk edit teks, pindah blok, dan perubahan checklist.</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>TAGADD;</code>, <code>TAGDELETE;</code>, <code>TAGLIST;</code>, <code>TAG;</code>, <code>UNTAG;</code>, <code>PAGETAGS;</code>, <code>TAGPAGES;</code></td>
+<td>Buat atau hapus tag, pasang/lepas tag pada halaman, lalu lihat tag suatu halaman atau semua halaman yang memakai tag. Penghapusan tag menghapus pemakaiannya dari seluruh halaman.</td>
+</tr>
+<tr>
+<td>Link halaman</td>
+<td><code>LINK;</code>, <code>UNLINK;</code>, <code>LINKS;</code>, <code>BACKLINKS;</code>, <code>LINKPATH;</code></td>
+<td>Buat atau hapus link berarah dari halaman sumber ke tujuan. <code>LINKS</code> menampilkan tujuan, <code>BACKLINKS</code> menampilkan sumber, dan <code>LINKPATH</code> mencari jalur link terpendek.</td>
+</tr>
+<tr>
+<td>Pencarian</td>
+<td><code>SEARCH;</code>, <code>SEARCH_PAGE;</code>, <code>SEARCH_TAG;</code>, <code>KEYWORDS;</code></td>
+<td><code>SEARCH</code> mencari judul yang memuat teks tertentu; <code>SEARCH_PAGE</code> dan <code>SEARCH_TAG</code> mencari prefix judul/tag. <code>KEYWORDS</code> menghitung kata pada satu halaman beserta turunannya, atau seluruh jurnal jika memakai <code>P0</code>, lalu menampilkan sejumlah kata teratas sesuai input.</td>
+</tr>
+<tr>
+<td>Simpan dan buka jurnal</td>
+<td><code>SAVE;</code>, <code>LOAD;</code></td>
+<td>Masukkan path folder. <code>SAVE</code> menulis jurnal ke folder tersebut; <code>LOAD</code> membaca jurnal dan meminta konfirmasi sebelum mengganti jurnal aktif. Folder harus memiliki berkas konfigurasi yang lengkap.</td>
+</tr>
+<tr>
+<td>Penyimpanan terenkripsi</td>
+<td><code>SAVE_ENCRYPTED;</code>, <code>LOAD_ENCRYPTED;</code></td>
+<td>Masukkan path folder dan kunci enkripsi sesuai prompt. Saat membuka jurnal terenkripsi, aplikasi meminta konfirmasi sebelum mengganti jurnal aktif.</td>
+</tr>
+<tr>
+<td>Jurnal baru dan keluar</td>
+<td><code>NEW;</code>, <code>QUIT;</code></td>
+<td><code>NEW</code> meminta konfirmasi untuk mengosongkan jurnal. <code>QUIT</code> meminta konfirmasi jika ada perubahan yang belum disimpan.</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-status-fitur-tugas-besar" data-level="3">Status fitur tugas besar</h5>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kode</th>
+<th>Fitur</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F00</td>
+<td>ADT dan modularisasi</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F01</td>
+<td>Inisialisasi dan pembacaan konfigurasi</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>Manajemen halaman</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>Hierarki, path, dan statistik subtree</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>Pemindahan dan penghapusan halaman</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>Blok teks dan checklist</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>Link dan backlink</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>Manajemen tag</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>Pencarian substring dan pengurutan halaman</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>Simpan dan muat CSV</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Perintah umum</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>B01</td>
+<td>Git best practice</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>Analisis kata kunci</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>B03</td>
+<td>Pencarian prefix dengan Trie</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>B04</td>
+<td>Undo/redo blok</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>B05</td>
+<td>Jalur link terpendek dengan BFS</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>B06</td>
+<td>Simpan/muat terenkripsi</td>
+<td>Selesai</td>
+</tr>
+<tr>
+<td>BXX</td>
+<td>Kreativitas</td>
+<td>Selesai: banner ASCII, warna terminal, dan ringkasan jurnal saat startup.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua perintah ditulis sebagai <strong>satu kata</strong>, tidak peka huruf besar/kecil, dan diakhiri titik koma, misalnya <code>pageadd;</code>. Input ID memakai awalan <code>P</code> untuk halaman, <code>B</code> untuk blok, dan <code>T</code> untuk tag. Prompt teks menerima satu baris (maksimal 1024 karakter). Jika perintah mengubah data, perubahan ditandai belum tersimpan.</p>
+<h4 id="user-content-memulai" data-level="2">Memulai</h4>
+<p>Kebutuhan: compiler C yang mendukung C11, <code>make</code>, dan lingkungan POSIX.</p>
+<div><pre>make
+make run</pre></div>
+<p>Saat aplikasi meminta <strong>folder konfigurasi</strong>, masukkan salah satu path berikut dari root repositori:</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample-data/jurnal</code></td>
+<td>Jurnal contoh dengan halaman, blok, tag, dan link.</td>
+</tr>
+<tr>
+<td><code>sample-data/kosong</code></td>
+<td>Jurnal kosong untuk mulai mencatat.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Path dibaca relatif terhadap direktori kerja saat aplikasi dijalankan. Hasil kompilasi dibuat di <code>bin/</code> dan <code>build/</code>.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Perintah terminal</th>
+<th>Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make</code></td>
+<td>Mengompilasi aplikasi ke <code>bin/nangornotes</code>.</td>
+</tr>
+<tr>
+<td><code>make run</code></td>
+<td>Mengompilasi bila perlu, lalu menjalankan aplikasi.</td>
+</tr>
+<tr>
+<td><code>make clean</code></td>
+<td>Menghapus hasil kompilasi (<code>bin/</code> dan <code>build/</code>).</td>
+</tr>
+<tr>
+<td><code>make help</code></td>
+<td>Menampilkan target Makefile.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="user-content-data-jurnal" data-level="2">Data jurnal</h4>
+<p>Satu folder konfigurasi memuat enam berkas CSV berikut. <code>P0</code> adalah akar virtual dan tidak disimpan sebagai halaman.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Berkas</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workspace.csv</code></td>
+<td>Versi skema dan counter ID berikutnya.</td>
+</tr>
+<tr>
+<td><code>pages.csv</code></td>
+<td>ID halaman, judul, dan relasi parent.</td>
+</tr>
+<tr>
+<td><code>blocks.csv</code></td>
+<td>Blok halaman: tipe, teks, posisi, serta status checklist.</td>
+</tr>
+<tr>
+<td><code>links.csv</code></td>
+<td>Link berarah antarhalaman.</td>
+</tr>
+<tr>
+<td><code>tags.csv</code></td>
+<td>Daftar tag.</td>
+</tr>
+<tr>
+<td><code>page_tags.csv</code></td>
+<td>Relasi halaman dengan tag.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk membuat folder data sendiri, salin <code>sample-data/kosong</code> lalu gunakan path salinan tersebut saat menjalankan aplikasi. Struktur dan format CSV dapat dilihat di <a href="https://github.com/ghinayantes/if2110-Notiown/blob/HEAD/sample-data/README.md" target="_blank" rel="noopener noreferrer">sample-data/README.md</a>. Hindari mengubah counter ID secara manual agar ID baru tidak bentrok.</p>
+<h4 id="user-content-penyimpanan-terenkripsi" data-level="2">Penyimpanan terenkripsi</h4>
+<p><code>SAVE_ENCRYPTED</code> dan <code>LOAD_ENCRYPTED</code> menyimpan dan memuat jurnal yang sama dengan <code>SAVE</code> dan <code>LOAD</code>, tetapi isi keenam CSV dienkripsi. <code>SAVE</code> dan <code>LOAD</code> biasa tetap tersedia.</p>
+<div><pre lang="text"><code>notiown &gt; SAVE_ENCRYPTED;
+Masukkan folder konfigurasi:
+&gt;&gt;&gt; data/rahasia;
+Masukkan kunci enkripsi:
+&gt;&gt;&gt; KunciFrod2026;
+Jurnal terenkripsi berhasil disimpan ke data/rahasia.
+</code></pre></div>
+<p><code>LOAD_ENCRYPTED</code> meminta folder dan kunci dengan cara yang sama, menampilkan jumlah halaman, blok, dan tag yang terbaca, lalu meminta konfirmasi sebelum mengganti jurnal aktif.</p>
+<h5 id="user-content-cara-kerja" data-level="3">Cara kerja</h5>
+<ol>
+<li><strong>Kunci.</strong> Kunci berupa satu kata (tanpa spasi) yang diakhiri <code>;</code>. Kunci diubah menjadi kunci 128 bit, yaitu empat bilangan 32 bit, dengan hash FNV-1a. Setiap bagian memakai nilai awal yang berbeda. Setelah kunci 128 bit terbentuk, buffer teks kunci diisi nol. Kunci tidak pernah ditulis ke file mana pun.</li>
+<li><strong>Serialisasi di memori.</strong> Setiap tabel diubah menjadi teks CSV di RAM memakai penulis CSV yang sama dengan <code>SAVE</code>, tanpa membuat file sementara.</li>
+<li><strong>Enkripsi.</strong> Teks CSV dienkripsi dengan algoritma XTEA (blok 64 bit, kunci 128 bit, 32 putaran) dalam mode CTR. Nonce 64 bit dibaca dari <code>/dev/urandom</code>, dan setiap file mendapat nonce sendiri. Nilai <code>nonce + i</code> dienkripsi dengan XTEA untuk menghasilkan keystream blok ke-<code>i</code>, lalu keystream di-XOR dengan teks CSV. Karena mode CTR simetris, dekripsi memakai operasi yang sama.</li>
+<li><strong>Pemeriksaan isi.</strong> Sebelum dienkripsi, checksum FNV-1a 32 bit dihitung dari teks CSV asli. Saat dekripsi, checksum dihitung ulang dan dibandingkan. Kunci yang salah atau file yang rusak menghasilkan checksum berbeda, sehingga pemuatan ditolak.</li>
+<li><strong>Penulisan file.</strong> Hasil enkripsi ditulis ke file bernama asli dengan tambahan ekstensi <code>.enc</code>, misalnya <code>pages.csv.enc</code>. Folder tujuan beserta direktori induk yang belum tersedia dibuat secara bertahap. Jika terjadi kegagalan penyimpanan, program menampilkan pesan kesalahan sesuai penyebab yang terdeteksi.</li>
+</ol>
+<p>Setiap file <code>.enc</code> memiliki format berikut:</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Ukuran</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Penanda</td>
+<td>4 byte</td>
+<td>Teks <code>NENC</code></td>
+</tr>
+<tr>
+<td>Nonce</td>
+<td>8 byte</td>
+<td>Nonce XTEA-CTR (big-endian)</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>4 byte</td>
+<td>FNV-1a dari CSV asli (big-endian)</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>sisa file</td>
+<td>CSV terenkripsi, panjangnya sama dengan CSV asli</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="user-content-penjelasan-enkripsi" data-level="3">Penjelasan Enkripsi</h5>
+<p><code>LOAD_ENCRYPTED</code> mendekripsi setiap file di RAM, lalu membacanya menggunakan parser dan validasi yang sama seperti <code>LOAD</code> biasa. Proses pemuatan mengikuti urutan <code>workspace</code>, <code>pages</code>, <code>tags</code>, <code>blocks</code>, <code>links</code>, dan <code>page_tags</code> agar seluruh dependensi data terpenuhi.</p>
+<p>Seluruh data dimuat terlebih dahulu ke Workspace sementara. Jurnal aktif hanya diganti setelah keenam file berhasil dimuat dan pengguna mengonfirmasi penggantian dengan menjawab <code>Y</code>. Jika file tidak ditemukan, format file tidak valid, kunci tidak sesuai, atau data rusak, program menampilkan pesan kesalahan sesuai penyebab yang dapat dideteksi. Kegagalan proses dekripsi maupun pemuatan tidak mengubah jurnal aktif.</p>
+<h5 id="user-content-catatan-penggunaan" data-level="3">Catatan penggunaan</h5>
+<ul>
+<li>Simpan jurnal terenkripsi di folder terpisah dari folder konfigurasi biasa, misalnya <code>data/rahasia</code>.</li>
+<li>Kunci tidak dapat dipulihkan. Tanpa kunci yang sama, isi jurnal tidak dapat dibaca kembali.</li>
+<li>Checksum FNV-1a berfungsi untuk mendeteksi kunci yang salah dan kerusakan file, bukan sebagai tanda tangan kriptografis. Fitur ini dirancang agar catatan tidak mudah dibaca orang lain, bukan sebagai pengganti alat enkripsi profesional.</li>
+</ul>
+<h4 id="user-content-kreativitas" data-level="2">Kreativitas</h4>
+<p>Selain fitur jurnal, aplikasi menampilkan banner ASCII NangorNotes, warna terminal saat dijalankan secara interaktif, dan ringkasan jumlah halaman, blok, checklist, tag, link, serta counter ID setelah konfigurasi berhasil dimuat.</p>
+<h4 id="user-content-struktur-data" data-level="2">Struktur data</h4>
+<p>Workspace menyimpan satu salinan data jurnal aktif dan menghubungkan setiap jenis data dengan ADT yang sesuai. Struktur berikut mendukung operasi halaman, pencarian relasi, pengurutan blok, dan riwayat perubahan.</p>
+<div class="readme-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Struktur data</th>
+<th>Bentuk dan isi</th>
+<th>Peran di aplikasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tree halaman</strong></td>
+<td>Tree berakar di <code>P0</code>; tiap node menyimpan halaman, parent, anak pertama, dan saudara berikutnya.</td>
+<td>Menjaga hierarki parent–subhalaman. Dipakai untuk menampilkan pohon/jalur, menghitung statistik subtree, mencari kata dalam subtree, serta memindahkan atau menghapus satu subtree.</td>
+</tr>
+<tr>
+<td><strong>Graph link</strong></td>
+<td>Graph berarah dengan vertex per halaman dan edge dari halaman sumber ke halaman tujuan.</td>
+<td>Menyimpan link antarhalaman. Arah link dipertahankan; pencarian <code>LINKPATH</code> menggunakan queue untuk mencari jalur terpendek.</td>
+</tr>
+<tr>
+<td><strong>Multilist relasi tag</strong></td>
+<td>Satu node relasi halaman–tag terhubung pada rantai milik halaman dan rantai milik tag. Katalog nama tag disimpan dalam array terurut.</td>
+<td>Memudahkan melihat tag pada halaman maupun halaman yang memakai tag, tanpa menyimpan relasi ganda.</td>
+</tr>
+<tr>
+<td><strong>Linked list blok per halaman</strong></td>
+<td>Setiap halaman memiliki list berurutan yang berisi referensi ke blok; data blok disimpan terpisah dan dikenali dengan ID global.</td>
+<td>Menjaga urutan blok, menyisipkan/menghapus blok, dan memindahkan posisi blok dalam halaman.</td>
+</tr>
+<tr>
+<td><strong>Stack undo dan redo</strong></td>
+<td>Dua stack menyimpan snapshot blok dan posisinya; stack berada di memori selama sesi berjalan.</td>
+<td>Membatalkan atau menerapkan kembali edit teks, perpindahan blok, dan perubahan status checklist. Riwayat tidak disimpan ke CSV.</td>
+</tr>
+<tr>
+<td><strong>Counter ID</strong></td>
+<td>Counter berikutnya untuk halaman (<code>P</code>), blok (<code>B</code>), dan tag (<code>T</code>).</td>
+<td>Membuat ID baru tetap unik dan berurutan. Nilai counter disimpan di <code>workspace.csv</code>.</td>
+</tr>
+<tr>
+<td><strong>Queue</strong></td>
+<td>Antrean FIFO sementara yang digunakan saat penelusuran graph.</td>
+<td>Mendukung penelusuran breadth-first untuk mencari jalur link terpendek. Queue dibuat dan dibersihkan selama operasi, bukan disimpan sebagai data jurnal.</td>
+</tr>
+<tr>
+<td><strong>Trie</strong></td>
+<td>Prefix tree dari judul halaman atau nama tag dalam huruf kecil; tiap node menyimpan anak pertama, saudara berikutnya, dan data yang kuncinya berakhir di node itu.</td>
+<td>Mendukung <code>SEARCH_PAGE</code> dan <code>SEARCH_TAG</code>. Trie dibangun dari data terbaru setiap kali perintah dijalankan, lalu dibebaskan.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Secara ringkas, halaman dan blok disimpan sebagai record terpisah lalu dirujuk oleh tree/list; link serta relasi tag memiliki struktur khusus agar mudah ditelusuri dari kedua arah. Saat menyimpan jurnal, data aktif diserialisasi ke enam CSV di atas.</p>
+<h4 id="user-content-pengembangan-dan-driver" data-level="2">Pengembangan dan driver</h4>
+<p>Source aplikasi dan ADT berada di <code>src/</code>. Driver untuk menguji modul secara terpisah diletakkan di <code>drivers/</code> dan dikompilasi tanpa <code>src/main.c</code>.</p>
+<div><pre>make run-driver DRIVER=drivers/tree_driver.c</pre></div>
+<p>Ganti nama file dengan driver yang ingin dijalankan, misalnya <code>make run-driver DRIVER=drivers/block_driver.c</code> untuk ADT Block. <code>make driver DRIVER=drivers/block_driver.c</code> hanya mengompilasi driver; binary berada di <code>bin/drivers/</code>. Daftar driver dan cara menjalankannya dijelaskan di <a href="https://github.com/ghinayantes/if2110-Notiown/blob/HEAD/drivers/README.md" target="_blank" rel="noopener noreferrer">drivers/README.md</a>.</p>
+<h4 id="user-content-struktur-repositori" data-level="2">Struktur repositori</h4>
+<div><pre lang="text"><code>.
+├── assets/
+│   └── notiown-logo.svg      # Logo program
+├── Makefile
+├── README.md
+├── doc/
+├── drivers/                 # Driver ADT dan fitur
+├── sample-data/
+│   ├── jurnal/              # Jurnal contoh
+│   └── kosong/              # Jurnal kosong
+└── src/
+    ├── adt/                 # Implementasi dan header ADT
+    ├── fitur/               # Fitur dan perintah aplikasi
+    ├── io/                  # Input dan tampilan terminal
+    └── main.c               # Titik masuk program
+</code></pre></div>
