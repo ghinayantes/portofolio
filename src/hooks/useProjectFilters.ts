@@ -23,6 +23,9 @@ export function useProjectFilters(opts: { lang: 'en' | 'id'; projects: Filterabl
     window.clearTimeout(timer.current)
     const parsed = parseProjectSearchParams(new URLSearchParams(searchParams.toString()))
     parsed.tags = sanitizeTechIds(parsed.tags)
+    // The page no longer offers status, so old links that carry it show every project.
+    parsed.status = 'all'
+    if (parsed.sort === 'status') parsed.sort = 'newest'
     setState(parsed)
     setQueryState(parsed.q)
   }, [searchParams, opts.syncUrl])
@@ -33,12 +36,6 @@ export function useProjectFilters(opts: { lang: 'en' | 'id'; projects: Filterabl
     if (qs === currentSearch) return
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
   }, [opts.syncUrl, pathname, router])
-
-  const setStatus = useCallback((status: FilterState['status']) => {
-    const next: FilterState = { ...state, status }
-    setState(next)
-    writeUrl(next, searchParams.toString())
-  }, [state, searchParams, writeUrl])
 
   const toggleTag = useCallback((id: string) => {
     const tags = new Set(state.tags)
@@ -81,5 +78,5 @@ export function useProjectFilters(opts: { lang: 'en' | 'id'; projects: Filterabl
     () => facetCounts(opts.projects, { ...state, q: query }, opts.lang, opts.tagLabels),
     [opts.projects, state, query, opts.lang, opts.tagLabels],
   )
-  return { state: { ...state, q: query }, results, counts, setStatus, toggleTag, setQuery, setSort, clear }
+  return { state: { ...state, q: query }, results, counts, toggleTag, setQuery, setSort, clear }
 }

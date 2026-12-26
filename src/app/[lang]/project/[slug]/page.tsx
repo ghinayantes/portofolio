@@ -90,11 +90,6 @@ export default async function Page({ params }: Props) {
         {localized(project.title, lang)}
       </p>
       <div className="mx-auto max-w-3xl text-center">
-        {project.status && (
-          <p className="text-[13px] font-medium" style={{ color: project.wip ? 'var(--accent)' : 'var(--ok)' }}>
-            {localized(project.status, lang)}
-          </p>
-        )}
         <h1 className="shine pb-1 font-display text-[clamp(2rem,6vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-.04em]">
           {localized(project.title, lang)}
         </h1>

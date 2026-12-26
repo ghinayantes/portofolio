@@ -77,13 +77,13 @@ function ProjectSections({ featured, rest }: { featured: C.Project[]; rest: C.Pr
   )
 }
 
-/** Project grid with status + tech-stack filters, search, sort, and URL sync (used on the project page and portfolio section). */
+/** Project grid with tech-stack filters, search, sort, and URL sync (used on the project page and portfolio section). */
 function ProjectsExplorerInner({ list, syncUrl }: { list: C.Project[]; syncUrl: boolean }) {
   const { lang } = useSettings()
   const id = lang === 'id'
   const filterable = useMemo(() => list.map(toFilterable), [list])
   const labels = useCallback((tagId: string) => tagLabel(tagId, lang as Lang), [lang])
-  const { state, results, counts, setStatus, toggleTag, setQuery, setSort, clear } = useProjectFilters({
+  const { state, results, counts, toggleTag, setQuery, setSort, clear } = useProjectFilters({
     lang: lang as Lang,
     projects: filterable,
     syncUrl,
@@ -109,27 +109,18 @@ function ProjectsExplorerInner({ list, syncUrl }: { list: C.Project[]; syncUrl: 
   })
   const visibleTags = sortedTags.slice(0, 6).map(toChip)
   const overflowTags = sortedTags.slice(6).map(toChip)
-  const isDefault = state.status === 'all' && state.tags.size === 0 && state.q.trim() === '' && state.sort === 'newest'
+  const isDefault = state.tags.size === 0 && state.q.trim() === '' && state.sort === 'newest'
   const featured = isDefault ? resultProjects.filter((p) => p.featured) : []
   const rest = isDefault ? resultProjects.filter((p) => !p.featured) : resultProjects
-  const done = filterable.filter((f) => f.status === 'completed').length
-  const wip = filterable.length - done
   return (
     <div>
-      <p className="project-stats">
-        {id
-          ? `${filterable.length} proyek · ${done} selesai · ${wip} berjalan`
-          : `${filterable.length} projects · ${done} completed · ${wip} in progress`}
-      </p>
       <ProjectsToolbar
         lang={lang as Lang}
         state={state}
-        statusCounts={counts.status}
         visibleTags={visibleTags}
         overflowTags={overflowTags}
         resultCount={resultProjects.length}
         totalCount={filterable.length}
-        onStatus={setStatus}
         onToggleTag={toggleTag}
         onQuery={setQuery}
         onSort={setSort}

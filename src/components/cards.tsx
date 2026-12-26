@@ -74,7 +74,6 @@ export function ProjectCard({ p, i, featured, interactive = false, tilt = true, 
       <div className={`flex flex-1 flex-col ${interactive ? 'gap-2 p-4' : 'gap-2.5 p-5'} ${featured ? (interactive ? 'md:justify-center md:p-7' : 'md:justify-center md:p-9') : ''}`}>
         <div className="flex items-center gap-3">
           <span className="project-n">{String(i + 1).padStart(2, '0')}</span>
-          {p.status && <span className="font-mono text-[11px] uppercase tracking-[0.15em]" style={{ color: p.wip ? 'var(--accent)' : 'var(--ok)' }}>{localized(p.status, lang)}</span>}
         </div>
         <h3 className={`font-display ${interactive ? 'text-2xl' : 'text-[1.75rem]'} leading-tight tracking-tight`}><LocLink to={`/project/${projectSlug(p)}`} className="transition-opacity hover:opacity-70">{localized(p.title, lang)}</LocLink></h3>
         <p className={interactive ? 'project-card__desc text-sm text-fg2' : 'text-[15px] text-fg2'}>{localized(p.desc, lang)}</p>

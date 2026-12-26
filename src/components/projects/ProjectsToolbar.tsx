@@ -6,12 +6,10 @@ export type TechChip = { id: string; label: string; count: number; disabled: boo
 type ToolbarProps = {
   lang: 'en' | 'id'
   state: FilterState
-  statusCounts: Record<string, number>
   visibleTags: TechChip[]
   overflowTags: TechChip[]
   resultCount: number
   totalCount: number
-  onStatus: (s: FilterState['status']) => void
   onToggleTag: (id: string) => void
   onQuery: (q: string) => void
   onSort: (s: FilterState['sort']) => void
@@ -43,35 +41,15 @@ function closeDetailsOnEscape(e: KeyboardEvent<HTMLElement>) {
   }
 }
 
-/** Sticky filter toolbar: status segment, search, sort, tech chips, result summary. Presentational only. */
+/** Sticky filter toolbar: search, sort, tech chips, result summary. Presentational only. */
 export function ProjectsToolbar(props: ToolbarProps): ReactElement {
   const id = props.lang === 'id'
   const activeFilter =
-    props.state.status !== 'all' || props.state.tags.size > 0 || props.state.q.trim() !== '' || props.state.sort !== 'newest'
-  const statusOptions: { value: FilterState['status']; label: string }[] = [
-    { value: 'all', label: `${id ? 'Semua' : 'All'} ${props.statusCounts['all'] ?? 0}` },
-    { value: 'completed', label: `${id ? 'Selesai' : 'Completed'} ${props.statusCounts['completed'] ?? 0}` },
-    { value: 'in-progress', label: `${id ? 'Berjalan' : 'In progress'} ${props.statusCounts['in-progress'] ?? 0}` },
-  ]
+    props.state.tags.size > 0 || props.state.q.trim() !== '' || props.state.sort !== 'newest'
   const submitSearch = (e: FormEvent) => e.preventDefault()
   return (
     <div className="projects-toolbar">
       <div className="projects-toolbar__row">
-        <div role="radiogroup" aria-label={id ? 'Status proyek' : 'Project status'} className="flex flex-wrap gap-2">
-          {statusOptions.map((opt) => (
-            <label key={opt.value} className={`${chipClass(props.state.status === opt.value)} cursor-pointer has-checked:border-brand has-checked:bg-brand has-checked:text-ink`}>
-              <input
-                type="radio"
-                name="project-status"
-                value={opt.value}
-                checked={props.state.status === opt.value}
-                onChange={() => props.onStatus(opt.value)}
-                className="sr-only"
-              />
-              {opt.label}
-            </label>
-          ))}
-        </div>
         <form role="search" onSubmit={submitSearch} className="projects-search">
           <label className="sr-only" htmlFor="project-search">{id ? 'Cari proyek' : 'Search projects'}</label>
           <input
@@ -88,7 +66,6 @@ export function ProjectsToolbar(props: ToolbarProps): ReactElement {
           <select value={props.state.sort} onChange={(e) => props.onSort(e.target.value as FilterState['sort'])}>
             <option value="newest">{id ? 'Terbaru' : 'Newest'}</option>
             <option value="az">{id ? 'A–Z' : 'A–Z'}</option>
-            <option value="status">{id ? 'Status' : 'Status'}</option>
           </select>
           <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="projects-sort__chevron"><path d="m4 6 4 4 4-4" /></svg>
         </label>
