@@ -47,17 +47,23 @@ const SCENES: Scene[] = [
   ...education.map((e, i) => photoScene('education', localized(e.title, 'en'), i, '/stei.jpg')),
 ]
 
+/** One picture in the frame. A new one fades in on top once it has loaded, so an interrupted fade never jumps. */
+type Layer = { key: number; scene: Scene; ready: boolean }
+const FRAME_SIZES = '(max-width: 1023px) 1px, 32rem'
+const MAX_LAYERS = 6
+
 /** Compact home: one column to scroll, next to a frame whose picture follows the row being read. */
 export function HomeCompact(): ReactElement {
   const { t, lang } = useSettings()
   const id = lang === 'id'
   const root = useRef<HTMLDivElement>(null)
-  const [{ active, previous }, setShown] = useState({ active: INTRO, previous: INTRO })
+  const [active, setActive] = useState(INTRO)
+  const [shown, setShown] = useState(INTRO)
+  const [layers, setLayers] = useState<Layer[]>([{ key: 0, scene: INTRO, ready: true }])
 
   const show = (sceneId: string | undefined): void => {
     const next = SCENES.find((s) => s.id === sceneId)
-    if (!next) return
-    setShown((now) => (now.active.id === next.id ? now : { active: next, previous: now.active.src === next.src ? now.previous : now.active }))
+    if (next) setActive(next)
   }
 
   useEffect(() => {
@@ -70,14 +76,29 @@ export function HomeCompact(): ReactElement {
     return () => observer.disconnect()
   }, [])
 
+  // The picture follows once the row settles, so rows passed in a quick scroll do not flash by.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShown(active)
+      setLayers((now) => {
+        const top = now[now.length - 1]
+        return top.scene.src === active.src ? now : [...now.slice(1 - MAX_LAYERS), { key: top.key + 1, scene: active, ready: false }]
+      })
+    }, 160)
+    return () => window.clearTimeout(timer)
+  }, [active])
+
+  const reveal = (key: number): void => setLayers((now) => now.map((l) => (l.key === key ? { ...l, ready: true } : l)))
+  const dropBelow = (key: number): void => setLayers((now) => (now.some((l) => l.key === key) ? now.filter((l) => l.key >= key) : now))
+
   // Pointing at a row previews it. Scrolling under a resting mouse has no movement, so it does not count.
   const onPointerMove = (e: PointerEvent<HTMLDivElement>): void => {
     if (e.pointerType !== 'mouse' || (e.movementX === 0 && e.movementY === 0) || !(e.target instanceof Element)) return
     show(e.target.closest<HTMLElement>('li[data-scene]')?.dataset.scene)
   }
 
-  const next = SCENES[SCENES.indexOf(active) + 1]
-  const layers = [previous, active, ...(next ? [next] : [])].filter((s, i, all) => all.findIndex((o) => o.src === s.src) === i)
+  const at = SCENES.indexOf(active)
+  const nearby = [...new Set(SCENES.slice(Math.max(0, at - 2), at + 3).map((s) => s.src))]
 
   const row = (section: SectionId, index: number, when: string, children: ReactNode) => {
     const sceneId = `${section}-${index}`
@@ -128,12 +149,18 @@ export function HomeCompact(): ReactElement {
     <div data-home className="compact" ref={root} onPointerMove={onPointerMove}>
       <aside className="compact-side">
         <figure>
-          <div className="compact-frame" data-project={active.project === true}>
-            {layers.map((s) => (
-              <Image key={s.src} src={s.src} alt="" fill sizes="(max-width: 1023px) 1px, 32rem" priority={s === INTRO} data-layer={s.src === active.src ? 'active' : s.src === previous.src ? 'previous' : 'next'} />
+          <div className="compact-frame" data-project={shown.project === true}>
+            {layers.map(({ key, scene, ready }) => (
+              <div key={key} className="compact-layer" data-project={scene.project === true} data-ready={ready} data-first={key === 0} onAnimationEnd={(e) => { if (e.target === e.currentTarget) dropBelow(key) }}>
+                <Image src={scene.src} alt="" fill sizes={FRAME_SIZES} priority={key === 0} onLoad={key === 0 ? undefined : () => reveal(key)} />
+              </div>
             ))}
+            {/* Loads the neighbouring pictures ahead of time */}
+            <div className="compact-preload" aria-hidden="true">
+              {nearby.map((src) => <Image key={src} src={src} alt="" fill sizes={FRAME_SIZES} />)}
+            </div>
           </div>
-          <figcaption>{localized(active.caption, lang)}</figcaption>
+          <figcaption key={shown.src}>{localized(shown.caption, lang)}</figcaption>
         </figure>
         <nav aria-label={id ? 'Bagian halaman' : 'Page sections'}>
           {SECTIONS.map((s) => <a key={s.id} href={`#compact-${s.id}`} aria-current={active.section === s.id ? 'true' : undefined}>{t(s.title)}</a>)}
