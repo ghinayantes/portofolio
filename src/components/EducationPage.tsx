@@ -31,6 +31,7 @@ const courseworkBySlug: Record<string, Pair> = {
   sos: pair('Operating Systems', 'Sistem Operasi'),
   alproshell: pair('Informatics coursework', 'Perkuliahan Informatika'),
   'uni-uno-card-game': pair('Computational Logic', 'Logika Komputasional'),
+  rotorvision: pair('Linear Algebra and Geometry', 'Aljabar Linier dan Geometri'),
 }
 
 const terms: Term[] = [
