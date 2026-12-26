@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { usePathname } from 'next/navigation'
-import { FaBars } from 'react-icons/fa6'
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
+import { FaBars, FaTableColumns } from 'react-icons/fa6'
 import { LocLink as Link, NavLink } from './LocLink'
 import { NAV } from '../data/nav'
 import { useSettings } from '../context/Settings'
@@ -28,7 +28,7 @@ function ThemeIcon({ theme, animate }: { theme: 'dark' | 'light'; animate: boole
 }
 
 export default function Header() {
-  const { t, lang, theme, toggleLang, toggleTheme } = useSettings()
+  const { t, lang, theme, toggleLang, toggleTheme, setView } = useSettings()
   const [open, setOpen] = useState<number | null>(null)
   const [pinned, setPinned] = useState<number | null>(null)
   const [menu, setMenu] = useState(false)
@@ -42,6 +42,12 @@ export default function Header() {
   }, [])
   const ref = useRef<HTMLElement>(null)
   const pathname = usePathname()
+  const router = useRouter()
+  /** Compact view lives on the home page, so switching to it from elsewhere goes home. */
+  const openCompact = (e: ReactMouseEvent<HTMLButtonElement>) => {
+    const home = `/${lang}`
+    setView('compact', e.currentTarget, pathname === home ? undefined : () => router.push(home))
+  }
   // Hover intent timers: open fast, close with a grace period so crossing menus doesn't flicker.
   const openTimer = useRef<number | undefined>(undefined)
   const closeTimer = useRef<number | undefined>(undefined)
@@ -94,7 +100,7 @@ export default function Header() {
   }, [])
 
   return (
-    <header ref={ref} className="pointer-events-none sticky top-0 z-30 px-3 pt-3 sm:px-6">
+    <header ref={ref} className="site-header pointer-events-none sticky top-0 z-30 px-3 pt-3 sm:px-6">
         <div className="pointer-events-auto relative mx-auto grid h-15 max-w-5xl grid-cols-2 items-center gap-3 rounded-full border border-fg/[0.08] bg-bg/70 pl-5 pr-2 shadow-sm backdrop-blur-xl backdrop-saturate-150 lg:grid-cols-[auto_1fr_auto] lg:pl-6">
           <Link to="/" className="justify-self-start font-display text-2xl tracking-tight">G<span className="text-fg2">.</span></Link>
         <nav data-lenis-prevent aria-label={lang === 'id' ? 'Navigasi utama' : 'Main'} id="main-nav" className={`${menu ? 'flex' : 'hidden'} absolute inset-x-0 top-full mt-2 max-h-[calc(100vh-5.5rem)] flex-col overflow-auto rounded-3xl border border-fg/[0.08] bg-bg/95 p-3 shadow-sm backdrop-blur-xl lg:static lg:mt-0 lg:rounded-none lg:shadow-none lg:col-start-2 lg:flex lg:max-h-none lg:flex-row lg:items-center lg:justify-center lg:gap-1 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none`}>
@@ -127,6 +133,7 @@ export default function Header() {
           <div className="col-start-2 flex items-center justify-self-end gap-1.5 lg:col-start-3">
           <button type="button" className="icon-btn grid place-items-center" onClick={toggleLang} aria-label={lang === 'id' ? 'Ganti ke bahasa Inggris' : 'Switch to Indonesian'}>{lang === 'id' ? 'EN' : 'ID'}</button>
           <button type="button" className="icon-btn grid place-items-center" onClick={(e) => toggleTheme(e.clientX, e.clientY)} aria-label={lang === 'id' ? 'Ganti tema' : 'Toggle theme'}><ThemeIcon theme={theme} animate={iconReady} /></button>
+          <button type="button" className="icon-btn grid place-items-center" onClick={openCompact} aria-label={lang === 'id' ? 'Buka tampilan ringkas' : 'Open compact view'} title={lang === 'id' ? 'Tampilan ringkas' : 'Compact view'}><FaTableColumns aria-hidden="true" className="size-4" /></button>
           <Link to="/hire" className="btn-ghost hidden sm:inline-flex">{lang === 'id' ? 'Yuk ngobrol' : "Let's talk"}<span aria-hidden="true" className="btn-arrow">→</span></Link>
           <button type="button" className="icon-btn grid place-items-center lg:hidden" aria-label={lang === 'id' ? 'Buka menu' : 'Open menu'} aria-expanded={menu} aria-controls="main-nav" onClick={() => setMenu(!menu)}><FaBars aria-hidden="true" className="size-5" /></button>
         </div>

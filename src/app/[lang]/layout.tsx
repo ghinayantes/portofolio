@@ -21,7 +21,7 @@ import { LANGS, isLang } from '../../lib/i18n'
 import { SEO_DESCRIPTION, SEO_KEYWORDS, SEO_TITLE, SITE_URL } from '../../lib/seo'
 
 export const dynamicParams = false
-const THEME_INIT = "try{var t=localStorage.getItem('theme');var d=t==='dark'?'dark':'light';document.documentElement.dataset.theme=d;var i=document.querySelector('link[rel~=icon]');if(i)i.href=d==='light'?'/favicon-light.svg':'/favicon.svg'}catch(e){};document.documentElement.dataset.welcomeMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full';try{var w=sessionStorage.getItem('portfolio-welcome-seen-v2')==='true';document.documentElement.dataset.welcomeSeen=w?'true':'false';if(!w)sessionStorage.setItem('portfolio-welcome-seen-v2','true')}catch(e){document.documentElement.dataset.welcomeSeen='false'}"
+const THEME_INIT = "try{var t=localStorage.getItem('theme');var d=t==='dark'?'dark':'light';document.documentElement.dataset.theme=d;var i=document.querySelector('link[rel~=icon]');if(i)i.href=d==='light'?'/favicon-light.svg':'/favicon.svg'}catch(e){};document.documentElement.dataset.view='compact';try{if(sessionStorage.getItem('view')==='full')document.documentElement.dataset.view='full'}catch(e){};document.documentElement.dataset.welcomeMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'reduced':'full';try{var w=sessionStorage.getItem('portfolio-welcome-seen-v2')==='true';document.documentElement.dataset.welcomeSeen=w?'true':'false';if(!w)sessionStorage.setItem('portfolio-welcome-seen-v2','true')}catch(e){document.documentElement.dataset.welcomeSeen='false'}"
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }))
 
 export const metadata: Metadata = {

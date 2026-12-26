@@ -1,20 +1,24 @@
 'use client'
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { usePathname } from 'next/navigation'
 import type { Pair } from '../data/nav'
 import { switchLangPath } from '../lib/i18n'
 import type { Lang } from '../lib/i18n'
 
 type Theme = 'dark' | 'light'
-type ViewTransition = { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void> }
-type DocumentWithViewTransition = Document & { startViewTransition?: (callback: () => void) => ViewTransition }
-type Ctx = { theme: Theme; lang: Lang; t: (p: Pair) => string; toggleTheme: (x?: number, y?: number) => void; toggleLang: () => void }
+export type View = 'full' | 'compact'
+type ViewTransition = { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void>; skipTransition: () => void }
+type DocumentWithViewTransition = Document & { startViewTransition?: (callback: () => void | Promise<void>) => ViewTransition }
+type Ctx = { theme: Theme; lang: Lang; t: (p: Pair) => string; toggleTheme: (x?: number, y?: number) => void; toggleLang: () => void; view: View; setView: (next: View, from?: Element, navigate?: () => void) => void }
+const pause = (ms: number): Promise<void> => new Promise((resolve) => { window.setTimeout(resolve, ms) })
 const SettingsCtx = createContext<Ctx | null>(null)
 
 /** Language comes from the URL (/en, /id). Theme is a data-theme attribute set before paint by the script in layout.tsx. */
 export function SettingsProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light')
+  const [view, setViewState] = useState<View>('compact')
   const pathname = usePathname()
   // timer for the theme-animating window (see toggleTheme below)
   const animTimer = useRef<number | undefined>(undefined)
@@ -23,6 +27,7 @@ export function SettingsProvider({ lang, children }: { lang: Lang; children: Rea
   // sync React state with whatever the init script applied
   useEffect(() => {
     setThemeState(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+    setViewState(document.documentElement.dataset.view === 'full' ? 'full' : 'compact')
   }, [])
 
   // keep the mobile browser chrome in sync with the actual theme (not the OS scheme)
@@ -46,6 +51,58 @@ export function SettingsProvider({ lang, children }: { lang: Lang; children: Rea
   const value = useMemo<Ctx>(() => ({
     theme,
     lang,
+    view,
+    // Every visit opens compact; the choice lasts for the browser session.
+    setView: (next, from, navigate) => {
+      const root = document.documentElement
+      const apply = (): void => {
+        root.dataset.view = next
+        try { sessionStorage.setItem('view', next) } catch { /* ignore */ }
+        flushSync(() => setViewState(next))
+        if (navigate) navigate()
+        else window.scrollTo({ top: 0, behavior: 'instant' })
+      }
+      const doc = document as DocumentWithViewTransition
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!doc.startViewTransition || reduce) { apply(); return }
+
+      // The page opens out of, or is drawn into, the button that was pressed.
+      const box = from?.getBoundingClientRect()
+      root.style.setProperty('--view-x', `${box ? box.left + box.width / 2 : window.innerWidth / 2}px`)
+      root.style.setProperty('--view-y', `${box ? box.top + box.height / 2 : 0}px`)
+      root.style.setProperty('--view-px', '0')
+      root.style.setProperty('--view-py', '0')
+      // Names the shared elements (photo, name, bio) while the pages morph; see "Switching views" in globals.css.
+      root.dataset.viewSwitch = next
+
+      const transition = doc.startViewTransition(async () => {
+        apply()
+        // Wait for the other page when navigating, then for its portrait, but never hold the screen for long.
+        const target = next === 'full' ? '.home-full .blob img' : '.compact-frame img'
+        for (let waited = 0; !document.querySelector(target) && waited < 1500; waited += 25) await pause(25)
+        await Promise.race([document.querySelector<HTMLImageElement>(target)?.decode().catch(() => undefined), pause(350)])
+      })
+      // While it plays the photo leans toward the pointer (-1 to 1 on each axis); pressing, scrolling or Escape skips to the end.
+      const lean = (e: PointerEvent): void => {
+        root.style.setProperty('--view-px', ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3))
+        root.style.setProperty('--view-py', ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3))
+      }
+      const skip = (): void => transition.skipTransition()
+      const onKey = (e: KeyboardEvent): void => { if (e.key === 'Escape') skip() }
+      window.addEventListener('pointermove', lean)
+      window.addEventListener('pointerdown', skip)
+      window.addEventListener('wheel', skip, { passive: true })
+      window.addEventListener('keydown', onKey)
+      const done = (): void => {
+        delete root.dataset.viewSwitch
+        window.removeEventListener('pointermove', lean)
+        window.removeEventListener('pointerdown', skip)
+        window.removeEventListener('wheel', skip)
+        window.removeEventListener('keydown', onKey)
+      }
+      transition.ready.catch(() => undefined) // rejects when skipped early
+      transition.finished.then(done, done)
+    },
     t: (p) => p[lang],
     toggleTheme: (x?: number, y?: number) => {
       const next: Theme = theme === 'dark' ? 'light' : 'dark'
@@ -80,7 +137,7 @@ export function SettingsProvider({ lang, children }: { lang: Lang; children: Rea
       // The query string is preserved so page state such as project filters survives the switch.
       window.location.assign(switchLangPath(pathname, window.location.search, next))
     },
-  }), [lang, theme, pathname])
+  }), [lang, theme, view, pathname])
 
   return <SettingsCtx.Provider value={value}>{children}</SettingsCtx.Provider>
 }

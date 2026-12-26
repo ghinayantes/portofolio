@@ -11,11 +11,17 @@ import FloatingCta from '../components/FloatingCta'
 import { Section } from '../components/ui'
 import HeroPhoto from '../components/HeroPhoto'
 import HeroRings from '../components/HeroRings'
-import { HeroAffiliations, HomeBand, HomeExperience, HomeGallery, HomeHighlights, HomeHistory, HomeNow, HomeProgress, HomeStack, HomeStatement, Scrub } from '../components/home'
+import { HeroAffiliations, HomeBand, HomeCompact, HomeExperience, HomeGallery, HomeHighlights, HomeHistory, HomeNow, HomeProgress, HomeStack, HomeStatement, Scrub } from '../components/home'
 import { HomeReveal } from '../components/home/HomeReveal'
 import { FaDownload, FaGithub } from 'react-icons/fa6'
 
+/** Home in the layout the visitor picked: the one-page compact view by default, or the full home. */
 export default function Home() {
+  const { view } = useSettings()
+  return view === 'compact' ? <HomeCompact /> : <div data-home className="home-full contents"><FullHome /></div>
+}
+
+function FullHome() {
   const { t, lang } = useSettings()
   const id = lang === 'id'
   const typed = useTypewriter(SITE.roles[lang])
@@ -33,7 +39,7 @@ export default function Home() {
               <span aria-hidden>{id ? 'Aku seorang ' : 'I am a '}<span>{typed}</span><i className="caret" /></span>
               <span className="sr-only">{t(SITE.role)}</span>
             </p>
-            <p className="mb-10 mt-6 max-w-md text-justify text-base font-medium leading-relaxed text-fg/80 sm:text-lg">{t(SITE.lead)}</p>
+            <p className="home-lead mb-10 mt-6 max-w-md text-justify text-base font-medium leading-relaxed text-fg/80 sm:text-lg">{t(SITE.lead)}</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/project" className="btn-primary">{id ? 'Lihat proyek' : 'View projects'}<span aria-hidden="true" className="btn-arrow">→</span></Link>
               <Link to="/hire" className="btn-ghost">{id ? 'Yuk ngobrol' : "Let's talk"}</Link>
