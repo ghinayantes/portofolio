@@ -110,8 +110,6 @@ export function ProjectsToolbar(props: ToolbarProps): ReactElement {
             </details>
           )}
         </div>
-      </div>
-      <div className="projects-toolbar__row">
         <p aria-live="polite" className="projects-result">
           {id ? `${props.resultCount} dari ${props.totalCount} proyek` : `${props.resultCount} of ${props.totalCount} projects`}
         </p>

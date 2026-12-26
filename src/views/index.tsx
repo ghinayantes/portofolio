@@ -54,6 +54,29 @@ function toFilterable(p: C.Project): FilterableProject {
   }
 }
 
+/** Featured projects as large cards, everything else in a denser grid. */
+function ProjectSections({ featured, rest }: { featured: C.Project[]; rest: C.Project[] }) {
+  const { lang } = useSettings()
+  const id = lang === 'id'
+  const cards = (list: C.Project[], offset: number) => list.map((p, i) => <ProjectCard key={localized(p.title, lang)} p={p} i={i + offset} interactive />)
+  return (
+    <div className="projects-list">
+      {featured.length > 0 && (
+        <section aria-labelledby="projects-featured-title">
+          <h2 id="projects-featured-title">{id ? 'Unggulan' : 'Featured'}</h2>
+          <div className="project-cards-grid projects-featured">{cards(featured, 0)}</div>
+        </section>
+      )}
+      {rest.length > 0 && (
+        <section aria-labelledby={featured.length > 0 ? 'projects-rest-title' : undefined}>
+          {featured.length > 0 && <h2 id="projects-rest-title">{id ? 'Proyek lainnya' : 'More projects'}</h2>}
+          <div className="project-cards-grid projects-rest">{cards(rest, featured.length)}</div>
+        </section>
+      )}
+    </div>
+  )
+}
+
 /** Project grid with status + tech-stack filters, search, sort, and URL sync (used on the project page and portfolio section). */
 function ProjectsExplorerInner({ list, syncUrl }: { list: C.Project[]; syncUrl: boolean }) {
   const { lang } = useSettings()
@@ -91,7 +114,6 @@ function ProjectsExplorerInner({ list, syncUrl }: { list: C.Project[]; syncUrl: 
   const rest = isDefault ? resultProjects.filter((p) => !p.featured) : resultProjects
   const done = filterable.filter((f) => f.status === 'completed').length
   const wip = filterable.length - done
-  const grid = 'project-cards-grid project-cards-grid--interactive grid gap-x-4 gap-y-8 md:grid-cols-2'
   return (
     <div>
       <p className="project-stats">
@@ -113,12 +135,7 @@ function ProjectsExplorerInner({ list, syncUrl }: { list: C.Project[]; syncUrl: 
         onSort={setSort}
         onClear={clear}
       />
-      {featured.length > 0 && (
-        <div className={`${grid} projects-featured`}>
-          {featured.map((p) => <ProjectCard key={localized(p.title, lang)} p={p} i={0} featured interactive />)}
-        </div>
-      )}
-      {rest.length === 0 ? (
+      {resultProjects.length === 0 ? (
         <div className="projects-empty">
           <Empty text={pair('No projects match this filter.', 'Tidak ada proyek yang cocok dengan filter ini.')} />
           <button type="button" onClick={clear} className="rounded-full border border-brand bg-brand px-4 py-2 text-sm font-medium text-ink">
@@ -126,9 +143,7 @@ function ProjectsExplorerInner({ list, syncUrl }: { list: C.Project[]; syncUrl: 
           </button>
         </div>
       ) : (
-        <div className={grid}>
-          {rest.map((p, i) => <ProjectCard key={localized(p.title, lang)} p={p} i={i + featured.length} interactive />)}
-        </div>
+        <ProjectSections featured={featured} rest={rest} />
       )}
     </div>
   )
@@ -136,12 +151,7 @@ function ProjectsExplorerInner({ list, syncUrl }: { list: C.Project[]; syncUrl: 
 
 /** Static grid fallback for the Suspense boundary required by URL-synced filtering. */
 function ProjectsGridFallback({ list }: { list: C.Project[] }) {
-  const { lang } = useSettings()
-  return (
-    <div className="project-cards-grid project-cards-grid--interactive grid gap-x-4 gap-y-8 md:grid-cols-2">
-      {list.map((p, i) => <ProjectCard key={localized(p.title, lang)} p={p} i={i} featured={i === 0} interactive />)}
-    </div>
-  )
+  return <ProjectSections featured={list.filter((p) => p.featured)} rest={list.filter((p) => !p.featured)} />
 }
 
 function ProjectsExplorer({ list }: { list: C.Project[] }) {
