@@ -8,6 +8,7 @@ import { getAvailableProjectLinks } from '../../../../lib/project-links'
 import { SITE } from '../../../../data/site'
 import { SITE_URL, breadcrumbLd, languageAlternates, socialMeta, jsonLd } from '../../../../lib/seo'
 import { LANGS, isLang } from '../../../../lib/i18n'
+import { ProjectDocs } from '../../../../components/projects/ProjectDocs'
 import { ProjectDetail } from '../../../../views/ProjectDetail'
 
 type Props = { params: Promise<{ lang: string; slug: string }> }
@@ -83,7 +84,7 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
-      <ProjectDetail slug={slug} imageSize={imageSize}>
+      <ProjectDetail slug={slug} imageSize={imageSize} docs={<ProjectDocs slug={slug} title={localized(project.title, lang)} lang={lang} />}>
       <p className="mb-4 text-sm text-fg2">
         <Link to="/" className="hover:text-brand">{id ? 'Beranda' : 'Home'}</Link>
         {' / '}

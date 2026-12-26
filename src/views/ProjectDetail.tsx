@@ -11,15 +11,15 @@ import { getAvailableProjectLinks } from '../lib/project-links'
 
 type ImageSize = readonly [width: number, height: number]
 
-/** A project page in the layout the visitor is using; `children` is the full-site version. */
-export function ProjectDetail({ slug, imageSize, children }: { slug: string; imageSize?: ImageSize; children: ReactNode }): ReactElement {
+/** A project page in the layout the visitor is using; `children` is the full-site version and `docs` closes both. */
+export function ProjectDetail({ slug, imageSize, docs, children }: { slug: string; imageSize?: ImageSize; docs: ReactNode; children: ReactNode }): ReactElement {
   const { view } = useSettings()
   const project = projectsByNewest.find((p) => projectSlug(p) === slug)
-  return view === 'compact' && project ? <ProjectCompact project={project} imageSize={imageSize} /> : <div className="project-full">{children}</div>
+  return view === 'compact' && project ? <ProjectCompact project={project} imageSize={imageSize} docs={docs} /> : <><div className="project-full">{children}</div>{docs}</>
 }
 
 /** Compact project page: the picture stays beside the text, as on the compact home. */
-function ProjectCompact({ project, imageSize = [1600, 1000] }: { project: Project; imageSize?: ImageSize }): ReactElement {
+function ProjectCompact({ project, imageSize = [1600, 1000], docs }: { project: Project; imageSize?: ImageSize; docs: ReactNode }): ReactElement {
   const { lang } = useSettings()
   const id = lang === 'id'
   const slug = projectSlug(project)
@@ -59,6 +59,7 @@ function ProjectCompact({ project, imageSize = [1600, 1000] }: { project: Projec
           ))}
         </nav>
       </article>
+      {docs}
     </div>
   )
 }
