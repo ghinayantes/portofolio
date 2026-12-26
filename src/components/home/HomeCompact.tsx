@@ -4,22 +4,33 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactElement, type
 import Image from 'next/image'
 import { CompactBar } from '../CompactBar'
 import { LocLink as Link } from '../LocLink'
-import { awards, education, organizations, projectSlug, projects, projectsByNewest as byNewest, work } from '../../data/content'
+import { awards, education, organizations, projectSlug, projects, projectsByNewest as byNewest, skills, work } from '../../data/content'
 import { localized, pair, type Localized, type Pair } from '../../data/nav'
 import { SITE } from '../../data/site'
 import { useSettings } from '../../context/Settings'
 import { getAvailableProjectLinks } from '../../lib/project-links'
+import { splitOrganization } from '../../lib/split-organization'
 
-type SectionId = 'intro' | 'work' | 'projects' | 'organizations' | 'awards' | 'education'
+type SectionId = 'intro' | 'work' | 'skills' | 'projects' | 'organizations' | 'awards' | 'education'
 /** What the sticky frame shows while a row is being read. */
 type Scene = { id: string; section: SectionId; src: string; caption: Localized; project?: boolean }
 
 const SECTIONS: { id: Exclude<SectionId, 'intro'>; title: Pair }[] = [
   { id: 'work', title: pair('Experience', 'Pengalaman') },
+  { id: 'skills', title: pair('Skills', 'Keahlian') },
   { id: 'projects', title: pair('Projects', 'Proyek') },
   { id: 'organizations', title: pair('Organizations', 'Organisasi') },
   { id: 'awards', title: pair('Awards', 'Penghargaan') },
   { id: 'education', title: pair('Education', 'Pendidikan') },
+]
+
+/** The strongest facts, right below the introduction; each leads to the section that explains it. */
+const HIGHLIGHTS: { to: Exclude<SectionId, 'intro'>; text: Pair }[] = [
+  { to: 'awards', text: pair('Top 7 semifinalist at the national LOGICODIX 2026 hackathon', 'Top 7 semifinal hackathon nasional LOGICODIX 2026') },
+  { to: 'awards', text: pair('Paragon Scholarship grantee, top 1% of Indonesian students', 'Penerima beasiswa Paragon, top 1% mahasiswa Indonesia') },
+  { to: 'awards', text: pair('Gold medal, Indonesia Mathematics Olympiad 2024', 'Medali emas Olimpiade Matematika Indonesia 2024') },
+  { to: 'work', text: pair('Teaching assistant for Computational Thinking at ITB', 'Asisten praktikum Berpikir Komputasional di ITB') },
+  { to: 'projects', text: pair(`${projects.length} projects, from a 32-bit operating system to an AI-assisted group-buying platform`, `${projects.length} proyek, dari sistem operasi 32-bit sampai platform patungan berbantuan AI`) },
 ]
 
 /** Row photo by keyword in its English title; rows without a match use the section's fallback. */
@@ -41,6 +52,7 @@ const INTRO: Scene = { id: 'intro', section: 'intro', src: '/photo.jpg', caption
 const SCENES: Scene[] = [
   INTRO,
   ...work.map((w, i) => photoScene('work', w.company.en, i, '/photo2.jpg')),
+  ...skills.map((s, i): Scene => ({ ...INTRO, id: `skills-${i}`, section: 'skills' })),
   ...byNewest.map((p, i): Scene => ({ id: `projects-${i}`, section: 'projects', src: p.image ?? '/photo.jpg', caption: p.title, project: true })),
   ...organizations.map((o, i) => photoScene('organizations', localized(o.title, 'en'), i, '/photo2.jpg')),
   ...awards.map((a, i) => photoScene('awards', localized(a.title, 'en'), i, '/selfparagon.jpg')),
@@ -109,15 +121,17 @@ export function HomeCompact(): ReactElement {
       </li>
     )
   }
-  const more = (title: string, sub: string | null, body: ReactNode) => (
-    <details>
-      <summary><span><b>{title}</b>{sub && <small>{sub}</small>}</span></summary>
-      <div className="compact-more">{body}</div>
-    </details>
+  const entry = (title: string, sub: string | undefined, body: ReactNode) => (
+    <>
+      <h3>{title}</h3>
+      {sub && <p>{sub}</p>}
+      <div className="compact-desc">{body}</div>
+    </>
   )
 
   const lists: Record<Exclude<SectionId, 'intro'>, ReactNode> = {
-    work: work.map((w, i) => row('work', i, t(w.when), more(t(w.role), t(w.company), <ul>{w.highlights.map((h) => <li key={h.en}>{t(h)}</li>)}</ul>))),
+    work: work.map((w, i) => row('work', i, t(w.when), entry(t(w.role), t(w.company), <><ul>{w.highlights.map((h) => <li key={h.en}>{t(h)}</li>)}</ul>{w.tech.length > 0 && <p>{w.tech.join(', ')}</p>}</>))),
+    skills: skills.map((s, i) => row('skills', i, t(s.title), <p className="compact-skills">{s.items.map((item) => localized(item, lang)).join(', ')}</p>)),
     projects: byNewest.map((p, i) => {
       const sceneId = `projects-${i}`
       const to = `/project/${projectSlug(p)}`
@@ -130,6 +144,7 @@ export function HomeCompact(): ReactElement {
           )}
           <div>
             <Link to={to} className="compact-title">{localized(p.title, lang)}</Link>
+            <p className="compact-desc">{t(p.desc)}</p>
             <p>{p.date?.slice(0, 4)}{p.date && ', '}{p.tags.map((tag) => localized(tag, lang)).join(', ')}</p>
             <p className="compact-links">
               {getAvailableProjectLinks(p.links.map((l) => localized(l, lang)), p.linkHrefs).map(({ label, href }) => (
@@ -140,9 +155,12 @@ export function HomeCompact(): ReactElement {
         </li>
       )
     }),
-    organizations: organizations.map((o, i) => row('organizations', i, t(o.when), more(localized(o.title, lang), null, t(o.desc)))),
-    awards: awards.map((a, i) => row('awards', i, t(a.meta), <><b>{localized(a.title, lang)}</b>{a.org && <p>{t(a.org)}</p>}</>)),
-    education: education.map((e, i) => row('education', i, t(e.when), <b>{localized(e.title, lang)}</b>)),
+    organizations: organizations.map((o, i) => {
+      const { role, organization } = splitOrganization(localized(o.title, lang))
+      return row('organizations', i, t(o.when), entry(role, organization, t(o.desc)))
+    }),
+    awards: awards.map((a, i) => row('awards', i, t(a.meta), entry(localized(a.title, lang), a.org && t(a.org), t(a.desc)))),
+    education: education.map((e, i) => row('education', i, t(e.when), entry(localized(e.title, lang), undefined, t(e.desc)))),
   }
 
   return (
@@ -181,6 +199,9 @@ export function HomeCompact(): ReactElement {
             ))}
             <a href={SITE.cv} download>CV</a>
           </p>
+          <ul className="compact-highlights" aria-label={id ? 'Sorotan' : 'Highlights'}>
+            {HIGHLIGHTS.map((h) => <li key={h.text.en}><a href={`#compact-${h.to}`}>{t(h.text)}</a></li>)}
+          </ul>
         </header>
 
         {SECTIONS.map((s) => (

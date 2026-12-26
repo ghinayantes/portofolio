@@ -5,6 +5,7 @@ import * as C from '../data/content'
 import { localized } from '../data/nav'
 import { SITE } from '../data/site'
 import { useSettings } from '../context/Settings'
+import { splitOrganization } from '../lib/split-organization'
 
 function ResumeSection({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -48,11 +49,6 @@ function ResumeEntry({
       {tags && tags.length > 0 && <p className="resume-entry__tags">{tags.join(' · ')}</p>}
     </article>
   )
-}
-
-function splitOrganization(title: string): { role: string; organization?: string } {
-  const match = title.match(/^(.*?)\s+[-–—]\s+(.+)$/)
-  return match ? { role: match[1], organization: match[2] } : { role: title }
 }
 
 export default function ResumePortfolio() {
