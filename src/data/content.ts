@@ -76,6 +76,18 @@ export const milestones: Entry[] = [
 
 export const awards: Award[] = [
   { 
+    meta: pair('2026', '2026'), 
+    date: pair('7-14 November 2026', '7-14 November 2026'), 
+    title: pair('Top 7 Semifinal, Top 14 National - LOGICODIX 2026 Hackathon', 'Top 7 Semifinal, Top 14 Nasional - Hackathon LOGICODIX 2026'), 
+    category: pair('Competition', 'Kompetisi'), 
+    org: pair('HIMTI Universitas Negeri Surabaya (UNESA)', 'HIMTI Universitas Negeri Surabaya (UNESA)'), 
+    desc: pair('Reached the national top 14 and the semifinal top 7 with GroUp, a group-buying platform that helps small food businesses unlock wholesale prices.', 'Masuk top 14 nasional dan top 7 semifinal dengan GroUp, platform patungan yang membantu UMKM kuliner mendapatkan harga grosir.'), 
+    bullets: [
+      pair('Reached the national top 14 and the semifinal top 7 with GroUp, a group-buying platform that helps small food businesses unlock wholesale prices.', 'Masuk top 14 nasional dan top 7 semifinal dengan GroUp, platform patungan yang membantu UMKM kuliner mendapatkan harga grosir.'),
+      pair('Built the web app with a team of 4 during the hacking week, under the Local MSME & Creative Economy subtheme.', 'Membangun aplikasi web bersama tim beranggotakan 4 orang selama hacking week, pada subtema Local MSME & Creative Economy.')
+    ] 
+  },
+  { 
     meta: pair('2025', '2025'), 
     date: pair('14 November 2025 - Present', '14 November 2025 - Sekarang'), 
     title: pair('Paragon Scholarship Program Excellence Grantee Batch 2025', 'Penerima Paragon Scholarship Program Excellence Batch 2025'), 
