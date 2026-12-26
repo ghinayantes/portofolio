@@ -24,6 +24,7 @@ const projectImageSizes: Record<string, readonly [number, number]> = {
   '/eigentsar.jpg': [1600, 1000],
   '/group.jpg': [1600, 970],
   '/savebite.jpg': [1600, 970],
+  '/sos-shell.jpg': [1600, 1000],
 }
 
 export const dynamicParams = false
