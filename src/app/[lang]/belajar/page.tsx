@@ -36,14 +36,14 @@ export default async function LearnIndex({ params, searchParams }: Props) {
     )
   }
 
-  const notes = await listNotes(config.secret).catch(() => null)
+  const list = await listNotes(config.secret).catch(() => null)
   return (
     <div className="learn">
       {title}
       <p className="learn-info">{id ? 'Siapa pun yang punya link sebuah materi bisa membacanya. Daftar ini hanya terlihat olehmu.' : 'Anyone with the link to a note can read it. Only you can see this list.'}</p>
-      {notes === null && <p role="alert">{id ? 'Materi tidak bisa diambil dari GitHub. Periksa apakah token masih berlaku.' : 'Could not load the notes from GitHub. Check that the token is still valid.'}</p>}
-      {notes?.length === 0 && <p>{id ? 'Belum ada materi. Tambahkan file .md di repo belajar.' : 'No notes yet. Add a .md file to the belajar repository.'}</p>}
-      {notes && notes.length > 0 && <NoteList root={noteTree(notes)} />}
+      {list === null && <p role="alert">{id ? 'Materi tidak bisa diambil dari GitHub. Periksa apakah token masih berlaku.' : 'Could not load the notes from GitHub. Check that the token is still valid.'}</p>}
+      {list?.notes.length === 0 && <p>{id ? 'Belum ada materi. Tambahkan file .md di repo belajar.' : 'No notes yet. Add a .md file to the belajar repository.'}</p>}
+      {list && list.notes.length + list.folders.length > 0 && <NoteList root={noteTree(list)} />}
       <form action={signOut}>
         <input type="hidden" name="lang" value={lang} />
         <button type="submit" className="learn-out">{id ? 'Keluar' : 'Sign out'}</button>

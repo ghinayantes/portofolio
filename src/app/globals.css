@@ -1910,6 +1910,7 @@ body:has(.note-list) .page-rings { display: none; }
 .note-folder[open] > summary svg:first-child { rotate: 90deg; }
 .note-folder summary small { margin-left: auto; color: var(--text2); font-size: 0.8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
 .note-folder > div { margin: 0 0 0.5rem 0.8125rem; padding-left: 0.875rem; border-left: 1px solid var(--border); }
+.note-empty { padding: 0.5rem; color: var(--text2); font-size: 0.875rem; }
 .note-row { display: flex; align-items: center; gap: 1rem; border-radius: 0.5rem; }
 .note-row a { flex: 1; min-width: 0; padding: 0.625rem 0.5rem; overflow-wrap: break-word; }
 .note-row a[aria-current] { font-weight: 600; }

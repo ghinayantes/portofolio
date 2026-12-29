@@ -29,36 +29,43 @@ export type NoteFolder = { name: string; path: string; folders: NoteFolder[]; no
 
 const readable = (part: string): string => (part.charAt(0).toUpperCase() + part.slice(1)).replaceAll('-', ' ').replace(/\b(?:ai|ioai|nlp)\b/gi, (word) => word.toUpperCase())
 
-/** The notes as a tree of folders, A to Z with numbers in counting order. */
-export function noteTree(notes: { name: string; slug: string }[]): NoteFolder {
+// Folder names that cannot be worked out from their path.
+const FOLDER_NAMES: Record<string, string> = { 'data-ai': 'Data & AI', 'sosio-informatika-dan-profesionalisme': 'Sosio-informatika dan Profesionalisme' }
+const folderName = (part: string): string => FOLDER_NAMES[part] ?? part.split('-').map((word) => (word === 'dan' ? word : word.charAt(0).toUpperCase() + word.slice(1))).join(' ')
+
+/** The notes as a tree of folders, A to Z with numbers in counting order. `folders` adds paths that may hold no notes yet. */
+export function noteTree({ notes, folders }: { notes: { name: string; slug: string }[]; folders: string[] }): NoteFolder {
   const root: NoteFolder = { name: '', path: '', folders: [], notes: [] }
-  const byPart = (a: string, b: string): number => a.localeCompare(b, 'id', { numeric: true })
-  for (const { name, slug } of [...notes].sort((a, b) => byPart(a.name, b.name))) {
+  const order = (a: string, b: string): number => a.localeCompare(b, 'id', { numeric: true })
+  const open = (parts: string[]): NoteFolder => parts.reduce((folder, part) => {
+    const path = folder.path ? `${folder.path}/${part}` : part
+    let next = folder.folders.find((f) => f.path === path)
+    if (!next) {
+      next = { name: folderName(part), path, folders: [], notes: [] }
+      folder.folders.push(next)
+      folder.folders.sort((a, b) => order(a.path, b.path))
+    }
+    return next
+  }, root)
+  for (const path of folders) open(path.split('/'))
+  for (const { name, slug } of [...notes].sort((a, b) => order(a.name, b.name))) {
     const parts = name.split('/')
     const file = parts.pop() ?? name
-    let folder = root
-    for (const part of parts) {
-      const path = folder.path ? `${folder.path}/${part}` : part
-      let next = folder.folders.find((f) => f.path === path)
-      if (!next) {
-        next = { name: readable(part), path, folders: [], notes: [] }
-        folder.folders.push(next)
-      }
-      folder = next
-    }
-    folder.notes.push({ title: readable(file), slug })
+    open(parts).notes.push({ title: readable(file), slug })
   }
   return root
 }
 
 export const countNotes = (folder: NoteFolder): number => folder.folders.reduce((sum, child) => sum + countNotes(child), folder.notes.length)
 
-/** Keeps the notes whose title and folder names together contain every word. */
+/** Keeps the notes and folders whose name, together with the folders above, contains every word. */
 export function filterFolder(folder: NoteFolder, words: string[]): NoteFolder {
   const left = words.filter((word) => !folder.name.toLowerCase().includes(word))
+  if (left.length === 0) return folder
+  const named = (child: NoteFolder): boolean => left.every((word) => child.name.toLowerCase().includes(word))
   return {
     ...folder,
-    folders: folder.folders.map((child) => filterFolder(child, left)).filter((child) => countNotes(child) > 0),
+    folders: folder.folders.map((child) => filterFolder(child, left)).filter((child) => named(child) || child.folders.length > 0 || child.notes.length > 0),
     notes: folder.notes.filter(({ title }) => left.every((word) => title.toLowerCase().includes(word))),
   }
 }

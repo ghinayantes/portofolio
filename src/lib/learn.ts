@@ -33,17 +33,22 @@ async function github(path: string, accept: string, method: 'GET' | 'HEAD' = 'GE
   return res
 }
 
-/** Every note in the repository, folders included; their names are paths such as `semester-1/kalkulus/turunan`. */
-export async function listNotes(secret: string): Promise<{ name: string; slug: string }[]> {
+/** Every note and folder in the repository, empty folders included; names are paths such as `kuliah/semester-1/matematika-i/turunan`. */
+export async function listNotes(secret: string): Promise<{ notes: { name: string; slug: string }[]; folders: string[] }> {
   const res = await github('/git/trees/HEAD?recursive=1', 'application/vnd.github+json')
   const body: unknown = res ? await res.json() : null
   // GitHub answers 404 for a private repository the token cannot read.
   if (typeof body !== 'object' || body === null || !('tree' in body) || !Array.isArray(body.tree)) throw new Error('Notes repository is not readable')
-  return body.tree.flatMap((file: unknown) => {
-    if (typeof file !== 'object' || file === null || !('path' in file) || typeof file.path !== 'string') return []
+  const notes: { name: string; slug: string }[] = []
+  const folders: string[] = []
+  for (const file of body.tree as unknown[]) {
+    if (typeof file !== 'object' || file === null || !('path' in file) || typeof file.path !== 'string' || !('type' in file)) continue
     const name = file.path.replace(/\.md$/, '')
-    return name !== file.path && isNoteName(name) ? [{ name, slug: noteSlug(secret, name) }] : []
-  })
+    if (!isNoteName(name)) continue
+    if (name !== file.path) notes.push({ name, slug: noteSlug(secret, name) })
+    else if (file.type === 'tree' && !name.split('/').includes('gambar')) folders.push(name)
+  }
+  return { notes, folders }
 }
 
 const RAW = 'application/vnd.github.raw+json'

@@ -18,7 +18,7 @@ test('keeps a note without ## headings on one page', () => {
 
 test('arranges notes in folders, in counting order, and filters by folder and title', () => {
   const names = ['semester-10/ai/a', 'semester-2/kalkulus/bab-10', 'semester-2/kalkulus/bab-2', 'semester-2/umum', 'ioai-modul-1']
-  const root = noteTree(names.map((name) => ({ name, slug: name })))
+  const root = noteTree({ notes: names.map((name) => ({ name, slug: name })), folders: [] })
   assert.deepEqual(root.notes, [{ title: 'IOAI modul 1', slug: 'ioai-modul-1' }])
   assert.deepEqual(root.folders.map(({ name }) => name), ['Semester 2', 'Semester 10'])
   assert.deepEqual(root.folders[0]?.folders[0]?.notes.map(({ title }) => title), ['Bab 2', 'Bab 10'])
@@ -26,6 +26,17 @@ test('arranges notes in folders, in counting order, and filters by folder and ti
   assert.equal(countNotes(filterFolder(root, ['semester', 'kalkulus', '10'])), 1)
   assert.equal(countNotes(filterFolder(root, ['kalkulus'])), 2)
   assert.equal(countNotes(filterFolder(root, ['x'])), 0)
+})
+
+test('keeps empty folders and finds them by name', () => {
+  const root = noteTree({ notes: [{ name: 'data-ai/a', slug: 'a' }], folders: ['kuliah', 'kuliah/semester-10', 'kuliah/semester-2', 'kuliah/semester-2/logika-dan-matematika-i', 'data-ai'] })
+  assert.deepEqual(root.folders.map(({ name }) => name), ['Data & AI', 'Kuliah'])
+  assert.deepEqual(root.folders[1]?.folders.map(({ name }) => name), ['Semester 2', 'Semester 10'])
+  assert.equal(filterFolder(root, []), root)
+  const found = filterFolder(root, ['kuliah', 'matematika'])
+  assert.deepEqual(found.folders.map(({ name }) => name), ['Kuliah'])
+  assert.deepEqual(found.folders[0]?.folders[0]?.folders.map(({ name }) => name), ['Logika dan Matematika I'])
+  assert.equal(filterFolder(root, ['x']).folders.length, 0)
 })
 
 test('nests subsections under their section', () => {

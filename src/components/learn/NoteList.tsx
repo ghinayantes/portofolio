@@ -40,6 +40,7 @@ export function NoteList({ root, current }: { root: NoteFolder; current?: string
       <div>
         {folder.folders.map((child) => branch(child, depth + 1))}
         {folder.notes.length > 0 && rows(folder.notes)}
+        {folder.folders.length + folder.notes.length === 0 && <p className="note-empty">{t({ en: 'No notes yet', id: 'Belum ada materi' })}</p>}
       </div>
     </details>
   )
@@ -48,7 +49,7 @@ export function NoteList({ root, current }: { root: NoteFolder; current?: string
     <div className="note-list">
       <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t({ en: 'Search all notes…', id: 'Cari semua materi…' })} aria-label={t({ en: 'Find a note', id: 'Cari materi' })} />
       <p className="sr-only" role="status">{count} {t({ en: 'notes', id: 'materi' })}</p>
-      {count === 0 && <p className="learn-info">{t({ en: 'No results', id: 'Tidak ada hasil' })}</p>}
+      {shown.notes.length + shown.folders.length === 0 && <p className="learn-info">{t({ en: 'No results', id: 'Tidak ada hasil' })}</p>}
       {shown.notes.length > 0 && branch({ name: t({ en: 'Independent study', id: 'Belajar mandiri' }), path: '', folders: [], notes: shown.notes }, 0)}
       {shown.folders.map((folder) => branch(folder, 0))}
     </div>
