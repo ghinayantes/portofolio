@@ -9,10 +9,10 @@ import { isNoteName, noteSlug, safeEqual, sign } from './learn-links'
  * Environment: LEARN_TOKEN (GitHub token, read-only, that repository only), LEARN_SECRET (signs links; changing it
  * revokes every link), LEARN_PASSWORD (opens the owner's list).
  */
-const API = 'https://api.github.com/repos/ghinayantes/belajar/contents'
+const API = 'https://api.github.com/repos/ghinayantes/belajar'
 const COOKIE = 'learn-session'
 const SESSION_DAYS = 30
-const IMAGE_TYPES: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' }
+const FILE_TYPES: Record<string, string> = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' }
 
 type Config = { token: string; secret: string; password: string }
 /** `pdf` is the address of the complete document: a PDF in the repository with the same name as the note. */
@@ -33,25 +33,29 @@ async function github(path: string, accept: string, method: 'GET' | 'HEAD' = 'GE
   return res
 }
 
+/** Every note in the repository, folders included; their names are paths such as `semester-1/kalkulus/turunan`. */
 export async function listNotes(secret: string): Promise<{ name: string; slug: string }[]> {
-  const res = await github('', 'application/vnd.github+json')
-  const files: unknown = res ? await res.json() : null
+  const res = await github('/git/trees/HEAD?recursive=1', 'application/vnd.github+json')
+  const body: unknown = res ? await res.json() : null
   // GitHub answers 404 for a private repository the token cannot read.
-  if (!Array.isArray(files)) throw new Error('Notes repository is not readable')
-  return files.flatMap((file: unknown) => {
-    if (typeof file !== 'object' || file === null || !('name' in file) || typeof file.name !== 'string') return []
-    const name = file.name.replace(/\.md$/, '')
-    return name !== file.name && isNoteName(name) ? [{ name, slug: noteSlug(secret, name) }] : []
+  if (typeof body !== 'object' || body === null || !('tree' in body) || !Array.isArray(body.tree)) throw new Error('Notes repository is not readable')
+  return body.tree.flatMap((file: unknown) => {
+    if (typeof file !== 'object' || file === null || !('path' in file) || typeof file.path !== 'string') return []
+    const name = file.path.replace(/\.md$/, '')
+    return name !== file.path && isNoteName(name) ? [{ name, slug: noteSlug(secret, name) }] : []
   })
 }
 
 const RAW = 'application/vnd.github.raw+json'
 const decode = (s: string): string => s.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&')
-const imageUrl = (secret: string, name: string): string => `/api/belajar/${sign(secret, 'image', name)}/${encodeURIComponent(name)}`
+const encodePath = (path: string): string => path.split('/').map(encodeURIComponent).join('/')
+const contents = (path: string): string => `/contents/${encodePath(path)}`
+const fileUrl = (secret: string, path: string): string => `/api/belajar/${sign(secret, 'file', path)}/${encodePath(path)}`
 
 /** GitHub's sanitised HTML, adapted to this site: readable headings, formulas, signed pictures, and working links. */
 function adapt(source: string, name: string, secret: string): Note {
-  let title = name.replaceAll('-', ' ')
+  const folder = name.slice(0, name.lastIndexOf('/') + 1)
+  let title = name.slice(folder.length).replaceAll('-', ' ')
   let html = source.replace(/^[\s\S]*?<article[^>]*>/, '').replace(/<\/article>[\s\S]*$/, '')
   html = html.replace(/<div class="markdown-heading"[^>]*><h(\d)[^>]*>([\s\S]*?)<\/h\1><a id="([^"]*)"[^>]*>[\s\S]*?<\/a><\/div>/g, (_, level: string, text: string, id: string) => `<h${level} id="${id}" data-level="${level}">${text}</h${level}>`)
   // The first top-level heading is the page title.
@@ -63,7 +67,7 @@ function adapt(source: string, name: string, secret: string): Note {
   html = html.replace(/<a [^>]*>(\s*<img [^>]*>\s*)<\/a>/g, '$1')
   html = html.replace(/<img ([^>]*?)src="([^"]*)"/g, (tag, before: string, src: string) => {
     const file = src.match(/^(?:\.\/)?gambar\/([^/?#]+)$/)?.[1]
-    return file ? `<img loading="lazy" ${before}src="${imageUrl(secret, decodeURIComponent(decode(file)))}"` : tag
+    return file ? `<img loading="lazy" ${before}src="${fileUrl(secret, `${folder}gambar/${decodeURIComponent(decode(file))}`)}"` : tag
   })
   html = html.replace(/<a ([^>]*?)href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_, _before: string, href: string, text: string) => {
     if (href.startsWith('#')) return `<a href="#user-content-${href.slice(1)}">${text}</a>`
@@ -80,20 +84,19 @@ function adapt(source: string, name: string, secret: string): Note {
 
 export const readNote = cache(async (name: string, secret: string): Promise<Note | null> => {
   const file = `${name}.pdf`
-  const [res, pdf] = await Promise.all([github(`/${name}.md`, 'application/vnd.github.html'), github(`/${file}`, RAW, 'HEAD')])
+  const [res, pdf] = await Promise.all([github(contents(`${name}.md`), 'application/vnd.github.html'), github(contents(file), RAW, 'HEAD')])
   if (!res) return null
   const note = adapt(await res.text(), name, secret)
-  return pdf ? { ...note, pdf: `/api/belajar/${sign(secret, 'pdf', file)}/${file}` } : note
+  return pdf ? { ...note, pdf: fileUrl(secret, file) } : note
 })
 
-/** A picture from the `gambar` folder or the PDF of a note, for a link made by `adapt` or `readNote`. */
-export async function readFile(code: string, name: string): Promise<Response | null> {
+/** A picture from a `gambar` folder or the PDF of a note, for a link made by `adapt` or `readNote`. */
+export async function readFile(code: string, path: string): Promise<Response | null> {
   const config = learnConfig()
-  const pdf = name.endsWith('.pdf')
-  if (!config || !safeEqual(code, sign(config.secret, pdf ? 'pdf' : 'image', name)) || !/^[^/\\]+$/.test(name)) return null
-  const type = pdf ? 'application/pdf' : IMAGE_TYPES[name.split('.').pop()?.toLowerCase() ?? '']
+  if (!config || !safeEqual(code, sign(config.secret, 'file', path)) || path.split('/').some((part) => part === '' || part === '.' || part === '..')) return null
+  const type = FILE_TYPES[path.split('.').pop()?.toLowerCase() ?? '']
   if (!type) return null
-  const res = await github(`${pdf ? '' : '/gambar'}/${encodeURIComponent(name)}`, RAW)
+  const res = await github(contents(path), RAW)
   return res && new Response(res.body, { headers: { 'Content-Type': type, 'Cache-Control': 'private, max-age=300', 'X-Robots-Tag': 'noindex' } })
 }
 

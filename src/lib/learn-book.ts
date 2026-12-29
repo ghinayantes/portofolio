@@ -23,3 +23,28 @@ export function splitChapters(html: string): { intro: string; chapters: Chapter[
   })
   return { intro: html.slice(0, starts[0]?.at ?? html.length), chapters }
 }
+
+/** Notes in one folder; `folders` is its readable path, empty for the top of the repository. */
+export type NoteGroup = { folders: string[]; notes: { title: string; slug: string }[] }
+
+const readable = (part: string): string => (part.charAt(0).toUpperCase() + part.slice(1)).replaceAll('-', ' ')
+
+/** Groups notes by folder: the top of the repository first, then A to Z with numbers in counting order. */
+export function groupNotes(notes: { name: string; slug: string }[]): NoteGroup[] {
+  const compare = (a: string, b: string): number => a.localeCompare(b, 'id', { numeric: true })
+  const groups = new Map<string, NoteGroup>()
+  for (const { name, slug } of [...notes].sort((a, b) => compare(a.name, b.name))) {
+    const parts = name.split('/')
+    const title = readable(parts.pop() ?? name)
+    const key = parts.join('/')
+    const group = groups.get(key) ?? { folders: parts.map(readable), notes: [] }
+    group.notes.push({ title, slug })
+    groups.set(key, group)
+  }
+  // Compared folder by folder, so a semester's own notes come before its courses.
+  return [...groups.entries()].sort(([a], [b]) => {
+    const x = a.split('/'), y = b.split('/')
+    for (let i = 0; i < Math.min(x.length, y.length); i++) { const order = compare(x[i] ?? '', y[i] ?? ''); if (order !== 0) return order }
+    return x.length - y.length
+  }).map(([, group]) => group)
+}

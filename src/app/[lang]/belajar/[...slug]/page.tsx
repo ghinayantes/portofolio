@@ -6,13 +6,13 @@ import { splitChapters } from '../../../../lib/learn-book'
 import { learnConfig, readNote, type Note } from '../../../../lib/learn'
 import { noteFromSlug } from '../../../../lib/learn-links'
 
-type Props = { params: Promise<{ lang: string; slug: string }> }
+type Props = { params: Promise<{ lang: string; slug: string[] }> }
 
 export const dynamic = 'force-dynamic'
 
 async function load({ params }: Props): Promise<Note | null> {
   const secret = learnConfig()?.secret
-  const name = secret ? noteFromSlug(secret, (await params).slug) : null
+  const name = secret ? noteFromSlug(secret, (await params).slug.join('/')) : null
   return secret && name ? readNote(name, secret) : null
 }
 

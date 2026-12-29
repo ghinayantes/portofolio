@@ -1,7 +1,8 @@
 'use client'
 
 import { memo, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactElement } from 'react'
-import { FaBars, FaChevronLeft, FaChevronRight, FaFilePdf, FaMagnifyingGlass, FaMoon, FaSun } from 'react-icons/fa6'
+import { FaArrowLeft, FaArrowRight, FaBars, FaFilePdf } from 'react-icons/fa6'
+import { flushSync } from 'react-dom'
 import { useSettings } from '../../context/Settings'
 import type { Chapter } from '../../lib/learn-book'
 
@@ -51,18 +52,17 @@ const Content = memo(function Content({ html }: { html: string }) {
   return <article className="readme-content" lang="id" dangerouslySetInnerHTML={{ __html: html }} />
 })
 
-/** A note laid out as a book: chapters in a sidebar, one chapter at a time, search, and arrows between chapters. The address hash holds the place. */
+/** A note laid out as a book: chapters in a sidebar, one chapter at a time, search, and links between chapters. The address hash holds the place. */
 export function Book({ title, intro, chapters, pdf }: { title: string; intro: string; chapters: Chapter[]; pdf?: string }): ReactElement {
-  const { theme, toggleTheme, t } = useSettings()
+  const { t } = useSettings()
   const [place, setPlace] = useState<Place>(START)
   const [section, setSection] = useState('')
   // Undefined: open on wide screens, closed on narrow ones.
   const [sidebar, setSidebar] = useState<boolean | undefined>(undefined)
-  const [searching, setSearching] = useState(false)
   const [query, setQuery] = useState('')
   const [hits, setHits] = useState<Hit[]>([])
   const root = useRef<HTMLDivElement>(null)
-  const nav = useRef<HTMLElement>(null)
+  const nav = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const index = useRef<Entry[] | null>(null)
 
@@ -99,7 +99,7 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
     let frame = 0
     const read = (): void => {
       frame = 0
-      setSection(headings.findLast((h) => h.getBoundingClientRect().top < 140)?.id ?? '')
+      setSection(headings.findLast((h) => h.getBoundingClientRect().top < 160)?.id ?? '')
     }
     const onScroll = (): void => { frame ||= requestAnimationFrame(read) }
     read()
@@ -117,17 +117,15 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
     if (item.top < box.top + 40 || item.bottom > box.bottom - 40) list.scrollTop += item.top - box.top - box.height / 3
   }, [place, section, sidebar])
 
-  useEffect(() => { if (searching) input.current?.focus() }, [searching])
-
   const previousId = previous?.id
   const nextId = next?.id
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') { setSearching(false); if (!window.matchMedia(WIDE).matches) setSidebar(undefined); return }
+      if (e.key === 'Escape') { setQuery(''); if (!window.matchMedia(WIDE).matches) setSidebar(undefined); return }
       if (e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof Element && e.target.closest('input, pre, .readme-table'))) return
       if (e.key === 'ArrowLeft' && previousId !== undefined) window.location.hash = previousId
       else if (e.key === 'ArrowRight' && nextId !== undefined) window.location.hash = nextId
-      else if (e.key === '/' || e.key === 's') { e.preventDefault(); setSearching(true) }
+      else if (e.key === '/' || e.key === 's') { e.preventDefault(); flushSync(() => setSidebar(true)); input.current?.focus() }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -142,55 +140,50 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
     e.preventDefault()
     if (!hits[0]) return
     window.location.hash = hits[0].id
-    setSearching(false)
+    setQuery('')
   }
-  const searchLabel = t({ en: 'Search', id: 'Cari' })
+
+  const contents = t({ en: 'Contents', id: 'Daftar isi' })
+  const searching = query.trim().length > 1
 
   return (
     <div className="book" ref={root} data-sidebar={sidebar === undefined ? undefined : sidebar ? 'open' : 'closed'} data-lenis-prevent>
-      <nav ref={nav} id="book-sidebar" className="book-sidebar" aria-label={t({ en: 'Contents', id: 'Daftar isi' })}>
-        <ol>
-          {pages.map((page, i) => (
-            <li key={page.id}>
-              <a href={`#${page.id}`} aria-current={i === place.chapter ? 'page' : undefined}>{label(page)}</a>
-              {i === place.chapter && 'sections' in page && page.sections.length > 0 && (
-                <ol>{page.sections.map((s) => <li key={s.id} data-level={s.level}><a href={`#${s.id}`} aria-current={s.id === section ? 'location' : undefined}>{s.title}</a></li>)}</ol>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <button type="button" className="book-shade" tabIndex={-1} aria-hidden="true" onClick={() => setSidebar(undefined)} />
+      <div className="book-tools">
+        <button type="button" aria-controls="book-sidebar" onClick={() => setSidebar((open) => !(open ?? window.matchMedia(WIDE).matches))}><FaBars aria-hidden="true" />{contents}</button>
+        {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer"><FaFilePdf aria-hidden="true" />{t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })}</a>}
+      </div>
 
-      <div className="book-page">
-        <div className="book-bar">
-          <button type="button" aria-label={t({ en: 'Contents', id: 'Daftar isi' })} aria-controls="book-sidebar" onClick={() => setSidebar((open) => !(open ?? window.matchMedia(WIDE).matches))}><FaBars aria-hidden="true" /></button>
-          <button type="button" aria-label={t({ en: 'Change theme', id: 'Ganti tema' })} onClick={(e) => toggleTheme(e.clientX, e.clientY)}>{theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}</button>
-          <button type="button" aria-label={searchLabel} aria-expanded={searching} onClick={() => setSearching((open) => !open)}><FaMagnifyingGlass aria-hidden="true" /></button>
-          <h1>{title}</h1>
-          {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label={t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })} title={t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })}><FaFilePdf aria-hidden="true" /></a>}
-        </div>
-
+      <div ref={nav} id="book-sidebar" className="book-sidebar">
+        <form role="search" onSubmit={openFirst}>
+          <input ref={input} type="search" value={query} onChange={(e) => search(e.target.value)} placeholder={t({ en: 'Search this note…', id: 'Cari di materi ini…' })} aria-label={t({ en: 'Search this note', id: 'Cari di materi ini' })} />
+        </form>
         {searching && (
-          <form className="book-search" role="search" onSubmit={openFirst}>
-            <input ref={input} type="search" value={query} onChange={(e) => search(e.target.value)} placeholder={t({ en: 'Search this note…', id: 'Cari di materi ini…' })} aria-label={searchLabel} />
-            {query.trim().length > 1 && <p role="status">{hits.length === 0 ? t({ en: 'No results', id: 'Tidak ada hasil' }) : `${hits.length}${hits.length === MAX_HITS ? '+' : ''} ${t({ en: 'results', id: 'hasil' })}`}</p>}
-            {hits.length > 0 && <ul>{hits.map((hit) => <li key={hit.id}><a href={`#${hit.id}`} onClick={() => setSearching(false)}>{hit.place}</a><p>{hit.before}<mark>{hit.match}</mark>{hit.after}</p></li>)}</ul>}
-          </form>
+          <div className="book-hits">
+            <p role="status">{hits.length === 0 ? t({ en: 'No results', id: 'Tidak ada hasil' }) : `${hits.length}${hits.length === MAX_HITS ? '+' : ''} ${t({ en: 'results', id: 'hasil' })}`}</p>
+            <ul>{hits.map((hit) => <li key={hit.id}><a href={`#${hit.id}`} onClick={() => setQuery('')}>{hit.place}<span>{hit.before}<mark>{hit.match}</mark>{hit.after}</span></a></li>)}</ul>
+          </div>
         )}
+        <nav aria-label={contents} hidden={searching}>
+          <ol>
+            {pages.map((page, i) => (
+              <li key={page.id}>
+                <a href={`#${page.id}`} aria-current={i === place.chapter ? 'page' : undefined}>{label(page)}</a>
+                {i === place.chapter && 'sections' in page && page.sections.length > 0 && (
+                  <ol>{page.sections.map((s) => <li key={s.id} data-level={s.level}><a href={`#${s.id}`} aria-current={s.id === section ? 'location' : undefined}>{s.title}</a></li>)}</ol>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
 
-        <div className="book-content">
-          <section data-chapter={0} data-title={title} hidden={place.chapter !== 0}>
-            <p className="book-title">{title}</p>
-            {pdf && <p className="book-pdf"><a href={pdf} target="_blank" rel="noopener noreferrer">{t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })}</a></p>}
-            <Content html={intro} />
-          </section>
-          {chapters.map((chapter, i) => <section key={chapter.id} data-chapter={i + 1} data-title={chapter.title} hidden={place.chapter !== i + 1}><Content html={chapter.html} /></section>)}
-        </div>
-
-        <nav className="book-arrows" aria-label={t({ en: 'Chapters', id: 'Pindah bab' })}>
-          {previous && <a href={`#${previous.id}`} rel="prev" title={previous.title} aria-label={`${t({ en: 'Previous', id: 'Sebelumnya' })}: ${previous.title}`}><FaChevronLeft aria-hidden="true" /></a>}
-          {next && <a href={`#${next.id}`} rel="next" title={next.title} aria-label={`${t({ en: 'Next', id: 'Berikutnya' })}: ${next.title}`}><FaChevronRight aria-hidden="true" /></a>}
+      <div className="book-content">
+        <h1 className={place.chapter === 0 ? 'learn-title' : 'book-name'}>{title}</h1>
+        <section data-chapter={0} data-title={title} hidden={place.chapter !== 0}><Content html={intro} /></section>
+        {chapters.map((chapter, i) => <section key={chapter.id} data-chapter={i + 1} data-title={chapter.title} hidden={place.chapter !== i + 1}><Content html={chapter.html} /></section>)}
+        <nav className="book-turn" aria-label={t({ en: 'Chapters', id: 'Pindah bab' })}>
+          {previous && <a href={`#${previous.id}`} rel="prev"><span><FaArrowLeft aria-hidden="true" />{t({ en: 'Previous', id: 'Sebelumnya' })}</span>{previous.title}</a>}
+          {next && <a href={`#${next.id}`} rel="next"><span>{t({ en: 'Next', id: 'Berikutnya' })}<FaArrowRight aria-hidden="true" /></span>{next.title}</a>}
         </nav>
       </div>
     </div>
