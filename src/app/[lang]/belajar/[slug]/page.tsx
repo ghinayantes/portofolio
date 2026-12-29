@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import 'katex/dist/katex.min.css'
+import { Book } from '../../../../components/learn/Book'
+import { splitChapters } from '../../../../lib/learn-book'
 import { learnConfig, readNote, type Note } from '../../../../lib/learn'
 import { noteFromSlug } from '../../../../lib/learn-links'
 
@@ -22,10 +24,5 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function NotePage(props: Props) {
   const note = await load(props)
   if (!note) notFound()
-  return (
-    <div className="learn">
-      <h1 className="learn-title">{note.title}</h1>
-      <article className="readme-content" lang="id" dangerouslySetInnerHTML={{ __html: note.html }} />
-    </div>
-  )
+  return <Book title={note.title} pdf={note.pdf} {...splitChapters(note.html)} />
 }

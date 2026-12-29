@@ -12,10 +12,11 @@ import { isNoteName, noteSlug, safeEqual, sign } from './learn-links'
 const API = 'https://api.github.com/repos/ghinayantes/belajar/contents'
 const COOKIE = 'learn-session'
 const SESSION_DAYS = 30
-export const IMAGE_TYPES: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' }
+const IMAGE_TYPES: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' }
 
 type Config = { token: string; secret: string; password: string }
-export type Note = { title: string; html: string }
+/** `pdf` is the address of the complete document: a PDF in the repository with the same name as the note. */
+export type Note = { title: string; html: string; pdf?: string }
 
 export function learnConfig(): Config | null {
   const { LEARN_TOKEN: token, LEARN_SECRET: secret, LEARN_PASSWORD: password } = process.env
@@ -23,10 +24,10 @@ export function learnConfig(): Config | null {
 }
 
 /** Never cached, so an edited, renamed, or deleted note takes effect at once. Null when the file does not exist. */
-async function github(path: string, accept: string): Promise<Response | null> {
+async function github(path: string, accept: string, method: 'GET' | 'HEAD' = 'GET'): Promise<Response | null> {
   const config = learnConfig()
   if (!config) return null
-  const res = await fetch(`${API}${path}`, { cache: 'no-store', headers: { Accept: accept, Authorization: `Bearer ${config.token}`, 'User-Agent': 'portfolio-notes' } })
+  const res = await fetch(`${API}${path}`, { method, cache: 'no-store', headers: { Accept: accept, Authorization: `Bearer ${config.token}`, 'User-Agent': 'portfolio-notes' } })
   if (res.status === 404) return null
   if (!res.ok) throw new Error(`Notes repository answered ${res.status}`)
   return res
@@ -44,6 +45,7 @@ export async function listNotes(secret: string): Promise<{ name: string; slug: s
   })
 }
 
+const RAW = 'application/vnd.github.raw+json'
 const decode = (s: string): string => s.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&')
 const imageUrl = (secret: string, name: string): string => `/api/belajar/${sign(secret, 'image', name)}/${encodeURIComponent(name)}`
 
@@ -77,17 +79,21 @@ function adapt(source: string, name: string, secret: string): Note {
 }
 
 export const readNote = cache(async (name: string, secret: string): Promise<Note | null> => {
-  const res = await github(`/${name}.md`, 'application/vnd.github.html')
-  return res ? adapt(await res.text(), name, secret) : null
+  const file = `${name}.pdf`
+  const [res, pdf] = await Promise.all([github(`/${name}.md`, 'application/vnd.github.html'), github(`/${file}`, RAW, 'HEAD')])
+  if (!res) return null
+  const note = adapt(await res.text(), name, secret)
+  return pdf ? { ...note, pdf: `/api/belajar/${sign(secret, 'pdf', file)}/${file}` } : note
 })
 
-/** A picture from the `gambar` folder, for a link made by `adapt`. */
-export async function readImage(code: string, name: string): Promise<Response | null> {
+/** A picture from the `gambar` folder or the PDF of a note, for a link made by `adapt` or `readNote`. */
+export async function readFile(code: string, name: string): Promise<Response | null> {
   const config = learnConfig()
-  if (!config || !safeEqual(code, sign(config.secret, 'image', name)) || !/^[^/\\]+$/.test(name)) return null
-  const type = IMAGE_TYPES[name.split('.').pop()?.toLowerCase() ?? '']
+  const pdf = name.endsWith('.pdf')
+  if (!config || !safeEqual(code, sign(config.secret, pdf ? 'pdf' : 'image', name)) || !/^[^/\\]+$/.test(name)) return null
+  const type = pdf ? 'application/pdf' : IMAGE_TYPES[name.split('.').pop()?.toLowerCase() ?? '']
   if (!type) return null
-  const res = await github(`/gambar/${encodeURIComponent(name)}`, 'application/vnd.github.raw+json')
+  const res = await github(`${pdf ? '' : '/gambar'}/${encodeURIComponent(name)}`, RAW)
   return res && new Response(res.body, { headers: { 'Content-Type': type, 'Cache-Control': 'private, max-age=300', 'X-Robots-Tag': 'noindex' } })
 }
 

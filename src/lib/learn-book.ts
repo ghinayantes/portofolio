@@ -1,0 +1,25 @@
+export type Section = { id: string; title: string; level: number }
+/** `number` comes from titles such as "Bab 2. Praproses Data". */
+export type Chapter = { id: string; title: string; number?: string; html: string; sections: Section[] }
+
+const HEADING = /<h([2-6]) id="([^"]*)"[^>]*>([\s\S]*?)<\/h\1>/g
+const plain = (html: string): string => html.replace(/<math[\s\S]*?<\/math>/g, '').replace(/<[^>]+>/g, '')
+  .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&').trim()
+
+/** Splits a note into what comes before its first `##` heading and one chapter per `##` heading. */
+export function splitChapters(html: string): { intro: string; chapters: Chapter[] } {
+  const headings = [...html.matchAll(HEADING)].map((m) => ({ level: Number(m[1]), id: m[2] ?? '', title: plain(m[3] ?? ''), at: m.index }))
+  const starts = headings.filter((h) => h.level === 2)
+  const chapters = starts.map((start, i): Chapter => {
+    const end = starts[i + 1]?.at ?? html.length
+    const [, number, name] = start.title.match(/^Bab (\d+)\.?\s+(.+)$/i) ?? []
+    return {
+      id: start.id,
+      title: name ?? start.title,
+      ...(number ? { number } : {}),
+      html: html.slice(start.at, end),
+      sections: headings.filter((h) => h.at > start.at && h.at < end && h.level <= 4).map(({ id, title, level }) => ({ id, title, level })),
+    }
+  })
+  return { intro: html.slice(0, starts[0]?.at ?? html.length), chapters }
+}

@@ -3,8 +3,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const CODE_LENGTH = 24
 
-/** 96-bit code that only the holder of the secret can compute; `scope` keeps codes for notes, pictures, and sessions apart. */
-export const sign = (secret: string, scope: 'note' | 'image' | 'session', value: string): string =>
+/** 96-bit code that only the holder of the secret can compute; `scope` keeps codes for notes, pictures, PDFs, and sessions apart. */
+export const sign = (secret: string, scope: 'note' | 'image' | 'pdf' | 'session', value: string): string =>
   createHmac('sha256', secret).update(`${scope}:${value}`).digest('hex').slice(0, CODE_LENGTH)
 
 export function safeEqual(a: string, b: string): boolean {
