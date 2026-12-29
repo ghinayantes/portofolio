@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 const modUrl = new URL('./learn-book.ts', import.meta.url).href
-const { groupNotes, splitChapters } = await import(modUrl) as typeof import('./learn-book')
+const { countNotes, filterFolder, nestSections, noteTree, splitChapters } = await import(modUrl) as typeof import('./learn-book')
 
 test('splits a note at its ## headings and lists the sections of each chapter', () => {
   const { intro, chapters } = splitChapters('<p>a</p><h2 id="x" data-level="2">Bab 1. Satu &amp; dua</h2><h3 id="y" data-level="3">1.1 <em>Isi</em></h3><h5 id="z" data-level="5">Kecil</h5><h2 id="b" data-level="2">Bibliografi</h2><p>c</p>')
@@ -16,12 +16,19 @@ test('keeps a note without ## headings on one page', () => {
   assert.deepEqual(splitChapters('<p>a</p>'), { intro: '<p>a</p>', chapters: [] })
 })
 
-test('groups notes by folder in counting order, top-level notes first', () => {
+test('arranges notes in folders, in counting order, and filters by folder and title', () => {
   const names = ['semester-10/ai/a', 'semester-2/kalkulus/bab-10', 'semester-2/kalkulus/bab-2', 'semester-2/umum', 'ioai-modul-1']
-  assert.deepEqual(groupNotes(names.map((name) => ({ name, slug: name }))).map(({ folders, notes }) => [folders, notes.map(({ title }) => title)]), [
-    [[], ['Ioai modul 1']],
-    [['Semester 2'], ['Umum']],
-    [['Semester 2', 'Kalkulus'], ['Bab 2', 'Bab 10']],
-    [['Semester 10', 'Ai'], ['A']],
-  ])
+  const root = noteTree(names.map((name) => ({ name, slug: name })))
+  assert.deepEqual(root.notes, [{ title: 'IOAI modul 1', slug: 'ioai-modul-1' }])
+  assert.deepEqual(root.folders.map(({ name }) => name), ['Semester 2', 'Semester 10'])
+  assert.deepEqual(root.folders[0]?.folders[0]?.notes.map(({ title }) => title), ['Bab 2', 'Bab 10'])
+  assert.equal(countNotes(root), 5)
+  assert.equal(countNotes(filterFolder(root, ['semester', 'kalkulus', '10'])), 1)
+  assert.equal(countNotes(filterFolder(root, ['kalkulus'])), 2)
+  assert.equal(countNotes(filterFolder(root, ['x'])), 0)
+})
+
+test('nests subsections under their section', () => {
+  const at = (id: string, level: number) => ({ id, title: id, level })
+  assert.deepEqual(nestSections([at('a', 4), at('b', 3), at('c', 4), at('d', 3)]).map(({ id, children }) => [id, children.map((c) => c.id)]), [['a', []], ['b', ['c']], ['d', []]])
 })

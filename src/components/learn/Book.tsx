@@ -1,11 +1,12 @@
 'use client'
 
 import { memo, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactElement } from 'react'
-import { FaArrowLeft, FaArrowRight, FaBars, FaFilePdf, FaMoon, FaSun } from 'react-icons/fa6'
+import { FaArrowLeft, FaArrowRight, FaBars, FaChevronRight, FaFilePdf, FaMoon, FaSun } from 'react-icons/fa6'
 import Link from 'next/link'
 import { flushSync } from 'react-dom'
 import { useSettings } from '../../context/Settings'
-import type { Chapter } from '../../lib/learn-book'
+import { nestSections, type Chapter, type NoteFolder } from '../../lib/learn-book'
+import { NoteList } from './NoteList'
 
 type Entry = { id: string; place: string; text: string }
 type Hit = { id: string; place: string; before: string; match: string; after: string }
@@ -53,14 +54,17 @@ const Content = memo(function Content({ html }: { html: string }) {
   return <article className="readme-content" lang="id" dangerouslySetInnerHTML={{ __html: html }} />
 })
 
-/** A note laid out as a book: chapters in a sidebar, one chapter at a time, search, and links between chapters. The address hash holds the place. */
-export function Book({ title, intro, chapters, pdf }: { title: string; intro: string; chapters: Chapter[]; pdf?: string }): ReactElement {
+/** A note laid out as a book: chapters in a sidebar, one chapter at a time, search, and links between chapters. The address hash holds the place. `library` adds the owner's other notes. */
+export function Book({ title, intro, chapters, pdf, library }: { title: string; intro: string; chapters: Chapter[]; pdf?: string; library?: { root: NoteFolder; current: string } }): ReactElement {
   const { lang, theme, toggleTheme, toggleLang, t } = useSettings()
   const [place, setPlace] = useState<Place>(START)
   const [section, setSection] = useState('')
   // Undefined: open on wide screens, closed on narrow ones.
   const [sidebar, setSidebar] = useState<boolean | undefined>(undefined)
   const [query, setQuery] = useState('')
+  const [browsing, setBrowsing] = useState(false)
+  // Branches of the contents opened or closed by hand; the others follow the reader.
+  const [branches, setBranches] = useState<Record<string, boolean>>({})
   const [hits, setHits] = useState<Hit[]>([])
   const root = useRef<HTMLDivElement>(null)
   const nav = useRef<HTMLDivElement>(null)
@@ -73,7 +77,11 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
   const label = (page: { title: string; number?: string }): ReactElement => <>{page.number && <strong>{page.number}. </strong>}{page.title}</>
 
   useEffect(() => {
+    let routerState: unknown = null
     const follow = (): void => {
+      // The browser adds hash entries without the router's state, and the router ignores those when coming back from another note.
+      if (window.history.state) routerState = window.history.state
+      else if (routerState) window.history.replaceState(routerState, '')
       let id = ''
       try { id = decodeURIComponent(window.location.hash.slice(1)) } catch { return }
       const page = id ? document.getElementById(id)?.closest<HTMLElement>('[data-chapter]') : null
@@ -116,7 +124,7 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
     const box = list.getBoundingClientRect()
     const item = current.getBoundingClientRect()
     if (item.top < box.top + 40 || item.bottom > box.bottom - 40) list.scrollTop += item.top - box.top - box.height / 3
-  }, [place, section, sidebar])
+  }, [place, section, sidebar, browsing])
 
   const previousId = previous?.id
   const nextId = next?.id
@@ -126,7 +134,7 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
       if (e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof Element && e.target.closest('input, pre, .readme-table'))) return
       if (e.key === 'ArrowLeft' && previousId !== undefined) window.location.hash = previousId
       else if (e.key === 'ArrowRight' && nextId !== undefined) window.location.hash = nextId
-      else if (e.key === '/' || e.key === 's') { e.preventDefault(); flushSync(() => setSidebar(true)); input.current?.focus() }
+      else if (e.key === '/' || e.key === 's') { e.preventDefault(); flushSync(() => { setSidebar(true); setBrowsing(false) }); input.current?.focus() }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -146,12 +154,17 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
 
   const contents = t({ en: 'Contents', id: 'Daftar isi' })
   const searching = query.trim().length > 1
+  const allNotes = t({ en: 'All notes', id: 'Semua materi' })
+  const toggle = (id: string, name: string, open: boolean): ReactElement => (
+    <button type="button" className="book-toggle" aria-expanded={open} aria-label={`${t({ en: 'Subsections of', id: 'Subbab' })} ${name}`} onClick={() => setBranches((all) => ({ ...all, [id]: !open }))}><FaChevronRight aria-hidden="true" /></button>
+  )
 
   return (
     <div className="book" ref={root} data-sidebar={sidebar === undefined ? undefined : sidebar ? 'open' : 'closed'} data-lenis-prevent>
       <div className="book-bar">
         <button type="button" aria-label={contents} title={contents} aria-controls="book-sidebar" onClick={() => setSidebar((open) => !(open ?? window.matchMedia(WIDE).matches))}><FaBars aria-hidden="true" /></button>
         <Link href={`/${lang}`} className="book-home" aria-label={t({ en: 'Back to the portfolio', id: 'Kembali ke portofolio' })} title={t({ en: 'Back to the portfolio', id: 'Kembali ke portofolio' })}>G.</Link>
+        {library && <Link href={`/${lang}/belajar`} className="book-up">{allNotes}</Link>}
         <h1>{title}</h1>
         {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer" className="book-pdf" aria-label={t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })}><FaFilePdf aria-hidden="true" /><span>{t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })}</span></a>}
         <button type="button" aria-label={t({ en: 'Switch to Indonesian', id: 'Ganti ke bahasa Inggris' })} onClick={toggleLang}>{lang === 'id' ? 'EN' : 'ID'}</button>
@@ -159,25 +172,47 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
       </div>
 
       <div ref={nav} id="book-sidebar" className="book-sidebar">
-        <form role="search" onSubmit={openFirst}>
+        {library && (
+          <div className="book-tabs" role="group" aria-label={t({ en: 'Show', id: 'Tampilkan' })}>
+            <button type="button" aria-pressed={!browsing} onClick={() => setBrowsing(false)}>{contents}</button>
+            <button type="button" aria-pressed={browsing} onClick={() => setBrowsing(true)}>{allNotes}</button>
+          </div>
+        )}
+        {library && browsing && <NoteList root={library.root} current={library.current} />}
+        <form role="search" hidden={browsing} onSubmit={openFirst}>
           <input ref={input} type="search" value={query} onChange={(e) => search(e.target.value)} placeholder={t({ en: 'Search this note…', id: 'Cari di materi ini…' })} aria-label={t({ en: 'Search this note', id: 'Cari di materi ini' })} />
         </form>
-        {searching && (
+        {searching && !browsing && (
           <div className="book-hits">
             <p role="status">{hits.length === 0 ? t({ en: 'No results', id: 'Tidak ada hasil' }) : `${hits.length}${hits.length === MAX_HITS ? '+' : ''} ${t({ en: 'results', id: 'hasil' })}`}</p>
             <ul>{hits.map((hit) => <li key={hit.id}><a href={`#${hit.id}`} onClick={() => setQuery('')}>{hit.place}<span>{hit.before}<mark>{hit.match}</mark>{hit.after}</span></a></li>)}</ul>
           </div>
         )}
-        <nav aria-label={contents} hidden={searching}>
+        <nav aria-label={contents} hidden={searching || browsing}>
           <ol>
-            {pages.map((page, i) => (
-              <li key={page.id}>
-                <a href={`#${page.id}`} aria-current={i === place.chapter ? 'page' : undefined}>{label(page)}</a>
-                {i === place.chapter && 'sections' in page && page.sections.length > 0 && (
-                  <ol>{page.sections.map((s) => <li key={s.id} data-level={s.level}><a href={`#${s.id}`} aria-current={s.id === section ? 'location' : undefined}>{s.title}</a></li>)}</ol>
-                )}
-              </li>
-            ))}
+            {pages.map((page, i) => {
+              const nodes = 'sections' in page ? nestSections(page.sections) : []
+              const open = nodes.length > 0 && (branches[page.id] ?? i === place.chapter)
+              return (
+                <li key={page.id}>
+                  <div className="book-entry"><a href={`#${page.id}`} aria-current={i === place.chapter ? 'page' : undefined}>{label(page)}</a>{nodes.length > 0 && toggle(page.id, page.title, open)}</div>
+                  {open && (
+                    <ol>
+                      {nodes.map((node) => {
+                        const inside = node.id === section || node.children.some(({ id }) => id === section)
+                        const unfolded = node.children.length > 0 && (branches[node.id] ?? inside)
+                        return (
+                          <li key={node.id}>
+                            <div className="book-entry"><a href={`#${node.id}`} data-inside={inside || undefined} aria-current={node.id === section ? 'location' : undefined}>{node.title}</a>{node.children.length > 0 && toggle(node.id, node.title, unfolded)}</div>
+                            {unfolded && <ol>{node.children.map((child) => <li key={child.id}><a href={`#${child.id}`} aria-current={child.id === section ? 'location' : undefined}>{child.title}</a></li>)}</ol>}
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  )}
+                </li>
+              )
+            })}
           </ol>
         </nav>
       </div>

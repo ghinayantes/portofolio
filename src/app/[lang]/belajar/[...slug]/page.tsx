@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import 'katex/dist/katex.min.css'
 import { Book } from '../../../../components/learn/Book'
-import { splitChapters } from '../../../../lib/learn-book'
-import { learnConfig, readNote, type Note } from '../../../../lib/learn'
+import { noteTree, splitChapters } from '../../../../lib/learn-book'
+import { isOwner, learnConfig, listNotes, readNote, type Note } from '../../../../lib/learn'
 import { noteFromSlug } from '../../../../lib/learn-links'
 
 type Props = { params: Promise<{ lang: string; slug: string[] }> }
@@ -22,7 +22,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function NotePage(props: Props) {
-  const note = await load(props)
+  const config = learnConfig()
+  // Only the owner sees the other notes; whoever has a link sees that note alone.
+  const [note, notes] = await Promise.all([load(props), config && isOwner(config).then((owner) => (owner ? listNotes(config.secret) : null)).catch(() => null)])
   if (!note) notFound()
-  return <Book title={note.title} pdf={note.pdf} {...splitChapters(note.html)} />
+  const slug = (await props.params).slug.join('/')
+  return <Book key={slug} title={note.title} pdf={note.pdf} {...splitChapters(note.html)} {...(notes ? { library: { root: noteTree(notes), current: slug } } : {})} />
 }

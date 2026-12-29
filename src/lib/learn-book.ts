@@ -24,27 +24,54 @@ export function splitChapters(html: string): { intro: string; chapters: Chapter[
   return { intro: html.slice(0, starts[0]?.at ?? html.length), chapters }
 }
 
-/** Notes in one folder; `folders` is its readable path, empty for the top of the repository. */
-export type NoteGroup = { folders: string[]; notes: { title: string; slug: string }[] }
+/** A folder of the notes repository; `path` is its real path, empty for the top. */
+export type NoteFolder = { name: string; path: string; folders: NoteFolder[]; notes: { title: string; slug: string }[] }
 
-const readable = (part: string): string => (part.charAt(0).toUpperCase() + part.slice(1)).replaceAll('-', ' ')
+const readable = (part: string): string => (part.charAt(0).toUpperCase() + part.slice(1)).replaceAll('-', ' ').replace(/\b(?:ai|ioai|nlp)\b/gi, (word) => word.toUpperCase())
 
-/** Groups notes by folder: the top of the repository first, then A to Z with numbers in counting order. */
-export function groupNotes(notes: { name: string; slug: string }[]): NoteGroup[] {
-  const compare = (a: string, b: string): number => a.localeCompare(b, 'id', { numeric: true })
-  const groups = new Map<string, NoteGroup>()
-  for (const { name, slug } of [...notes].sort((a, b) => compare(a.name, b.name))) {
+/** The notes as a tree of folders, A to Z with numbers in counting order. */
+export function noteTree(notes: { name: string; slug: string }[]): NoteFolder {
+  const root: NoteFolder = { name: '', path: '', folders: [], notes: [] }
+  const byPart = (a: string, b: string): number => a.localeCompare(b, 'id', { numeric: true })
+  for (const { name, slug } of [...notes].sort((a, b) => byPart(a.name, b.name))) {
     const parts = name.split('/')
-    const title = readable(parts.pop() ?? name)
-    const key = parts.join('/')
-    const group = groups.get(key) ?? { folders: parts.map(readable), notes: [] }
-    group.notes.push({ title, slug })
-    groups.set(key, group)
+    const file = parts.pop() ?? name
+    let folder = root
+    for (const part of parts) {
+      const path = folder.path ? `${folder.path}/${part}` : part
+      let next = folder.folders.find((f) => f.path === path)
+      if (!next) {
+        next = { name: readable(part), path, folders: [], notes: [] }
+        folder.folders.push(next)
+      }
+      folder = next
+    }
+    folder.notes.push({ title: readable(file), slug })
   }
-  // Compared folder by folder, so a semester's own notes come before its courses.
-  return [...groups.entries()].sort(([a], [b]) => {
-    const x = a.split('/'), y = b.split('/')
-    for (let i = 0; i < Math.min(x.length, y.length); i++) { const order = compare(x[i] ?? '', y[i] ?? ''); if (order !== 0) return order }
-    return x.length - y.length
-  }).map(([, group]) => group)
+  return root
+}
+
+export const countNotes = (folder: NoteFolder): number => folder.folders.reduce((sum, child) => sum + countNotes(child), folder.notes.length)
+
+/** Keeps the notes whose title and folder names together contain every word. */
+export function filterFolder(folder: NoteFolder, words: string[]): NoteFolder {
+  const left = words.filter((word) => !folder.name.toLowerCase().includes(word))
+  return {
+    ...folder,
+    folders: folder.folders.map((child) => filterFolder(child, left)).filter((child) => countNotes(child) > 0),
+    notes: folder.notes.filter(({ title }) => left.every((word) => title.toLowerCase().includes(word))),
+  }
+}
+
+export type SectionNode = Section & { children: Section[] }
+
+/** Puts each `####` section under the `###` section before it. */
+export function nestSections(sections: Section[]): SectionNode[] {
+  const nodes: SectionNode[] = []
+  for (const section of sections) {
+    const parent = nodes.at(-1)
+    if (section.level > 3 && parent?.level === 3) parent.children.push(section)
+    else nodes.push({ ...section, children: [] })
+  }
+  return nodes
 }
