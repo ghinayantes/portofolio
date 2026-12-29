@@ -1907,14 +1907,18 @@ html[data-view-switch] :is(.compact, .home-full) :nth-child(n + 5) { --view-i: 5
 .learn-list a:hover { text-decoration: underline; text-underline-offset: 0.28em; }
 .learn-list button { flex-shrink: 0; }
 
-/* A note laid out as a book: contents beside the text, one chapter at a time */
+/* A note laid out as a book: as wide as the screen, with its own slim bar in place of the site's header */
+body:has(.book) :is(.site-header, .site-footer, .page-rings, .constellations) { display: none; }
+body:has(.book) #main-content { max-width: none; padding: 0; }
 body:has(.book) .page-in { animation: none; }
-/* On phones the buttons start where they stick, so the open panel never covers them */
-.book { display: grid; gap: 1.5rem 4rem; margin-top: -2rem; }
-.book-tools { position: sticky; top: 5rem; z-index: 20; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.book-tools :is(button, a) { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 44px; padding-inline: 1.125rem; border: 1px solid var(--border); border-radius: 9999px; background: var(--surface); font-size: 0.875rem; font-weight: 500; }
-.book-tools :is(button, a):hover { border-color: var(--text); }
-.book-sidebar { position: fixed; inset: 8.5rem 1.25rem auto; z-index: 30; display: none; max-height: calc(100svh - 10rem); overflow-y: auto; overscroll-behavior: contain; padding: 1rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow-lift); font-size: 0.875rem; line-height: 1.45; scrollbar-width: thin; }
+.book { --bar: 3.5rem; --side: 20rem; min-height: 100svh; }
+.book-bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 0.25rem; height: var(--bar); padding-inline: 0.75rem; border-bottom: 1px solid var(--border); background: var(--bg); }
+.book-bar :is(button, a) { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 0.5rem; min-width: 44px; height: 44px; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; }
+.book-bar :is(button, a):hover { background: var(--muted); }
+.book-bar .book-home { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; }
+.book-bar h1 { flex: 1; min-width: 0; overflow: hidden; color: var(--text2); font-size: 0.9375rem; text-overflow: ellipsis; white-space: nowrap; }
+.book-bar .book-pdf { padding-inline: 0.875rem; }
+.book-sidebar { position: fixed; inset: var(--bar) 0 0; z-index: 20; display: none; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem 1.25rem 3rem; background: var(--bg); font-size: 0.875rem; line-height: 1.45; scrollbar-width: thin; }
 .book[data-sidebar='open'] .book-sidebar { display: block; }
 .book-sidebar input { width: 100%; min-height: 44px; margin-bottom: 1rem; padding-inline: 1rem; border: 1px solid var(--border); border-radius: 9999px; background: var(--surface); font-size: 1rem; }
 .book-sidebar a { display: block; padding-block: 0.375rem; color: var(--text2); overflow-wrap: break-word; transition: color 0.2s; }
@@ -1927,14 +1931,13 @@ body:has(.book) .page-in { animation: none; }
 .book-hits a { color: var(--text); font-weight: 600; }
 .book-hits a span { display: block; color: var(--text2); font-size: 0.8125rem; font-weight: 400; overflow-wrap: anywhere; }
 .book-hits mark { background: color-mix(in srgb, var(--accent) 28%, transparent); color: var(--text); }
-.book-content { min-width: 0; width: 100%; max-width: 46rem; }
+.book-content { max-width: 58rem; margin-inline: auto; padding: 2.5rem 1.25rem 5rem; }
 .book-content .learn-title { margin-bottom: 1.5rem; }
-.book-name { margin-bottom: 0.5rem; color: var(--text2); font-size: 0.875rem; }
-.book .readme-content { max-width: none; font-size: 1rem; }
-.book .readme-content :is(h2, h3, h4) { scroll-margin-top: 4rem; }
+.book .readme-content { max-width: none; font-size: 1.0625rem; line-height: 1.75; }
+.book .readme-content :is(h2, h3, h4) { scroll-margin-top: 0; }
 .book .readme-content [data-level='2'] { margin: 0 0 2rem; padding: 0; border: 0; font-family: var(--font-display); font-size: clamp(2.25rem, 6vw, 3.25rem); font-weight: 400; line-height: 1.1; }
-.book .readme-content [data-level='3'] { margin-top: 3rem; font-size: 1.375rem; }
-.book .readme-content [data-level='4'] { margin-top: 2rem; font-size: 1.0625rem; }
+.book .readme-content [data-level='3'] { margin-top: 3.25rem; font-size: 1.5rem; }
+.book .readme-content [data-level='4'] { margin-top: 2.25rem; font-size: 1.1875rem; }
 .book .readme-content [data-level='2'] + [data-level='3'], .book .readme-content [data-level='3'] + [data-level='4'] { margin-top: 1.25rem; }
 .book-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 4rem; }
 .book-turn a { padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); font-weight: 500; line-height: 1.4; transition: border-color 0.2s; }
@@ -1942,12 +1945,10 @@ body:has(.book) .page-in { animation: none; }
 .book-turn span { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; color: var(--text2); font-size: 0.8125rem; font-weight: 400; }
 .book-turn [rel='next'] { grid-column: 2; text-align: right; }
 .book-turn [rel='next'] span { justify-content: flex-end; }
+@media (max-width: 639px) { .book-bar .book-pdf { padding: 0; } .book-bar .book-pdf span { display: none; } }
 @media (min-width: 1080px) {
-  .book { grid-template-columns: 17rem minmax(0, 1fr); align-items: start; margin-top: 0; padding-top: 5rem; }
-  .book-tools { position: static; grid-column: 1 / -1; }
-  .book-sidebar { position: sticky; inset: auto; top: 6rem; z-index: auto; max-height: calc(100svh - 7rem); padding: 0.25rem 0.75rem 1rem 0.25rem; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .book-sidebar { right: auto; width: var(--side); border-right: 1px solid var(--border); }
   .book:not([data-sidebar='closed']) .book-sidebar { display: block; }
-  .book[data-sidebar='closed'] { grid-template-columns: minmax(0, 1fr); }
-  .book[data-sidebar='closed'] .book-content { margin-inline: auto; }
-  .book .readme-content :is(h2, h3, h4) { scroll-margin-top: 1rem; }
+  .book:not([data-sidebar='closed']) .book-content { margin-inline: max(var(--side), calc((100% + var(--side) - 58rem) / 2)) auto; }
+  .book-content { padding-inline: 3rem; }
 }

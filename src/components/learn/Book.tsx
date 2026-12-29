@@ -1,7 +1,8 @@
 'use client'
 
 import { memo, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactElement } from 'react'
-import { FaArrowLeft, FaArrowRight, FaBars, FaFilePdf } from 'react-icons/fa6'
+import { FaArrowLeft, FaArrowRight, FaBars, FaFilePdf, FaMoon, FaSun } from 'react-icons/fa6'
+import Link from 'next/link'
 import { flushSync } from 'react-dom'
 import { useSettings } from '../../context/Settings'
 import type { Chapter } from '../../lib/learn-book'
@@ -54,7 +55,7 @@ const Content = memo(function Content({ html }: { html: string }) {
 
 /** A note laid out as a book: chapters in a sidebar, one chapter at a time, search, and links between chapters. The address hash holds the place. */
 export function Book({ title, intro, chapters, pdf }: { title: string; intro: string; chapters: Chapter[]; pdf?: string }): ReactElement {
-  const { t } = useSettings()
+  const { lang, theme, toggleTheme, toggleLang, t } = useSettings()
   const [place, setPlace] = useState<Place>(START)
   const [section, setSection] = useState('')
   // Undefined: open on wide screens, closed on narrow ones.
@@ -148,9 +149,13 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
 
   return (
     <div className="book" ref={root} data-sidebar={sidebar === undefined ? undefined : sidebar ? 'open' : 'closed'} data-lenis-prevent>
-      <div className="book-tools">
-        <button type="button" aria-controls="book-sidebar" onClick={() => setSidebar((open) => !(open ?? window.matchMedia(WIDE).matches))}><FaBars aria-hidden="true" />{contents}</button>
-        {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer"><FaFilePdf aria-hidden="true" />{t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })}</a>}
+      <div className="book-bar">
+        <button type="button" aria-label={contents} title={contents} aria-controls="book-sidebar" onClick={() => setSidebar((open) => !(open ?? window.matchMedia(WIDE).matches))}><FaBars aria-hidden="true" /></button>
+        <Link href={`/${lang}`} className="book-home" aria-label={t({ en: 'Back to the portfolio', id: 'Kembali ke portofolio' })} title={t({ en: 'Back to the portfolio', id: 'Kembali ke portofolio' })}>G.</Link>
+        <h1>{title}</h1>
+        {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer" className="book-pdf" aria-label={t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })}><FaFilePdf aria-hidden="true" /><span>{t({ en: 'Open the full PDF', id: 'Buka PDF utuh' })}</span></a>}
+        <button type="button" aria-label={t({ en: 'Switch to Indonesian', id: 'Ganti ke bahasa Inggris' })} onClick={toggleLang}>{lang === 'id' ? 'EN' : 'ID'}</button>
+        <button type="button" aria-label={t({ en: 'Change theme', id: 'Ganti tema' })} onClick={(e) => toggleTheme(e.clientX, e.clientY)}>{theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}</button>
       </div>
 
       <div ref={nav} id="book-sidebar" className="book-sidebar">
@@ -178,8 +183,10 @@ export function Book({ title, intro, chapters, pdf }: { title: string; intro: st
       </div>
 
       <div className="book-content">
-        <h1 className={place.chapter === 0 ? 'learn-title' : 'book-name'}>{title}</h1>
-        <section data-chapter={0} data-title={title} hidden={place.chapter !== 0}><Content html={intro} /></section>
+        <section data-chapter={0} data-title={title} hidden={place.chapter !== 0}>
+          <p className="learn-title">{title}</p>
+          <Content html={intro} />
+        </section>
         {chapters.map((chapter, i) => <section key={chapter.id} data-chapter={i + 1} data-title={chapter.title} hidden={place.chapter !== i + 1}><Content html={chapter.html} /></section>)}
         <nav className="book-turn" aria-label={t({ en: 'Chapters', id: 'Pindah bab' })}>
           {previous && <a href={`#${previous.id}`} rel="prev"><span><FaArrowLeft aria-hidden="true" />{t({ en: 'Previous', id: 'Sebelumnya' })}</span>{previous.title}</a>}
