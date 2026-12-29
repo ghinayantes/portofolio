@@ -2,7 +2,7 @@ import { localized, pair, type Localized, type Pair } from './nav'
 
 export type Project = { title: Localized; desc: Pair; tags: Localized[]; links: Localized[]; linkHrefs?: string[]; image?: string; status?: Pair; wip?: boolean; slug?: string; date?: string; featured?: boolean; tech?: string[]; state?: 'completed' | 'in-progress' }
 /** `logo` = image path in /public (e.g. '/logos/hmif.png'); `mono` = short monogram shown when no logo is set. */
-export type Entry = { title: Localized; when: Pair; desc: Pair; current?: boolean; logo?: string; mono?: string }
+export type Entry = { title: Localized; when: Pair; desc: Pair; current?: boolean; logo?: string; mono?: string; gpa?: Pair }
 export type Note = { meta: Pair; title: Localized; desc: Pair }
 /** Certificate with optional image (falls back to a gradient + medal). */
 export type Certificate = Note & { image?: string }
@@ -67,7 +67,7 @@ export const organizations: Entry[] = [
 ]
 
 export const education: Entry[] = [
-  { title: pair('Bachelor of Science - Informatics, Institut Teknologi Bandung', 'Sarjana Informatika, Institut Teknologi Bandung'), when: pair('2025 – Present', '2025 – Sekarang'), desc: pair('Focus: software engineering, machine learning, and data science.', 'Fokus: rekayasa perangkat lunak, machine learning, dan data science.'), current: true },
+  { title: pair('Bachelor of Science - Informatics, Institut Teknologi Bandung', 'Sarjana Informatika, Institut Teknologi Bandung'), when: pair('2025 – Present', '2025 – Sekarang'), desc: pair('Focus: software engineering, machine learning, and data science.', 'Fokus: rekayasa perangkat lunak, machine learning, dan data science.'), current: true, gpa: pair('GPA 3.89/4.00', 'IPK 3,89/4,00') },
   { title: 'SMAN 1 Padang Panjang', when: pair('2022 – 2025', '2022 – 2025'), desc: pair('Focus: Science', 'Fokus: Ilmu Pengetahuan Alam'), current: false },
 ]
 

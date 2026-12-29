@@ -160,7 +160,7 @@ export function HomeCompact(): ReactElement {
       return row('organizations', i, t(o.when), entry(role, organization, t(o.desc)))
     }),
     awards: awards.map((a, i) => row('awards', i, t(a.meta), entry(localized(a.title, lang), a.org && t(a.org), t(a.desc)))),
-    education: education.map((e, i) => row('education', i, t(e.when), entry(localized(e.title, lang), undefined, t(e.desc)))),
+    education: education.map((e, i) => row('education', i, t(e.when), entry(localized(e.title, lang), undefined, <>{t(e.desc)}{e.gpa && <><p className="compact-gpa">{t(e.gpa)}</p><p className="compact-links"><Link to="/education#education-transcript-title">{id ? 'Lihat transkrip lengkap' : 'View full transcript'}</Link></p></>}</>))),
   }
 
   return (

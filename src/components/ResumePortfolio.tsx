@@ -85,6 +85,7 @@ export default function ResumePortfolio() {
             title={localized(entry.title, lang)}
             date={localized(entry.when, lang)}
             description={localized(entry.desc, lang)}
+            bullets={entry.gpa && [localized(entry.gpa, lang)]}
           />
         ))}
       </ResumeSection>

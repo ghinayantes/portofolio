@@ -288,6 +288,7 @@ export const Timeline = ({ items, logos = false }: { items: Entry[]; logos?: boo
               <span className="tl-year">{localized(e.when, lang)}</span>
               <h3 className="font-display text-lg font-semibold">{title}</h3>
               <p className="mt-1 text-fg2">{localized(e.desc, lang)}</p>
+              {e.gpa && <p className="mt-2 font-medium">{localized(e.gpa, lang)}</p>}
             </div>
           )}
         </li>

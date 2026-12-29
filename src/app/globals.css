@@ -1566,6 +1566,9 @@ html[data-view='compact'] body:has(.compact) :is(.site-header, .site-footer, .pa
 .compact-desc ul { display: grid; gap: 0.25rem; padding-left: 1.125rem; list-style: disc; }
 .compact-desc ul li::marker { color: var(--text2); }
 .compact-desc p, .compact-project .compact-desc + p { margin-top: 0.375rem; }
+/* Keeps the transcript heading clear of the fixed header when linked to */
+#education-transcript-title { scroll-margin-top: 8rem; }
+.compact li .compact-gpa { color: var(--text); font-size: 0.9375rem; font-weight: 600; }
 .compact #compact-skills li { padding-block: 0.375rem; }
 .compact li .compact-skills { color: var(--text); font-size: 0.9375rem; }
 .compact-highlights { display: grid; margin-top: 1.5rem; padding-left: 1.125rem; list-style: disc; font-size: 0.9375rem; }
