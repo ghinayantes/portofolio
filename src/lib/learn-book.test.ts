@@ -39,6 +39,11 @@ test('keeps empty folders and finds them by name', () => {
   assert.equal(filterFolder(root, ['x']).folders.length, 0)
 })
 
+test('reads numbers and abbreviations in file names', () => {
+  const names = ['uts', '10-java', '2-matriks-dan-spl', '3-spl', 'kuis-1']
+  assert.deepEqual(noteTree({ notes: names.map((name) => ({ name, slug: name })), folders: [] }).notes.map(({ title }) => title), ['2. Matriks dan SPL', '3. SPL', '10. Java', 'Kuis 1', 'UTS'])
+})
+
 test('nests subsections under their section', () => {
   const at = (id: string, level: number) => ({ id, title: id, level })
   assert.deepEqual(nestSections([at('a', 4), at('b', 3), at('c', 4), at('d', 3)]).map(({ id, children }) => [id, children.map((c) => c.id)]), [['a', []], ['b', ['c']], ['d', []]])

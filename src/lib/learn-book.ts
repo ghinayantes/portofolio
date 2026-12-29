@@ -27,7 +27,8 @@ export function splitChapters(html: string): { intro: string; chapters: Chapter[
 /** A folder of the notes repository; `path` is its real path, empty for the top. */
 export type NoteFolder = { name: string; path: string; folders: NoteFolder[]; notes: { title: string; slug: string }[] }
 
-const readable = (part: string): string => (part.charAt(0).toUpperCase() + part.slice(1)).replaceAll('-', ' ').replace(/\b(?:ai|ioai|nlp)\b/gi, (word) => word.toUpperCase())
+// `2-matriks-dan-spl` reads "2. Matriks dan SPL".
+const readable = (part: string): string => part.replaceAll('-', ' ').replace(/^(\d+) (?=\D)/, '$1. ').replace(/^(?:\d+\. )?\p{L}/u, (start) => start.toUpperCase()).replace(/\b(?:ai|ioai|nlp|spl|svd|lu|qr|uts|uas)\b/gi, (word) => word.toUpperCase()).replace(/\b(?:euclidean|java)\b/g, (word) => word.charAt(0).toUpperCase() + word.slice(1))
 
 // Folder names that cannot be worked out from their path.
 const FOLDER_NAMES: Record<string, string> = { 'data-ai': 'Data & AI', 'sosio-informatika-dan-profesionalisme': 'Sosio-informatika dan Profesionalisme' }
