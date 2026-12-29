@@ -31,7 +31,7 @@ export type NoteFolder = { name: string; path: string; folders: NoteFolder[]; no
 const readable = (part: string): string => part.replaceAll('-', ' ').replace(/^(\d+) (?=\D)/, '$1. ').replace(/^(?:\d+\. )?\p{L}/u, (start) => start.toUpperCase()).replace(/\b(?:ai|ioai|nlp|spl|svd|lu|qr|uts|uas)\b/gi, (word) => word.toUpperCase()).replace(/\b(?:euclidean|java)\b/g, (word) => word.charAt(0).toUpperCase() + word.slice(1))
 
 // Folder names that cannot be worked out from their path.
-const FOLDER_NAMES: Record<string, string> = { 'data-ai': 'Data & AI', 'sosio-informatika-dan-profesionalisme': 'Sosio-informatika dan Profesionalisme' }
+const FOLDER_NAMES: Record<string, string> = { 'data-ai': 'Data & AI', 'hmif-academy': 'HMIF Academy', 'sosio-informatika-dan-profesionalisme': 'Sosio-informatika dan Profesionalisme' }
 const folderName = (part: string): string => FOLDER_NAMES[part] ?? part.split('-').map((word) => (word === 'dan' ? word : word.charAt(0).toUpperCase() + word.slice(1))).join(' ')
 
 /** The notes as a tree of folders, A to Z with numbers in counting order. `folders` adds paths that may hold no notes yet. */
