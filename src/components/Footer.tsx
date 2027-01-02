@@ -19,7 +19,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <p className="mt-10 border-t border-line pt-6 font-mono text-xs">© {new Date().getFullYear()} {SITE.name}</p>
+        <p className="mt-10 border-t border-line pt-6 font-mono text-xs">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> {SITE.name}</p>
       </div>
     </footer>
   )

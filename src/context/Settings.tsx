@@ -28,7 +28,10 @@ export function SettingsProvider({ lang, children }: { lang: Lang; children: Rea
   // sync React state with whatever the init script applied
   useEffect(() => {
     setThemeState(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
-    setViewState(document.documentElement.dataset.view === 'full' ? 'full' : 'compact')
+    const root = document.documentElement
+    // If React had to rebuild the page, <html> lost the attribute, and the full site's header would show above the compact page.
+    root.dataset.view ??= hasCompactView(window.location.pathname) ? 'compact' : 'full'
+    setViewState(root.dataset.view === 'full' ? 'full' : 'compact')
   }, [])
 
   // Reaching a page that only the full site has (Back button, 404 links) means the visitor is on the full site from there on.
