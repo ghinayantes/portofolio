@@ -28,7 +28,7 @@ export function splitChapters(html: string): { intro: string; chapters: Chapter[
 export type NoteFolder = { name: string; path: string; folders: NoteFolder[]; notes: { title: string; slug: string }[] }
 
 // `2-matriks-dan-spl` reads "2. Matriks dan SPL".
-const readable = (part: string): string => part.replaceAll('-', ' ').replace(/^(\d+) (?=\D)/, '$1. ').replace(/^(?:\d+\. )?\p{L}/u, (start) => start.toUpperCase()).replace(/\b(?:ai|ioai|nlp|spl|svd|lu|qr|uts|uas)\b/gi, (word) => word.toUpperCase()).replace(/\b(?:euclidean|java)\b/g, (word) => word.charAt(0).toUpperCase() + word.slice(1))
+const readable = (part: string): string => part.replaceAll('-', ' ').replace(/^(\d+) (?=\D)/, '$1. ').replace(/^(?:\d+\. )?\p{L}/u, (start) => start.toUpperCase()).replace(/\b(?:adt|ai|c|ioai|llm|nlp|spl|svd|lu|qr|uts|uas)\b/gi, (word) => word.toUpperCase()).replace(/\b(?:euclidean|java)\b/g, (word) => word.charAt(0).toUpperCase() + word.slice(1))
 
 // Folder names that cannot be worked out from their path.
 const FOLDER_NAMES: Record<string, string> = { 'data-ai': 'Data & AI', 'hmif-academy': 'HMIF Academy', 'sosio-informatika-dan-profesionalisme': 'Sosio-informatika dan Profesionalisme' }
