@@ -1,5 +1,5 @@
-/** Pages that come in both layouts: the home page and each project page. Every other page belongs to the full site. */
-export const COMPACT_PATH = /^\/(?:en|id)(?:\/project\/[^/]+)?\/?$/
+/** Pages that come in both layouts: the home page, each project page and education (the compact home links to its transcript). Every other page belongs to the full site. */
+export const COMPACT_PATH = /^\/(?:en|id)(?:\/project\/[^/]+|\/education)?\/?$/
 export const hasCompactView = (pathname: string): boolean => COMPACT_PATH.test(pathname)
 
 /**

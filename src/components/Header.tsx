@@ -44,7 +44,7 @@ export default function Header() {
   const ref = useRef<HTMLElement>(null)
   const pathname = usePathname()
   const router = useRouter()
-  /** Home and project pages switch in place; the other pages have no compact version, so switching from them goes home. */
+  /** Home, project and education pages switch in place; the other pages have no compact version, so switching from them goes home. */
   const openCompact = (e: ReactMouseEvent<HTMLButtonElement>) => {
     setView('compact', e.currentTarget, hasCompactView(pathname) ? undefined : () => router.push(`/${lang}`))
   }

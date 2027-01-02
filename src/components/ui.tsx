@@ -1,6 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { CompactPage } from './CompactPage'
 import { LocLink as Link } from './LocLink'
 import { NAV, type NavItem } from '../data/nav'
 import { useSettings } from '../context/Settings'
@@ -13,8 +14,9 @@ export const Section = ({ title, children }: { title: string; children: ReactNod
 )
 
 export function PageShell({ item, gi, children, compact, stats }: { item: NavItem; gi: number; children: ReactNode; compact?: boolean; stats?: ReactNode }) {
-  const { t, lang } = useSettings()
+  const { t, lang, view } = useSettings()
   if (item.key === 'portfolio') return <>{children}</>
+  if (item.key === 'education' && view === 'compact') return <CompactPage title={t(item.title)} back="compact-education">{children}</CompactPage>
   if (compact) {
     return (
       <div>

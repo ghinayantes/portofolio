@@ -4,12 +4,12 @@ import { test } from 'node:test'
 const modUrl = new URL('./view.ts', import.meta.url).href
 const mod = await import(modUrl) as { hasCompactView: (pathname: string) => boolean; VIEW_INIT: string }
 
-test('home and project pages have a compact layout', () => {
-  for (const path of ['/en', '/id', '/en/', '/en/project/savebite', '/id/project/sos/']) assert.equal(mod.hasCompactView(path), true, path)
+test('home, project and education pages have a compact layout', () => {
+  for (const path of ['/en', '/id', '/en/', '/en/project/savebite', '/id/project/sos/', '/en/education']) assert.equal(mod.hasCompactView(path), true, path)
 })
 
 test('every other page belongs to the full site', () => {
-  for (const path of ['/en/project', '/id/about', '/en/hire', '/en/project/a/b', '/']) assert.equal(mod.hasCompactView(path), false, path)
+  for (const path of ['/en/project', '/id/about', '/en/hire', '/en/project/a/b', '/en/education/a', '/']) assert.equal(mod.hasCompactView(path), false, path)
 })
 
 /** Runs the pre-paint script against stand-ins for the browser globals and returns the layout it picked. */

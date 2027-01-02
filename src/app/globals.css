@@ -1534,9 +1534,9 @@ article.card > .thumb { border-radius: 8px; }
 
 /* Compact view: home becomes one column to scroll beside a frame that follows it (HomeCompact.tsx).
    data-view is set before paint by the script in layout.tsx; the server sends the compact home, which stays hidden for a visitor who picked the full one until React swaps it. */
-html[data-view='full'] .compact { visibility: hidden; }
-html[data-view='compact'] body:has(.compact) :is(.site-header, .site-footer, .page-rings) { display: none; }
-#main-content:has(.compact) { padding-block: 1.25rem 6rem; }
+html[data-view='full'] :is(.compact, .compact-page) { visibility: hidden; }
+html[data-view='compact'] body:has(.compact, .compact-page) :is(.site-header, .site-footer, .page-rings, .page-grid) { display: none; }
+#main-content:has(.compact, .compact-page) { padding-block: 1.25rem 6rem; }
 .compact { line-height: 1.6; }
 .compact-text { max-width: 42rem; margin-inline: auto; }
 .compact-side { display: none; }
@@ -1651,6 +1651,10 @@ html[data-view='compact'] body:has(.compact) :is(.site-header, .site-footer, .pa
   .compact-top .compact-bar .compact-open { padding-inline: 0.875rem; }
   .compact-top .compact-open span { display: none; }
 }
+/* A full-site page in the compact layout (CompactPage.tsx) */
+.compact-page > h1 { max-width: 80rem; margin: 2.5rem auto 2rem; font-family: var(--font-display); font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); line-height: 1.05; }
+/* Lands with the section above it scrolled out from under the bar */
+.compact-page #education-transcript-title { scroll-margin-top: 3.5rem; }
 @media (min-width: 360px) { .compact-top .compact-open { white-space: nowrap; } }
 @media (max-width: 1023px) { .compact-detail { max-width: 42rem; margin-inline: auto; } }
 @media (min-width: 1024px) {
