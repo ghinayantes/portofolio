@@ -33,6 +33,9 @@ const ICONS: [RegExp, IconType][] = [
 ]
 const iconOf = (path: string): IconType => ICONS.find(([name]) => name.test(path.split('/').at(-1) ?? ''))?.[1] ?? FaFolder
 
+/** Semesters whose remaining courses are left out of the archive on purpose. */
+const INCOMPLETE = ['kuliah/semester-1']
+
 /** A folder that only holds folders of folders, such as the one with all semesters. */
 const isShelf = (folder: NoteFolder): boolean => folder.notes.length === 0 && folder.folders.some((child) => child.folders.length > 0 && child.notes.length === 0)
 
@@ -181,6 +184,7 @@ export function NoteHub({ root, signOut }: { root: NoteFolder; signOut: ReactNod
             <nav className="hub-trail" aria-label={t({ en: 'Location', id: 'Lokasi' })}><a href={base} onClick={go('')}>{t({ en: 'Home', id: 'Beranda' })}</a>{trail.slice(0, -1).map((step) => <a key={step.path} href={hrefOf(step.path)} onClick={go(step.path)}>{step.name}</a>)}</nav>
             <h1 className="learn-title">{folder.name}</h1>
             <p className="learn-info">{amount(countNotes(folder))}</p>
+            {INCOMPLETE.includes(folder.path) && <p className="learn-info">{t({ en: 'The other courses from this semester are not in the archive because they are less relevant and not essential to keep.', id: 'Mata kuliah lain di semester ini tidak dimasukkan ke arsip karena kurang relevan dan tidak terlalu penting untuk disimpan.' })}</p>}
             {folder.notes.length > 0 ? shelf(folder, '') : <section className="hub-section">{cards(folder.folders)}</section>}
           </>
         ) : (
