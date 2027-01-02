@@ -9,6 +9,7 @@ import { useSettings } from '../../context/Settings'
 import { SITE } from '../../data/site'
 import { allNotes, countNotes, filterFolder, folderTrail, noteKey, readRecent, type NoteFolder } from '../../lib/learn-book'
 import { CopyLink } from './CopyLink'
+import { NoteTitle } from './NoteTitle'
 
 type Note = NoteFolder['notes'][number]
 type Group = { folder: NoteFolder; cards: NoteFolder[] }
@@ -88,7 +89,7 @@ export function NoteHub({ root, signOut }: { root: NoteFolder; signOut: ReactNod
     <ul className="hub-rows">
       {list.map(({ title, slug }) => (
         <li key={slug} className="note-row">
-          <Link href={`${base}/${slug}`} prefetch={false}><FaFileLines aria-hidden="true" /><span>{title}</span></Link>
+          <Link href={`${base}/${slug}`} prefetch={false}><FaFileLines aria-hidden="true" /><NoteTitle>{title}</NoteTitle></Link>
           <CopyLink path={`${base}/${slug}`} label={t({ en: 'Copy link', id: 'Salin link' })} done={t({ en: 'Copied', id: 'Tersalin' })} failed={t({ en: 'Copy failed', id: 'Gagal menyalin' })} />
         </li>
       ))}
@@ -158,7 +159,7 @@ export function NoteHub({ root, signOut }: { root: NoteFolder; signOut: ReactNod
         {opened.length > 0 && (
           <nav aria-labelledby="hub-recent">
             <p id="hub-recent">{t({ en: 'Last opened', id: 'Terakhir dibuka' })}</p>
-            <ul>{opened.map(({ note }) => <li key={note.slug}><div className="hub-item"><Link href={`${base}/${note.slug}`} prefetch={false} title={note.title}><FaFileLines aria-hidden="true" /><span>{note.title}</span></Link></div></li>)}</ul>
+            <ul>{opened.map(({ note }) => <li key={note.slug}><div className="hub-item"><Link href={`${base}/${note.slug}`} prefetch={false} title={note.title}><FaFileLines aria-hidden="true" /><NoteTitle>{note.title}</NoteTitle></Link></div></li>)}</ul>
           </nav>
         )}
         <div className="hub-foot">
