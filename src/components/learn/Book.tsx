@@ -116,7 +116,8 @@ export function Book({ title, intro, chapters, pdf, library }: { title: string; 
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', onScroll) }
   }, [place])
 
-  // Keep the current entry visible in a long sidebar.
+  // Keep the current entry visible in a long sidebar. The list of all notes does not follow the reading position, so it stays where it was scrolled.
+  const following = browsing ? '' : `${place.chapter}:${section}`
   useEffect(() => {
     const list = nav.current
     const current = list && [...list.querySelectorAll<HTMLElement>('[aria-current]')].at(-1)
@@ -124,7 +125,7 @@ export function Book({ title, intro, chapters, pdf, library }: { title: string; 
     const box = list.getBoundingClientRect()
     const item = current.getBoundingClientRect()
     if (item.top < box.top + 40 || item.bottom > box.bottom - 40) list.scrollTop += item.top - box.top - box.height / 3
-  }, [place, section, sidebar, browsing])
+  }, [following, sidebar, browsing])
 
   const previousId = previous?.id
   const nextId = next?.id
