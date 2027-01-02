@@ -8,3 +8,6 @@ export const hasCompactView = (pathname: string): boolean => COMPACT_PATH.test(p
  */
 export const VIEW_INIT = `(function(){var v='compact';try{v=sessionStorage.getItem('view')||(document.referrer.indexOf(location.origin+'/')===0&&localStorage.getItem('view'))||v}catch(e){}
 v=v==='full'||!${COMPACT_PATH}.test(location.pathname)?'full':'compact';document.documentElement.dataset.view=v;try{sessionStorage.setItem('view',v)}catch(e){}})();`
+
+/** Window event: stop any scroll in progress at the top of the page. */
+export const SCROLL_TOP = 'scroll-top'

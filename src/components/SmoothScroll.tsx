@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
+import { SCROLL_TOP } from '../lib/view'
 
 /** Lenis smooth scrolling for pointer devices. Touch devices keep native scrolling; add data-lenis-prevent to inner scroll areas. */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
@@ -18,6 +19,13 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     const loop = (t: number) => { l.raf(t); raf = requestAnimationFrame(loop) }
     raf = requestAnimationFrame(loop)
     return () => { cancelAnimationFrame(raf); l.destroy(); lenis.current = null }
+  }, [])
+
+  // Switching layouts returns to the top; without this, a scroll still gliding would carry the new page back down.
+  useEffect(() => {
+    const toTop = (): void => { lenis.current?.scrollTo(0, { immediate: true, force: true }) }
+    window.addEventListener(SCROLL_TOP, toTop)
+    return () => window.removeEventListener(SCROLL_TOP, toTop)
   }, [])
 
   useEffect(() => {

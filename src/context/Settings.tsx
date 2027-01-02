@@ -6,12 +6,12 @@ import { usePathname } from 'next/navigation'
 import type { Pair } from '../data/nav'
 import { switchLangPath } from '../lib/i18n'
 import type { Lang } from '../lib/i18n'
-import { hasCompactView } from '../lib/view'
+import { playMorph } from '../lib/morph'
+import { SCROLL_TOP, hasCompactView } from '../lib/view'
 
 type Theme = 'dark' | 'light'
 export type View = 'full' | 'compact'
-type ViewTransition = { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void>; skipTransition: () => void }
-type DocumentWithViewTransition = Document & { startViewTransition?: (callback: () => void | Promise<void>) => ViewTransition }
+type DocumentWithViewTransition = Document & { startViewTransition?: (callback: () => void) => unknown }
 type Ctx = { theme: Theme; lang: Lang; t: (p: Pair) => string; toggleTheme: (x?: number, y?: number) => void; toggleLang: () => void; view: View; setView: (next: View, from?: Element, navigate?: () => void) => void }
 const pause = (ms: number): Promise<void> => new Promise((resolve) => { window.setTimeout(resolve, ms) })
 const SettingsCtx = createContext<Ctx | null>(null)
@@ -23,6 +23,7 @@ export function SettingsProvider({ lang, children }: { lang: Lang; children: Rea
   const pathname = usePathname()
   // timer for the theme-animating window (see toggleTheme below)
   const animTimer = useRef<number | undefined>(undefined)
+  const switching = useRef(false)
   useEffect(() => () => window.clearTimeout(animTimer.current), [])
 
   // sync React state with whatever the init script applied
@@ -94,49 +95,31 @@ export function SettingsProvider({ lang, children }: { lang: Lang; children: Rea
         root.dataset.view = next
         try { sessionStorage.setItem('view', next) } catch { /* ignore */ }
         flushSync(() => setViewState(next))
-        if (navigate) navigate()
-        else window.scrollTo({ top: 0, behavior: 'instant' })
+        if (navigate) { navigate(); return }
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        window.dispatchEvent(new Event(SCROLL_TOP))
       }
-      const doc = document as DocumentWithViewTransition
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (!doc.startViewTransition || reduce) { apply(); return }
+      if (switching.current) return
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return }
 
-      // The page opens out of, or is drawn into, the button that was pressed.
-      const box = from?.getBoundingClientRect()
-      root.style.setProperty('--view-x', `${box ? box.left + box.width / 2 : window.innerWidth / 2}px`)
-      root.style.setProperty('--view-y', `${box ? box.top + box.height / 2 : 0}px`)
-      root.style.setProperty('--view-px', '0')
-      root.style.setProperty('--view-py', '0')
-      // Names the shared elements (photo, name, bio) while the pages morph; see "Switching views" in globals.css.
+      switching.current = true
+      const visible = (selector: string): Element | null => [...document.querySelectorAll(selector)].find((el) => el.getClientRects().length > 0) ?? null
+      const photo = next === 'full' ? '.home-full .blob, .project-full img' : '.compact-frame img, .compact-shot img'
+      // The button, photo and texts turn into their counterparts of the other layout.
       root.dataset.viewSwitch = next
-
-      const transition = doc.startViewTransition(async () => {
+      void playMorph(next, async () => {
         apply()
-        // Wait for the other page when navigating, then for its portrait, but never hold the screen for long.
-        const target = next === 'full' ? '.home-full .blob img, .project-full img' : '.compact-frame img, .compact-shot img'
-        for (let waited = 0; navigate && !document.querySelector(target) && waited < 1500; waited += 25) await pause(25)
-        await Promise.race([document.querySelector<HTMLImageElement>(target)?.decode().catch(() => undefined), pause(350)])
-      })
-      // While it plays the photo leans toward the pointer (-1 to 1 on each axis); pressing, scrolling or Escape skips to the end.
-      const lean = (e: PointerEvent): void => {
-        root.style.setProperty('--view-px', ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3))
-        root.style.setProperty('--view-py', ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3))
-      }
-      const skip = (): void => transition.skipTransition()
-      const onKey = (e: KeyboardEvent): void => { if (e.key === 'Escape') skip() }
-      window.addEventListener('pointermove', lean)
-      window.addEventListener('pointerdown', skip)
-      window.addEventListener('wheel', skip, { passive: true })
-      window.addEventListener('keydown', onKey)
-      const done = (): void => {
+        // Wait for the other page when navigating, then for its picture, but never hold the screen for long.
+        for (let waited = 0; navigate && !document.querySelector(photo) && waited < 1500; waited += 25) await pause(25)
+        document.querySelectorAll('.page-in').forEach((el) => el.getAnimations().forEach((a) => a.finish()))
+        const picture = visible(photo)
+        const image = picture instanceof HTMLImageElement ? picture : picture?.querySelector('img')
+        // The new page also starts its own work here, while the screen stands still, so it does not disturb the motion.
+        await Promise.all([pause(50), Promise.race([image?.decode().catch(() => undefined), pause(150)])])
+      }).finally(() => {
+        switching.current = false
         delete root.dataset.viewSwitch
-        window.removeEventListener('pointermove', lean)
-        window.removeEventListener('pointerdown', skip)
-        window.removeEventListener('wheel', skip)
-        window.removeEventListener('keydown', onKey)
-      }
-      transition.ready.catch(() => undefined) // rejects when skipped early
-      transition.finished.then(done, done)
+      })
     },
     t: (p) => p[lang],
     toggleTheme: (x?: number, y?: number) => {
