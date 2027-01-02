@@ -59,6 +59,34 @@ export function noteTree({ notes, folders }: { notes: { name: string; slug: stri
 
 export const countNotes = (folder: NoteFolder): number => folder.folders.reduce((sum, child) => sum + countNotes(child), folder.notes.length)
 
+/** The folders from the top down to `path`; empty when there is no such folder. */
+export function folderTrail(root: NoteFolder, path: string): NoteFolder[] {
+  const next = root.folders.find((child) => path === child.path || path.startsWith(`${child.path}/`))
+  if (!next) return []
+  if (next.path === path) return [next]
+  const rest = folderTrail(next, path)
+  return rest.length > 0 ? [next, ...rest] : []
+}
+
+/** Every note with the folder it is in. */
+export const allNotes = (folder: NoteFolder): { note: NoteFolder['notes'][number]; folder: NoteFolder }[] => [...folder.notes.map((note) => ({ note, folder })), ...folder.folders.flatMap(allNotes)]
+
+/** A note's slug without its secret code, so the code is not kept in the browser. */
+export const noteKey = (slug: string): string => slug.replace(/-[0-9a-f]{24}$/, '')
+
+const RECENT = 'learn-recent'
+/** Keys of the notes opened last in this browser, newest first. */
+export function readRecent(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(RECENT) ?? '[]')
+    return Array.isArray(saved) ? saved.filter((key) => typeof key === 'string') : []
+  } catch { return [] }
+}
+export function saveRecent(slug: string): void {
+  const key = noteKey(slug)
+  try { localStorage.setItem(RECENT, JSON.stringify([key, ...readRecent().filter((other) => other !== key)].slice(0, 5))) } catch { /* Storage is off: nothing to remember. */ }
+}
+
 /** Keeps the notes and folders whose name, together with the folders above, contains every word. */
 export function filterFolder(folder: NoteFolder, words: string[]): NoteFolder {
   const left = words.filter((word) => !folder.name.toLowerCase().includes(word))

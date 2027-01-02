@@ -5,7 +5,7 @@ import { FaArrowLeft, FaArrowRight, FaBars, FaChevronRight, FaFilePdf, FaMoon, F
 import Link from 'next/link'
 import { flushSync } from 'react-dom'
 import { useSettings } from '../../context/Settings'
-import { nestSections, type Chapter, type NoteFolder } from '../../lib/learn-book'
+import { nestSections, saveRecent, type Chapter, type NoteFolder } from '../../lib/learn-book'
 import { NoteList } from './NoteList'
 
 type Entry = { id: string; place: string; text: string }
@@ -126,6 +126,10 @@ export function Book({ title, intro, chapters, pdf, library }: { title: string; 
     const item = current.getBoundingClientRect()
     if (item.top < box.top + 40 || item.bottom > box.bottom - 40) list.scrollTop += item.top - box.top - box.height / 3
   }, [following, sidebar, browsing])
+
+  // Only the owner gets the library, so only the owner's reading is remembered.
+  const reading = library?.current
+  useEffect(() => { if (reading) saveRecent(reading) }, [reading])
 
   const previousId = previous?.id
   const nextId = next?.id

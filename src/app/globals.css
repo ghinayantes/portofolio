@@ -1974,3 +1974,65 @@ body:has(.book) .page-in { animation: none; }
   .book:not([data-sidebar='closed']) .book-content { margin-inline: max(var(--side), calc((100% + var(--side) - 58rem) / 2)) auto; }
   .book-content { padding-inline: 3rem; }
 }
+
+/* Notes start page: same bar and sidebar as the reader, with cards beside them. */
+.hub { --side: 17.5rem; --bar: 4.5rem; }
+.hub .book-bar { border-bottom: 0; }
+.hub-search { position: relative; flex: 1; min-width: 0; margin-inline: 0.25rem; }
+.hub-search svg { position: absolute; top: 50%; left: 1.125rem; translate: 0 -50%; color: var(--text2); pointer-events: none; }
+.hub-search input { width: 100%; height: 48px; padding-inline: 3rem 1.25rem; border: 1px solid var(--border); border-radius: 9999px; background: var(--surface); font-size: 1rem; }
+.hub .book-sidebar { padding: 0.5rem 0.75rem 1.5rem; }
+.hub .book-sidebar nav + nav, .hub-foot { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.hub .book-sidebar p { padding: 0 0.875rem 0.375rem; color: var(--text2); font-size: 0.8125rem; }
+.hub-item { display: flex; align-items: center; border-radius: 0.875rem; }
+.hub-item:hover, .hub-item[data-current] { background: var(--muted); }
+.hub-item a { display: flex; flex: 1; align-items: center; gap: 1rem; min-width: 0; min-height: 44px; padding: 0.5rem 0.875rem; font-size: 0.9375rem; }
+.hub-item a > svg { flex-shrink: 0; width: 1.125rem; height: 1.125rem; }
+.hub-item .book-toggle { width: 2.75rem; height: 2.75rem; }
+.hub .book-sidebar ul ul a { padding-left: 1.75rem; }
+.hub .book-sidebar ul ul ul a { min-height: 40px; padding-left: 3.875rem; font-size: 0.875rem; }
+.hub nav[aria-labelledby='hub-recent'] span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hub-foot button { min-height: 44px; margin: 0.5rem 0.875rem 0; padding-inline: 1.25rem; border: 1px solid var(--border); border-radius: 9999px; background: var(--surface); font-weight: 500; }
+.hub-foot button:hover { border-color: var(--text); }
+.hub-main { max-width: 76rem; margin-inline: auto; padding: 1.5rem 1.25rem 4rem; }
+.hub-main .learn-title { margin-bottom: 0.5rem; }
+.hub-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; margin-top: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.hub-stats dt { display: flex; align-items: center; gap: 0.75rem; font-weight: 500; }
+.hub-stats dt svg { box-sizing: border-box; flex-shrink: 0; width: 2.25rem; height: 2.25rem; padding: 0.5625rem; border: 1px solid var(--border); border-radius: 9999px; }
+.hub-stats dd { margin: 0.625rem 0 0 1.125rem; padding-left: 1.8125rem; border-left: 1px solid var(--border); color: var(--text2); font-size: 0.875rem; }
+.hub-stats strong { display: block; color: var(--text); font-size: 1.5rem; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.hub-section { margin-top: 2.5rem; }
+.hub-section h2 { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; }
+.hub-section h2 a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.hub-cards, .hub-resume { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.hub-resume { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.hub-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 1.25rem; background: var(--surface); transition: border-color 0.2s; }
+.hub-card:hover, .hub-resume a:hover { border-color: var(--text); }
+.hub-cover { display: flex; align-items: center; height: 5.5rem; padding-inline: 1.25rem; background: linear-gradient(105deg, var(--muted) 10%, color-mix(in srgb, #f2b92f 55%, var(--surface)) 48%, color-mix(in srgb, var(--ok) 16%, var(--surface)) 68%, color-mix(in srgb, var(--text2) 30%, var(--surface))); }
+.hub-cards li:nth-child(3n + 2) .hub-cover { background-size: 170% 100%; background-position: 70% 0; }
+.hub-cards li:nth-child(3n) .hub-cover { background-size: 210% 100%; background-position: 30% 0; }
+.hub-cover svg { box-sizing: border-box; width: 3rem; height: 3rem; padding: 0.75rem; border: 1.5px solid var(--text); border-radius: 9999px; background: var(--surface); }
+.hub-card strong { padding: 1rem 1.25rem 0.75rem; font-weight: 600; line-height: 1.35; }
+.hub-card small { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 0 1.25rem 1.125rem; color: var(--text2); font-size: 0.875rem; }
+.hub-resume a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1rem; height: 100%; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 1.25rem; background: var(--surface); transition: border-color 0.2s; }
+.hub-resume small { grid-column: 1 / -1; color: var(--text2); font-size: 0.8125rem; }
+.hub-resume strong { font-weight: 600; line-height: 1.35; }
+.hub-trail { display: flex; flex-wrap: wrap; margin-bottom: 0.5rem; color: var(--text2); font-size: 0.875rem; }
+.hub-trail a { padding-block: 0.625rem; }
+.hub-trail a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 0.25em; }
+.hub-trail a + a::before { content: '/'; display: inline-block; margin-inline: 0.625rem; }
+.hub-rows .note-row { border-radius: 0; border-bottom: 1px solid var(--border); }
+.hub-rows a { display: flex; align-items: center; gap: 0.875rem; padding-block: 0.875rem; }
+.hub-rows a svg { flex-shrink: 0; color: var(--text2); }
+.hub-rows a span { min-width: 0; overflow-wrap: break-word; }
+.hub-hint { margin-top: 3rem; color: var(--text2); font-size: 0.875rem; }
+@media (max-width: 479px) { .hub-search { margin-inline: 0; } .hub-search svg { left: 0.875rem; } .hub-search input { padding-inline: 2.375rem 0.5rem; } }
+@media (min-width: 768px) { .hub-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1080px) {
+  .hub .book-bar { padding-right: 2.5rem; }
+  .hub .book-home { margin-right: calc(var(--side) - 0.75rem - 88px - 0.5rem); }
+  .hub[data-sidebar='closed'] .book-home { margin-right: 0; }
+  .hub-search { margin-inline: 2.5rem 0.75rem; }
+  .hub-main { padding: 2rem 2.5rem 5rem; }
+  .hub:not([data-sidebar='closed']) .hub-main { margin-inline: max(var(--side), calc((100% + var(--side) - 76rem) / 2)) auto; }
+}

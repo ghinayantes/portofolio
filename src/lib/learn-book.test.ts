@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 const modUrl = new URL('./learn-book.ts', import.meta.url).href
-const { countNotes, filterFolder, nestSections, noteTree, splitChapters } = await import(modUrl) as typeof import('./learn-book')
+const { allNotes, countNotes, filterFolder, folderTrail, noteKey, nestSections, noteTree, splitChapters } = await import(modUrl) as typeof import('./learn-book')
 
 test('splits a note at its ## headings and lists the sections of each chapter', () => {
   const { intro, chapters } = splitChapters('<p>a</p><h2 id="x" data-level="2">Bab 1. Satu &amp; dua</h2><h3 id="y" data-level="3">1.1 <em>Isi</em></h3><h5 id="z" data-level="5">Kecil</h5><h2 id="b" data-level="2">Bibliografi</h2><p>c</p>')
@@ -47,4 +47,12 @@ test('reads numbers and abbreviations in file names', () => {
 test('nests subsections under their section', () => {
   const at = (id: string, level: number) => ({ id, title: id, level })
   assert.deepEqual(nestSections([at('a', 4), at('b', 3), at('c', 4), at('d', 3)]).map(({ id, children }) => [id, children.map((c) => c.id)]), [['a', []], ['b', ['c']], ['d', []]])
+})
+
+test('finds a folder by its path, lists every note, and drops the code from a slug', () => {
+  const root = noteTree({ notes: [{ name: 'kuliah/semester-2/a', slug: 'x' }, { name: 'b', slug: 'y' }], folders: ['kuliah/semester-20'] })
+  assert.deepEqual(folderTrail(root, 'kuliah/semester-20').map(({ name }) => name), ['Kuliah', 'Semester 20'])
+  assert.deepEqual([folderTrail(root, ''), folderTrail(root, 'kuliah/x'), folderTrail(root, 'kul')], [[], [], []])
+  assert.deepEqual(allNotes(root).map(({ note, folder }) => [note.slug, folder.name]), [['y', ''], ['x', 'Semester 2']])
+  assert.equal(noteKey('kuliah/a-0123456789abcdef01234567'), 'kuliah/a')
 })
